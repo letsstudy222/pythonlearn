@@ -313,6 +313,173 @@ details.decode{border:1.5px solid #CFE0EE;background:#F3F8FC;border-radius:10px;
 details.decode summary{color:var(--blue-dark);font-weight:700;font-size:15px}
 details.decode .dbody{background:transparent;padding:4px 0 0}
 details.decode table.cmp{margin:8px 0 2px;font-size:14px}
+
+/* ===== Khối bổ sung: terminal tĩnh, các bước, checklist ===== */
+.term{background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);padding:13px 16px;margin:14px 0;overflow-x:auto}
+.term-title{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:#7E8DA8;margin-bottom:8px;font-weight:600}
+.term pre{margin:0;color:#C9D6EE;font-size:13.5px;line-height:1.8;white-space:pre;font-family:'JetBrains Mono',monospace}
+.term .o{color:#8496B4}
+.steps{counter-reset:st;padding-left:0;list-style:none;margin:12px 0 16px}
+.steps li{counter-increment:st;position:relative;padding-left:40px;margin-bottom:11px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.chk{background:#F2F8F4;border:1px solid #C6E0D2;border-left:4px solid var(--green);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.chk ul{margin:9px 0 0;padding-left:22px}
+.chk li{margin-bottom:6px}
+@media(max-width:640px){.term pre{font-size:12px;white-space:pre-wrap}}
+/* ===== Terminal giả lập tương tác ===== */
+.termsim{background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--radius);margin:16px 0;overflow:hidden}
+.ts-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--panel-2);border-bottom:1px solid var(--panel-line)}
+.ts-title{font-size:12px;color:#8FA2C4;font-family:'JetBrains Mono',monospace;flex:1}
+.ts-reset{background:none;border:1px solid var(--panel-line);color:#8FA2C4;font-size:11.5px;padding:3px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+.ts-reset:hover{background:#22345A;color:#C9D6EE}
+.ts-screen{padding:12px 14px 4px;max-height:340px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;color:#C9D6EE}
+.ts-screen div{white-space:pre-wrap;word-break:break-word}
+.ts-screen .u{color:var(--amber)}
+.ts-screen .o{color:#8496B4}
+.ts-screen .e{color:#FF9A9A}
+.ts-screen .g{color:#7EDCAE}
+.ts-line{display:flex;align-items:center;gap:8px;padding:6px 14px 12px}
+.ts-ps1{color:#7EDCAE;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap;flex-shrink:0}
+.ts-in{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#FFF;font-family:'JetBrains Mono',monospace;font-size:13px;caret-color:var(--amber)}
+.ts-in::placeholder{color:#4E5F80}
+.ts-tasks{background:#0C1526;border-top:1px solid var(--panel-line);padding:10px 14px}
+.ts-tasks b{color:#8FA2C4;font-size:11.5px;text-transform:uppercase;letter-spacing:1.1px;display:block;margin-bottom:7px}
+.ts-task{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#8496B4;margin-bottom:4px;line-height:1.55}
+.ts-task .bx{flex-shrink:0;width:16px;height:16px;border:1px solid #3A4C72;border-radius:4px;margin-top:3px;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent}
+.ts-task.ok{color:#7EDCAE}
+.ts-task.ok .bx{background:var(--green);border-color:var(--green);color:#fff}
+.ts-done{color:#7EDCAE;font-size:13.5px;font-weight:600;margin-top:8px;display:none}
+.ts-done.show{display:block}
+@media(max-width:640px){.ts-screen{font-size:12px;max-height:260px}.ts-in,.ts-ps1{font-size:12px}}
+
+/* ================= BỔ SUNG: trợ giảng + tab giải thích ================= */
+/* ===== 🔮 Cú pháp dùng trước, học sau ===== */
+.ahead{
+  border:1.5px dashed #B9A9D6;background:#F6F3FC;border-radius:var(--radius);
+  padding:12px 16px;margin:16px 0;font-size:14.5px;color:#3D3160;
+}
+.ahead code.inline{background:#EDE7F8;border-color:#D5C9EC}
+
+/* ===== Giải thích gom thành tab ===== */
+.xtabs{margin:16px 0;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.xtabs.attached{margin-top:10px}
+.xtabs-bar{display:flex;flex-wrap:wrap;gap:0;background:#F5F3EC}
+.xtab{
+  flex:1 1 auto;min-width:110px;
+  font-family:inherit;font-size:13.5px;font-weight:600;
+  padding:9px 12px;border:none;border-right:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;text-align:center;
+  line-height:1.3;transition:background .12s,color .12s;
+}
+.xtab:last-child{border-right:none}
+.xtab:hover{background:#EDEAE0;color:var(--ink)}
+.xtab:focus-visible{outline:2.5px solid var(--amber);outline-offset:-3px}
+.xtab.on{color:var(--ink);background:#fff;box-shadow:inset 0 -2.5px 0 var(--blue)}
+.xtab-pitfall.on{box-shadow:inset 0 -2.5px 0 #D9B96B}
+.xtabs-body{display:none}
+.xtabs.open .xtabs-body{display:block;border-top:1px solid var(--line)}
+.xpane{display:none;padding:4px 16px 14px}
+.xpane.on{display:block}
+.xpane .dbody{margin:0;padding:0;background:transparent;font-size:14.5px;border:none}
+.xpane pre{background:var(--panel);color:#E8EDF7;border-radius:8px;padding:12px 15px;font-size:13.5px;overflow-x:auto;margin:8px 0 0;line-height:1.6;white-space:pre}
+.xpane table.cmp{font-size:14px;margin:10px 0 4px}
+.xpane p{margin:10px 0 4px}
+.xpane p:first-child{margin-top:10px}
+.xpane ul,.xpane ol{margin:8px 0;padding-left:22px}
+.xtabs-bar::after{content:"";flex:1 1 0}
+.xtabs-bar:has(.xtab:only-child)::after{display:none}
+@media (max-width:560px){ .xtab{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line)} }
+
+/* ===== Trợ giảng: nút nổi ===== */
+#tgBtn{
+  position:fixed;right:20px;bottom:20px;z-index:70;
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);color:#fff;border:none;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:600;
+  padding:11px 17px;border-radius:99px;box-shadow:0 6px 22px rgba(16,27,51,.28);
+}
+#tgBtn:hover{background:var(--panel-2)}
+#tgBtn:focus-visible{outline:2.5px solid var(--amber);outline-offset:3px}
+#tgBtn .tg-ico{color:var(--amber);font-family:'JetBrains Mono',monospace;font-weight:600}
+#tgScrim{display:none;position:fixed;inset:0;background:rgba(20,28,48,.4);z-index:80}
+#tgScrim.show{display:block}
+
+/* ===== Trợ giảng: bảng điều khiển ===== */
+#tgPanel{
+  position:fixed;top:0;right:0;z-index:90;
+  width:min(430px,100vw);height:100vh;
+  background:var(--paper);border-left:1px solid var(--line);
+  box-shadow:-6px 0 30px rgba(16,27,51,.16);
+  transform:translateX(102%);transition:transform .22s ease;
+  display:flex;flex-direction:column;
+}
+#tgPanel.open{transform:translateX(0)}
+.tg-head{display:flex;align-items:center;gap:10px;padding:15px 16px 12px;border-bottom:1px solid var(--line)}
+.tg-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.tg-head p{margin:1px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+#tgClose{margin-left:auto;background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:7px;font-family:inherit}
+#tgClose:hover{background:#ECE9DE;color:var(--ink)}
+.tg-tabs{display:flex;border-bottom:1px solid var(--line);background:#F5F3EC}
+.tg-tab{
+  flex:1;font-family:inherit;font-size:13px;font-weight:600;
+  padding:10px 4px;border:none;background:transparent;color:var(--muted);cursor:pointer;
+  border-right:1px solid var(--line);line-height:1.3;
+}
+.tg-tab:last-child{border-right:none}
+.tg-tab.on{background:var(--paper);color:var(--ink);box-shadow:inset 0 -2.5px 0 var(--amber)}
+.tg-tab:focus-visible{outline:2.5px solid var(--amber);outline-offset:-3px}
+.tg-pane{display:none;overflow-y:auto;padding:14px 16px 40px;flex:1}
+.tg-pane.on{display:block}
+.tg-pane label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+#tgErrIn,#tgQ{
+  width:100%;font-family:'JetBrains Mono',monospace;font-size:13px;
+  border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;
+  background:#fff;color:var(--ink);resize:vertical;
+}
+#tgErrIn{min-height:88px;line-height:1.5}
+#tgErrIn:focus,#tgQ:focus{outline:none;border-color:var(--blue)}
+#tgErrClear{
+  margin-top:7px;font-family:inherit;font-size:12.5px;font-weight:600;
+  background:none;border:1.5px solid var(--line);border-radius:7px;
+  padding:4px 11px;color:var(--muted);cursor:pointer;
+}
+#tgErrClear:hover{border-color:var(--muted);color:var(--ink)}
+.tg-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:12px 0}
+.tg-card h4{margin:0 0 6px;font-size:14.5px;font-weight:700;letter-spacing:-.2px}
+.tg-card h4 code{font-family:'JetBrains Mono',monospace;background:var(--code-bg);border:1px solid #DCE4EC;border-radius:5px;padding:2px 7px;font-size:13px}
+.tg-mean{margin:0 0 8px;font-size:14px;line-height:1.6}
+.tg-fix{font-size:14px;line-height:1.65;background:#FBF1E4;border-left:3.5px solid var(--amber);border-radius:0 7px 7px 0;padding:9px 12px}
+.tg-fix code,.tg-mean code{background:var(--code-bg);border:1px solid #DCE4EC;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:'JetBrains Mono',monospace}
+.tg-fix s{color:var(--red);text-decoration-thickness:2px}
+.tg-ex{
+  margin:8px 0 0;background:var(--panel);color:#E8EEF9;border-radius:8px;
+  padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  line-height:1.6;overflow-x:auto;white-space:pre;
+}
+.tg-golink{display:inline-block;margin-top:9px;font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+.tg-golink:hover{text-decoration:underline}
+.tg-empty{font-size:14px;color:var(--muted);line-height:1.65;margin:14px 0}
+.tg-grp{border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;margin:10px 0;overflow:hidden}
+.tg-grp-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#F5F3EC;font-size:13.5px;font-weight:700}
+.tg-open{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}
+.tg-open:hover{text-decoration:underline}
+.tg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.tg-chips code{
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  background:var(--code-bg);border:1px solid #DCE4EC;border-radius:5px;padding:2.5px 7px;
+}
+/* nút giải thích lỗi dưới ô output */
+.errhelp{
+  display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:13px;font-weight:600;
+  background:var(--amber);color:var(--panel);border:none;border-radius:7px;
+  padding:6px 12px;cursor:pointer;
+}
+.errhelp:hover{background:#E0A519}
+@media (max-width:900px){
+  #tgBtn{right:14px;bottom:14px;padding:10px 15px;font-size:14px}
+  #tgPanel{width:100vw;border-left:none}
+}
 </style>
 </head>
 <body>
@@ -348,7 +515,7 @@ details.decode table.cmp{margin:8px 0 2px;font-size:14px}
   <button class="lesson-link" data-goto="q2"><span class="lnum">?</span> Kiểm tra phần 2 <span class="tick">✓</span></button>
 
   <div class="navgroup">Tổng kết</div>
-  <button class="lesson-link" data-goto="l10"><span class="lnum">10</span> Dự án nhỏ &amp; lộ trình tiếp <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="l10"><span class="lnum">10</span> Dictionary &amp; dự án nhỏ <span class="tick">✓</span></button>
 
   <div class="navgroup">Nâng cao</div>
   <button class="lesson-link" data-goto="l11"><span class="lnum">11</span> Xử lý lỗi try / except <span class="tick">✓</span></button>
@@ -393,9 +560,27 @@ details.decode table.cmp{margin:8px 0 2px;font-size:14px}
   <button class="lesson-link" data-goto="s8"><span class="lnum">S8</span> Subquery &amp; CTE <span class="tick">✓</span></button>
   <button class="lesson-link" data-goto="s9"><span class="lnum">S9</span> Window functions <span class="tick">✓</span></button>
 
+  <button class="lesson-link" data-goto="s10"><span class="lnum">S10</span> INSERT / UPDATE / DELETE <span class="tick">✓</span></button>
+
   <div class="navgroup">Luyện tập &amp; kiểm tra SQL</div>
   <button class="lesson-link" data-goto="ps"><span class="lnum">✎</span> Luyện tập tổng hợp SQL <span class="tick">✓</span></button>
   <button class="lesson-link" data-goto="qs"><span class="lnum">?</span> Kiểm tra SQL <span class="tick">✓</span></button>
+
+  <div class="navtrack">💻 MÁY ẢO — TERMINAL &amp; GIT</div>
+  <div class="navgroup">Thực hành ngay trên trang này</div>
+  <button class="lesson-link" data-goto="m1"><span class="lnum">M1</span> Terminal — ra lệnh bằng chữ <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="m2"><span class="lnum">M2</span> Thư viện &amp; môi trường ảo <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="m3"><span class="lnum">M3</span> Tìm lỗi có phương pháp <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="m4"><span class="lnum">M4</span> Git &amp; GitHub <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="m5"><span class="lnum">M5</span> Dự án hoàn chỉnh <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="qm"><span class="lnum">?</span> Kiểm tra track Máy ảo <span class="tick">✓</span></button>
+
+  <div class="navtrack">🐼 PANDAS</div>
+  <div class="navgroup">Phân tích dữ liệu chuyên nghiệp</div>
+  <button class="lesson-link" data-goto="d1"><span class="lnum">D1</span> DataFrame — bảng dữ liệu <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d2"><span class="lnum">D2</span> Lọc, sắp xếp, cột mới <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d3"><span class="lnum">D3</span> groupby — báo cáo 1 dòng <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="qd"><span class="lnum">?</span> Kiểm tra track Pandas <span class="tick">✓</span></button>
 </nav>
 
 <!-- ============ MAIN ============ -->
@@ -1340,6 +1525,35 @@ if ngay == "Thứ bảy" or ngay == "Chủ nhật":
     <li><code class="inline">not</code>: đảo ngược — <code class="inline">not True</code> là <code class="inline">False</code>.</li>
   </ul>
 
+<h3>4. Hai thứ nhỏ hay gặp: if một dòng và <code class="inline">None</code></h3>
+  <p>Hai cú pháp này xuất hiện đầy trong code thật và trong các bài luyện tập phía sau, nhưng chúng chỉ là biến thể của những gì bạn vừa học:</p>
+
+  <div class="runner" data-lesson="l6">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">if_mot_dong.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">tang_truong = -3.5
+
+# Cách dài — bạn đã biết
+if tang_truong &gt;= 0:
+    mui_ten = "📈"
+else:
+    mui_ten = "📉"
+
+# Cách ngắn — cùng nghĩa, viết trên một dòng
+mui_ten = "📈" if tang_truong &gt;= 0 else "📉"
+print(mui_ten, tang_truong, "%")
+
+# None = "chưa có giá trị nào cả" — khác với 0 và khác với ""
+gia_tri_truoc = None
+if gia_tri_truoc is None:
+    print("Đây là mốc đầu tiên, chưa có gì để so sánh")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <div class="note">📌 <b>Đọc if một dòng theo thứ tự giữa → trái → phải:</b> <code class="inline">"📈" if tt &gt;= 0 else "📉"</code> = "xét <code class="inline">tt &gt;= 0</code> trước; đúng thì lấy 📈, sai thì lấy 📉". Chỉ dùng khi <b>cả hai nhánh đều chỉ có một giá trị</b> — nhánh nào cần chạy nhiều dòng thì bắt buộc quay lại if/else bình thường.</div>
+
+  <div class="note">📌 <b>Vì sao <code class="inline">is None</code> chứ không phải <code class="inline">== None</code>?</b> Cả hai chạy được, nhưng <code class="inline">is None</code> là cách viết chuẩn của Python và tránh được vài trường hợp so sánh sai. Nhớ máy móc: hỏi "có phải None không" thì luôn dùng <code class="inline">is</code>.</div>
+
   <div class="exercise">
     <span class="ex-label">Bài tập 6</span>
     <p>Viết chương trình hỏi năm sinh, tính tuổi (năm hiện tại 2026) rồi phân loại vé xem phim: dưới 12 tuổi → "Vé trẻ em 45k", từ 12 đến dưới 60 → "Vé thường 90k", từ 60 trở lên → "Vé người cao tuổi 60k".</p>
@@ -1500,6 +1714,7 @@ for i in range(1, 11):
     <div class="pj-head">☕ Áp dụng vào dự án: Nhà Nắng Coffee <span class="pj-step">Mảnh ghép 7/32</span></div>
     <div class="pj-body">
       <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Quét <b>doanh thu 7 ngày</b> của Nhà Nắng: tính tổng, trung bình, và tự động chỉ ra những ngày bán dưới 2 triệu cần xem lại.</p>
+      <div class="ahead">🔮 <b>Đoạn dưới dùng trước một thứ chưa học:</b> <code class="inline">[...]</code> là <b>list</b> — Bài 8 mới dạy kỹ. Bây giờ chỉ cần hiểu nó là "một dãy nhiều giá trị nằm trong cùng một biến", và <code class="inline">for dt in doanh_thu_tuan:</code> nghĩa là "lấy lần lượt từng số trong dãy". Bạn <b>không cần tự viết được</b> đoạn này — chỉ cần đọc hiểu.</div>
       <div class="runner" data-lesson="l7"><div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">nha_nang_l7.py</span></div><textarea class="code" rows="11" spellcheck="false">thu            = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 doanh_thu_tuan = [2100000, 1850000, 2400000, 1500000, 2900000, 4100000, 3800000]
 
@@ -1615,6 +1830,44 @@ print(f"Có {dem_gioi} môn đạt điểm giỏi (>= 8)")</textarea>
   <p><b>3. Xóa giá trị không có trong list:</b> <code class="inline">ds.remove("x")</code> khi "x" không tồn tại → <code class="inline">ValueError: list.remove(x): x not in list</code>. Kiểm tra trước bằng <code class="inline">if "x" in ds:</code>.</p>
   <p style="color:#8A5F14;font-style:italic;margin-top:12px">Gặp các lỗi trên là hoàn toàn bình thường — hãy đọc dòng cuối của thông báo lỗi, nó luôn nói tên lỗi và thường gợi ý cả cách sửa.</p>
   </div></details>
+<h3>4. Ba biến thể của <code class="inline">for … in</code> — khác mặt, cùng một việc</h3>
+  <p>Từ đây trở đi bạn sẽ gặp vòng lặp viết theo ba kiểu. Chúng <b>không phải ba quy tắc khác nhau</b> — chỉ là ba cách gõ của đúng một ý: "lấy lần lượt từng phần tử ra xử lý". Biết trước cả ba để sau này không bị khựng khi thấy kiểu lạ.</p>
+
+  <div class="runner" data-lesson="l8">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">ba_bien_the.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">gia = [150000, 320000, 89000]
+
+# Kiểu A — list đã có tên (kiểu bạn vừa học)
+for g in gia:
+    print("A:", g)
+
+# Kiểu B — list viết thẳng vào dòng for, không cần đặt tên
+for g in [150000, 320000, 89000]:
+    print("B:", g)
+
+# Kiểu C — cần cả SỐ THỨ TỰ lẫn giá trị
+for i, g in enumerate(gia):
+    print("C: món thứ", i, "giá", g)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <table class="cmp">
+    <tr><th>Kiểu</th><th>Viết thế nào</th><th>Dùng khi</th></tr>
+    <tr><td><b>A</b></td><td><code>for g in gia:</code></td><td>Mặc định. Dữ liệu còn dùng lại ở chỗ khác nên cần có tên.</td></tr>
+    <tr><td><b>B</b></td><td><code>for g in [150000, 320000]:</code></td><td>Vài giá trị cố định, chỉ chạy một lần rồi thôi — đặt tên cho nó chỉ tổ dài dòng.</td></tr>
+    <tr><td><b>C</b></td><td><code>for i, g in enumerate(gia):</code></td><td>Cần đánh số: "món thứ 1, món thứ 2…", hoặc cần biết vị trí để sửa đúng ô đó.</td></tr>
+  </table>
+
+  <div class="note">📌 <b>Về <code class="inline">enumerate()</code>:</b> nó phát ra <b>hai</b> giá trị mỗi vòng — vị trí trước, phần tử sau — nên vế trái phải có <b>hai</b> biến ngăn bởi dấu phẩy. Vị trí đếm từ <b>0</b>, nên muốn in "món thứ 1" thì viết <code class="inline">i + 1</code>. Không có <code class="inline">enumerate</code> thì phải tự nuôi một biến đếm và nhớ tăng nó — quên tăng là sai ngay.</div>
+
+  <div class="tryit"><p><b>✏️ Thử ngay:</b> In danh sách <code class="inline">["Cà phê", "Trà sữa", "Bánh mì"]</code> thành <code class="inline">1. Cà phê</code>, <code class="inline">2. Trà sữa</code>, <code class="inline">3. Bánh mì</code>.</p>
+  <div class="runner" data-lesson="l8"><div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">thu_ngay_8c.py</span></div><textarea class="code" rows="3" spellcheck="false"></textarea><div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre></div>
+  <details><summary>Đáp án</summary><div class="dbody"><pre>for i, mon in enumerate(["Cà phê", "Trà sữa", "Bánh mì"]):
+    print(f"{i + 1}. {mon}")</pre></div></details>
+  </div>
+
 <div class="exercise">
     <span class="ex-label">Bài tập 8</span>
     <p>Cho list giá các đơn hàng trong ngày. Hãy in: tổng doanh thu, đơn cao nhất, số đơn trên 200.000đ.</p>
@@ -1736,6 +1989,39 @@ print(f"Tổng: {gia_ao + gia_quan:,.0f} đ")</textarea>
 
 print(nhan_doi(21))   # 42</pre></div></details>
   </div>
+<h3>2b. Kết quả của <code class="inline">return</code> dùng bằng hai cách — chọn cách nào?</h3>
+  <p>Ở ví dụ trên, kết quả được <b>gán vào biến</b> rồi mới in. Nhưng bạn cũng sẽ thấy kiểu viết gọi hàm <b>thẳng bên trong</b> dấu <code class="inline">{ }</code> của f-string. Cả hai đều đúng và chạy ra kết quả y hệt — đây là chỗ rất nhiều người mới tưởng có luật ngầm nào đó:</p>
+
+  <div class="runner" data-lesson="l9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">hai_cach_dung.py</span></div>
+    <textarea class="code" rows="12" spellcheck="false">def gia_sau_thue(gia):
+    return gia * 1.08
+
+# Cách 1 — gán ra biến rồi in
+gia_ao = gia_sau_thue(300000)
+print(f"Áo: {gia_ao:,.0f} đ")
+
+# Cách 2 — gọi thẳng trong dấu ngoặc nhọn
+print(f"Quần: {gia_sau_thue(450000):,.0f} đ")
+
+# Vì sao ví dụ trước phải gán ra biến? Vì còn dòng tính TỔNG:
+gia_quan = gia_sau_thue(450000)
+print(f"Tổng: {gia_ao + gia_quan:,.0f} đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <table class="cmp">
+    <tr><th>Tình huống</th><th>Nên viết</th><th>Vì sao</th></tr>
+    <tr><td>Kết quả chỉ dùng <b>đúng 1 lần</b></td><td>Gọi thẳng: <code>{gia_sau_thue(450000):,.0f}</code></td><td>Đặt tên cho thứ dùng một lần rồi bỏ là thừa.</td></tr>
+    <tr><td>Kết quả dùng <b>từ 2 lần</b> trở lên</td><td>Gán ra biến: <code>gia_ao = ...</code></td><td>Tính 1 lần xài nhiều lần; sửa số liệu chỉ phải sửa một chỗ.</td></tr>
+    <tr><td>Biểu thức dài, khó đọc</td><td>Gán ra biến</td><td>Tên biến chính là lời giải thích cho dòng code.</td></tr>
+  </table>
+
+  <div class="note">📌 <b>Bên trong <code class="inline">{ }</code> đặt được gì?</b> Bất kỳ biểu thức nào có ra giá trị: tên biến, phép tính (<code class="inline">{a + b}</code>), lời gọi hàm có sẵn (<code class="inline">{len(ten)}</code>, <code class="inline">{sum(ds)}</code>) hay hàm bạn tự viết (<code class="inline">{gia_sau_thue(450000)}</code>). Phần sau dấu hai chấm — <code class="inline">:,.0f</code> — <b>không phải</b> một phần của phép tính, nó chỉ là chỉ dẫn trình bày: <code class="inline">,</code> thêm dấu phẩy ngăn nghìn, <code class="inline">.0f</code> làm tròn 0 số lẻ.</div>
+
+  <div class="warn">⚠️ <b>Đặt sai chỗ là hỏng:</b> <code class="inline">f"{x}:,.0f"</code> in ra nguyên cụm <code class="inline">240000.0:,.0f</code>, vì phần định dạng bị bỏ ra <b>ngoài</b> ngoặc nhọn. Phải nằm trong: <code class="inline">f"{x:,.0f}"</code>.</div>
+
 <h3>3. Hàm nhiều tham số &amp; giá trị mặc định</h3>
   <div class="runner" data-lesson="l9">
     <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">mac_dinh.py</span></div>
@@ -1832,8 +2118,11 @@ print("1 trà đào, giảm 15%:", tinh_tien(45000, 1, 0.15), "đ")</textarea><d
     else:
         return thu_nhap * 0.15
 
-for tn in [4_000_000, 8_000_000, 20_000_000]:
+cac_muc = [4_000_000, 8_000_000, 20_000_000]
+for tn in cac_muc:
     print(f"Thu nhập {tn:,.0f} → thuế {tinh_thue(tn):,.0f} đ")
+
+# Viết gọn hơn (Bài 8 mục 4): for tn in [4_000_000, 8_000_000, 20_000_000]:
 # Mẹo: Python cho phép viết 5_000_000 cho dễ đọc số lớn!</pre></div></details>
   </div>
 
@@ -2023,6 +2312,7 @@ print(san_pham)</textarea>
 print(f"Mình là {toi['ten']}, {toi['tuoi']} tuổi")</pre></div></details>
   </div>
 <h3>2. Dự án nhỏ: Máy đoán số 🎲</h3>
+  <div class="ahead">🔮 <b>Dùng trước, học sau:</b> dòng <code class="inline">import random</code> mượn sẵn "kho hàng" số ngẫu nhiên của Python. Cơ chế <code class="inline">import</code> được dạy kỹ ở <b>Bài 14</b>. Ở đây chỉ cần nhớ 2 dòng: <code class="inline">import random</code> ở đầu file, rồi <code class="inline">random.randint(1, 50)</code> để lấy một số ngẫu nhiên.</div>
   <p>Trò chơi kết hợp <b>tất cả</b> những gì bạn đã học: biến, input, int(), while, if/elif/else, f-string. Máy chọn một số ngẫu nhiên từ 1–50, bạn đoán, máy gợi ý cao/thấp:</p>
 
   <div class="runner" data-lesson="l10">
@@ -2195,7 +2485,8 @@ except ZeroDivisionError:
       <p class="pj-task"><b>🎯 Nhiệm vụ:</b> File từ máy POS của Nhà Nắng <b>luôn có dòng hỏng</b> (nhân viên gõ nhầm, mất điện giữa chừng...). Hãy cộng doanh thu mà không để một dòng lỗi làm sập cả báo cáo.</p>
       <div class="runner" data-lesson="l11"><div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">nha_nang_l11.py</span></div><textarea class="code" rows="11" spellcheck="false">dong_pos = ["35000", "2x45000", "45000", "", "50000"]   # có dòng hỏng!
 
-tong, so_loi = 0, 0
+tong = 0
+so_loi = 0
 for gia in dong_pos:
     try:
         tong += int(gia)
@@ -2705,8 +2996,8 @@ print(f"Đã ghi nhận điểm: {diem}")</pre></div></details>
 tong = 0
 with open("giao_dich.txt", "r", encoding="utf-8") as f:
     for dong in f:
-        mo_ta, tien = dong.strip().split("|")
-        tong += float(tien)
+        phan = dong.strip().split("|")   # phan[0] = mô tả, phan[1] = số tiền
+        tong += float(phan[1])
 print(f"Tổng các giao dịch trong file: {tong:,.0f} đ")</pre></div></details>
   </div>
 
@@ -5157,6 +5448,162 @@ ORDER BY hang;</textarea><div class="runner-actions"><button class="btn btn-run"
 </section>
 
 <!-- ========== LUYỆN TẬP SQL ========== -->
+<section class="lesson" id="s10">
+  <div class="eyebrow">Bài S10 / SQL cho Data Analyst</div>
+  <h2>Ghi dữ liệu: INSERT, UPDATE, DELETE</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Không chỉ <b>đọc</b> mà còn <b>ghi</b> được dữ liệu — thêm mới, sửa, xoá, và tự tạo bảng của riêng mình.</div>
+
+  <div class="note">💡 Từ bài S1 đến S9 bạn chỉ dùng <code class="inline">SELECT</code> — tức là chỉ <b>đọc</b>. Đó là 90% công việc của một Data Analyst. Nhưng 10% còn lại (tạo bảng tạm, sửa dữ liệu sai, dọn dữ liệu rác) đòi hỏi biết ghi, và đây cũng là phần hay bị hỏi khi phỏng vấn.</div>
+
+  <div class="warn"><b>⚠️ Yên tâm thử thoải mái:</b> mỗi lần bấm ▶ Chạy, cơ sở dữ liệu được dựng lại từ đầu. Bạn có xoá sạch mọi bảng cũng không sao — chạy lại là dữ liệu gốc trở về nguyên vẹn.</div>
+
+  <h3>1. INSERT — thêm dòng mới</h3>
+  <p>Cú pháp: <code class="inline">INSERT INTO bảng (cột1, cột2) VALUES (giá_trị1, giá_trị2);</code></p>
+  <div class="runner sqlrun" data-lesson="s10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">insert.sql</span></div>
+    <textarea class="code" rows="9" spellcheck="false">INSERT INTO san_pham (ma_sp, ten, danh_muc, gia)
+VALUES (9, 'Cà phê đen', 'đồ uống', 30000);
+
+INSERT INTO san_pham (ma_sp, ten, danh_muc, gia) VALUES
+ (10, 'Sinh tố bơ', 'đồ uống', 55000),
+ (11, 'Bánh flan',  'đồ ăn',   20000);
+
+SELECT * FROM san_pham ORDER BY ma_sp;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 Muốn thêm nhiều dòng thì không cần viết nhiều lệnh <code class="inline">INSERT</code> — ngăn các bộ giá trị bằng dấu phẩy như ví dụ trên. Nhanh hơn nhiều khi nạp hàng nghìn dòng.</div>
+
+  <h3>2. UPDATE — sửa dữ liệu đã có</h3>
+  <div class="warn"><b>⚠️ Lệnh nguy hiểm nhất trong SQL:</b> <code class="inline">UPDATE</code> mà <b>quên <code class="inline">WHERE</code></b> sẽ sửa <b>TOÀN BỘ</b> các dòng trong bảng. Đây là tai nạn kinh điển khiến người ta mất việc. Thói quen an toàn: <b>viết <code class="inline">WHERE</code> trước, viết <code class="inline">SET</code> sau</b>.</div>
+
+  <div class="runner sqlrun" data-lesson="s10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">update.sql</span></div>
+    <textarea class="code" rows="10" spellcheck="false">-- Tăng giá cà phê sữa lên 40.000
+UPDATE san_pham
+SET gia = 40000
+WHERE ten = 'Cà phê sữa';
+
+-- Tăng 10% giá toàn bộ đồ uống
+UPDATE san_pham
+SET gia = gia * 1.1
+WHERE danh_muc = 'đồ uống';
+
+SELECT ten, danh_muc, gia FROM san_pham ORDER BY danh_muc, gia DESC;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="decode"><summary>🛡️ Quy trình an toàn 3 bước trước khi UPDATE thật</summary><div class="dbody"><table class="cmp">
+  <tr><th>Bước</th><th>Làm gì</th><th>Vì sao</th></tr>
+  <tr><td>①</td><td>Chạy <code>SELECT * FROM bang WHERE &lt;điều kiện&gt;</code></td><td>Xem chính xác <b>những dòng nào</b> sẽ bị ảnh hưởng</td></tr>
+  <tr><td>②</td><td>Đếm số dòng trả về</td><td>Ra 5000 dòng trong khi bạn tưởng 5 dòng → điều kiện sai, dừng lại</td></tr>
+  <tr><td>③</td><td>Đổi <code>SELECT *</code> thành <code>UPDATE ... SET ...</code>, giữ nguyên <code>WHERE</code></td><td>Điều kiện đã được kiểm chứng, giờ mới ghi</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> <code>SELECT</code> đọc thì sai cũng không mất gì. <code>UPDATE</code> và <code>DELETE</code> ghi thì sai là mất dữ liệu thật. Luôn thử bằng <code>SELECT</code> trước.</p></div></details>
+
+  <h3>3. DELETE — xoá dòng</h3>
+  <div class="runner sqlrun" data-lesson="s10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">delete.sql</span></div>
+    <textarea class="code" rows="10" spellcheck="false">-- Bước 1: LUÔN kiểm tra bằng SELECT trước
+SELECT * FROM san_pham WHERE gia < 20000;
+
+-- Bước 2: yên tâm rồi mới xoá
+DELETE FROM san_pham WHERE gia < 20000;
+
+SELECT * FROM san_pham ORDER BY gia;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="warn"><b>⚠️</b> <code class="inline">DELETE FROM san_pham;</code> không có <code class="inline">WHERE</code> sẽ <b>xoá sạch mọi dòng</b> trong bảng. Ở đây bạn thử thoải mái vì dữ liệu tự dựng lại — nhưng trong công việc thật thì không có nút Undo.</div>
+
+  <h3>4. CREATE TABLE — tự tạo bảng của mình</h3>
+  <p>Data Analyst thường tạo <b>bảng tạm</b> để chứa kết quả trung gian của một phân tích dài.</p>
+  <div class="runner sqlrun" data-lesson="s10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">create_table.sql</span></div>
+    <textarea class="code" rows="14" spellcheck="false">CREATE TABLE nhan_vien (
+  ma_nv     INTEGER PRIMARY KEY,
+  ho_ten    TEXT NOT NULL,
+  bo_phan   TEXT,
+  luong     INTEGER,
+  ngay_vao  TEXT
+);
+
+INSERT INTO nhan_vien VALUES
+ (1,'Nguyễn Thị Lan','Pha chế', 8500000,'2025-03-01'),
+ (2,'Trần Văn Minh', 'Thu ngân',7800000,'2025-06-15'),
+ (3,'Lê Thu Chi',    'Pha chế', 9200000,'2024-11-20');
+
+SELECT bo_phan, COUNT(*) AS so_nguoi, AVG(luong) AS luong_tb
+FROM nhan_vien GROUP BY bo_phan;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <table class="cmp">
+    <tr><th>Từ khoá</th><th>Nghĩa</th></tr>
+    <tr><td><code>INTEGER</code> / <code>TEXT</code> / <code>REAL</code></td><td>Kiểu dữ liệu của cột: số nguyên / chữ / số thập phân</td></tr>
+    <tr><td><code>PRIMARY KEY</code></td><td>Cột định danh duy nhất, không được trùng, không được trống</td></tr>
+    <tr><td><code>NOT NULL</code></td><td>Cột này bắt buộc phải có giá trị</td></tr>
+  </table>
+
+  <h3>5. CREATE TABLE AS — lưu kết quả một câu truy vấn</h3>
+  <p>Đây là kỹ thuật dùng nhiều nhất trong thực tế: chạy một câu phân tích phức tạp rồi <b>đóng băng kết quả</b> vào bảng mới để dùng tiếp.</p>
+  <div class="runner sqlrun" data-lesson="s10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">create_as.sql</span></div>
+    <textarea class="code" rows="14" spellcheck="false">CREATE TABLE bao_cao_sp AS
+SELECT
+  sp.ten                       AS san_pham,
+  SUM(dh.so_luong)             AS tong_sl,
+  SUM(dh.so_luong * sp.gia)    AS doanh_thu
+FROM don_hang dh
+JOIN san_pham sp ON dh.ma_sp = sp.ma_sp
+GROUP BY sp.ten;
+
+-- Giờ bảng mới dùng được như mọi bảng khác
+SELECT * FROM bao_cao_sp
+WHERE doanh_thu > 100000
+ORDER BY doanh_thu DESC;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="pitfall"><summary>⚠️ Lỗi thường gặp ở bài này</summary><div class="dbody">
+  <p><b>1. Quên <code class="inline">WHERE</code> ở UPDATE/DELETE</b> → sửa hoặc xoá toàn bộ bảng. Tai nạn nghề nghiệp phổ biến nhất. Luôn <code class="inline">SELECT</code> thử trước.</p>
+  <p><b>2. Chuỗi dùng nháy kép</b> → SQL dùng <b>nháy đơn</b> cho chuỗi: <code class="inline">'Cà phê'</code>, không phải <code class="inline">"Cà phê"</code>. Nháy kép trong SQL là để bọc tên cột.</p>
+  <p><b>3. Thiếu dấu chấm phẩy</b> → viết nhiều lệnh liền nhau mà quên <code class="inline">;</code> ở cuối mỗi lệnh sẽ báo lỗi cú pháp.</p>
+  <p><b>4. INSERT trùng PRIMARY KEY</b> → <code class="inline">UNIQUE constraint failed</code>. Mỗi <code class="inline">ma_sp</code> chỉ được xuất hiện một lần.</p>
+  <p><b>5. Số lượng cột không khớp</b> → liệt kê 4 cột mà chỉ đưa 3 giá trị sẽ báo lỗi ngay.</p>
+  </div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập S10</span>
+    <p>Hãy làm đủ bốn việc trong một lần chạy: (1) thêm khách hàng mới <code class="inline">ma_kh=9, 'Thảo', 'Hải Phòng', 28</code>; (2) sửa thành phố của khách <code class="inline">ma_kh=5</code> thành <code class="inline">'Đà Nẵng'</code>; (3) xoá mọi khách hàng trên 40 tuổi; (4) hiển thị bảng khách hàng cuối cùng, sắp xếp theo tuổi.</p>
+    <div class="runner sqlrun" data-lesson="s10">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_s10.sql</span></div>
+      <textarea class="code" rows="8" spellcheck="false">-- Viết các lệnh của bạn ở đây, nhớ dấu ; sau mỗi lệnh
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Bốn lệnh riêng biệt, mỗi lệnh kết thúc bằng <code class="inline">;</code>. Chỉ lệnh <code class="inline">SELECT</code> cuối cùng mới hiện ra bảng kết quả.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>INSERT INTO khach_hang (ma_kh, ten, thanh_pho, tuoi)
+VALUES (9, 'Thảo', 'Hải Phòng', 28);
+
+UPDATE khach_hang SET thanh_pho = 'Đà Nẵng' WHERE ma_kh = 5;
+
+DELETE FROM khach_hang WHERE tuoi > 40;
+
+SELECT * FROM khach_hang ORDER BY tuoi;</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Áp dụng vào dự án: Nhà Nắng Coffee <span class="pj-step">Bảng báo cáo tháng</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Dùng <code class="inline">CREATE TABLE ... AS</code> để tạo bảng <code class="inline">bao_cao_kh</code> gồm: tên khách, thành phố, số đơn đã mua, tổng tiền đã chi. Sau đó truy vấn ra khách chi nhiều nhất.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Bạn vừa làm đúng thứ một Data Analyst làm hằng ngày: biến một câu truy vấn phức tạp thành <b>bảng kết quả dùng lại được</b>. Trong hệ thống thật, những bảng như thế này chạy tự động mỗi đêm và là nguồn cho mọi dashboard.</div>
+    </div>
+  </div>
+</section>
+
 <section class="lesson" id="ps">
   <div class="eyebrow">Luyện tập ✎ / Toàn bộ SQL (S1–S9)</div>
   <h2>Luyện tập tổng hợp SQL</h2>
@@ -5320,6 +5767,977 @@ WHERE hang = 1;</pre></div></details>
   </div>
 </section>
 
+<!-- ========== TRACK: MÁY ẢO — THỰC HÀNH TRÊN WEB ========== -->
+<section class="lesson" id="m1">
+  <div class="eyebrow">Bài M1 / Máy ảo</div>
+  <h2>Terminal — ra lệnh cho máy tính bằng chữ</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Dùng được terminal để đi lại giữa các thư mục và chạy file Python — luyện <b>ngay trên trang này</b>, trong một máy ảo mô phỏng.</div>
+
+  <div class="note">💡 <b>Vì sao phải học terminal?</b> Từ đầu khoá tới giờ bạn bấm nút <b>▶ Chạy</b>. Nhưng trong công việc thật, chương trình Python được chạy bằng <b>lệnh gõ tay</b> — trên máy cá nhân, trên máy chủ, trong hệ thống tự động lúc 7h sáng. Không biết terminal thì code viết ra không đi đâu được.</div>
+
+  <div class="warn"><b>🖥️ Máy ảo bên dưới là thật một nửa.</b> Thư mục và file là mô phỏng, nhưng khi bạn gõ <code class="inline">python hello.py</code> thì <b>Python chạy thật</b> và in ra kết quả thật. Bạn học được đúng cảm giác và đúng thao tác, mà không phải cài gì.</div>
+
+  <h3>1. Năm lệnh đầu tiên</h3>
+  <table class="cmp">
+    <tr><th>Lệnh</th><th>Nghĩa</th></tr>
+    <tr><td><code>pwd</code></td><td>Tôi đang đứng ở thư mục nào?</td></tr>
+    <tr><td><code>ls</code></td><td>Thư mục này có gì? (Windows dùng <code>dir</code>)</td></tr>
+    <tr><td><code>cd &lt;tên&gt;</code></td><td>Đi vào một thư mục</td></tr>
+    <tr><td><code>cd ..</code></td><td>Lùi ra thư mục cha</td></tr>
+    <tr><td><code>cat &lt;file&gt;</code></td><td>Xem nội dung file mà không mở ra</td></tr>
+  </table>
+
+  <p>Hãy thử luôn. Gõ <code class="inline">ls</code> rồi Enter để xem máy ảo có sẵn những gì:</p>
+
+  <div class="termsim" data-lesson="m1" data-tasks='[["ls","Gõ ls để xem thư mục có gì"],["pwd","Gõ pwd để biết mình đang ở đâu"],["cat","Xem nội dung file bằng cat hello.py"],["cd","Đi vào thư mục du_lieu bằng cd du_lieu"]]'>
+    <div class="ts-bar"><div class="dots"><span></span><span></span><span></span></div><span class="ts-title">máy ảo — bài M1</span><button class="ts-reset">↺ Reset</button></div>
+    <div class="ts-screen"></div>
+    <div class="ts-line"><span class="ts-ps1">~$</span><input class="ts-in" spellcheck="false" autocomplete="off" placeholder="gõ lệnh rồi Enter — thử: ls"></div>
+    <div class="ts-tasks"></div>
+  </div>
+
+  <div class="note">💡 <b>Hai mẹo tiết kiệm thời gian:</b> bấm phím <b>mũi tên lên</b> để lấy lại lệnh vừa gõ. Gõ <code class="inline">help</code> bất cứ lúc nào để xem danh sách lệnh.</div>
+
+  <h3>2. Chạy file Python bằng terminal</h3>
+  <p>Đây là khoảnh khắc quan trọng: thay vì bấm nút, bạn <b>ra lệnh cho máy chạy một file</b>. Cú pháp luôn là <code class="inline">python tên_file.py</code>.</p>
+
+  <div class="termsim" data-lesson="m1" data-tasks='[["pyver","Kiểm tra phiên bản: python --version"],["runpy","Chạy file: python hello.py"],["mkdir","Tạo thư mục: mkdir quan-cafe"],["cd","Đi vào nó: cd quan-cafe"]]'>
+    <div class="ts-bar"><div class="dots"><span></span><span></span><span></span></div><span class="ts-title">máy ảo — chạy Python</span><button class="ts-reset">↺ Reset</button></div>
+    <div class="ts-screen"></div>
+    <div class="ts-line"><span class="ts-ps1">~$</span><input class="ts-in" spellcheck="false" autocomplete="off" placeholder="thử: python --version"></div>
+    <div class="ts-tasks"></div>
+  </div>
+
+  <p>Thử tiếp <code class="inline">python bao_cao.py</code> — file này in ra một báo cáo doanh thu thật. Rồi gõ <code class="inline">cat bao_cao.py</code> để xem code bên trong nó.</p>
+
+  <details class="decode"><summary>🔍 Giải mã: chuyện gì xảy ra khi gõ <code>python hello.py</code>?</summary><div class="dbody"><table class="cmp">
+  <tr><th>Bước</th><th>Máy làm gì</th></tr>
+  <tr><td>①</td><td>Terminal tách câu lệnh: chương trình cần gọi là <code>python</code>, tham số là <code>hello.py</code>.</td></tr>
+  <tr><td>②</td><td>Máy đi tìm chương trình tên <code>python</code> trong danh sách đường dẫn hệ thống (gọi là PATH).</td></tr>
+  <tr><td>③</td><td>Python khởi động, tìm file <code>hello.py</code> <b>trong thư mục bạn đang đứng</b> — đây là lý do <code>pwd</code> và <code>cd</code> quan trọng.</td></tr>
+  <tr><td>④</td><td>Python đọc file từ dòng đầu tới dòng cuối, thực hiện từng lệnh, in kết quả ra terminal.</td></tr>
+  <tr><td>⑤</td><td>Chạy hết file, Python thoát, terminal trả lại dấu nhắc cho bạn.</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> lỗi <code>No such file or directory</code> hầu như luôn là lỗi ở bước ③ — bạn đang đứng sai thư mục, chứ không phải code sai.</p></div></details>
+
+  <details class="pitfall"><summary>⚠️ Ba lỗi terminal ai cũng gặp — thử tự tạo ra chúng trong máy ảo</summary><div class="dbody">
+  <p><b>1. Gõ <code class="inline">python abcxyz.py</code></b> → <code class="inline">can't open file: No such file or directory</code>. File không tồn tại ở thư mục hiện tại. Cách sửa: gõ <code class="inline">ls</code> xem có file nào, hoặc <code class="inline">cd</code> đến đúng chỗ.</p>
+  <p><b>2. Gõ <code class="inline">cd thu-muc-khong-co</code></b> → báo không tìm thấy thư mục. Terminal không tự đoán ý bạn, tên phải chính xác từng ký tự.</p>
+  <p><b>3. Gõ <code class="inline">pythn hello.py</code></b> (sai chính tả) → <code class="inline">không tìm thấy lệnh này</code>. Máy chỉ hiểu đúng tên lệnh, không có gợi ý "ý bạn là...".</p>
+  <p style="color:#8A5F14;font-style:italic;margin-top:12px">Hãy chủ động gõ sai vài lần trong máy ảo. Quen mặt thông báo lỗi ngay bây giờ sẽ tiết kiệm cho bạn rất nhiều bực bội sau này.</p>
+  </div></details>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Chạy bằng dòng lệnh</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Trong máy ảo, tạo thư mục <code class="inline">nha-nang</code>, đi vào đó, rồi quay ra chạy <code class="inline">python bao_cao.py</code>. Quan sát: đứng trong <code class="inline">nha-nang</code> thì chạy file ở ngoài <b>không được</b> — vì sao?</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Bạn vừa hiểu khái niệm <b>thư mục làm việc hiện tại</b>. Đây là nguyên nhân số một khiến người mới chạy chương trình không được, và cũng là lý do mọi dự án Python đều cần cấu trúc thư mục rõ ràng — thứ bạn sẽ dựng ở bài M5.</div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="m2">
+  <div class="eyebrow">Bài M2 / Máy ảo</div>
+  <h2>Thư viện &amp; môi trường ảo</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Cài được thư viện bằng lệnh, và hiểu vì sao mọi dự án Python chuyên nghiệp đều có một thư mục <code class="inline">.venv</code>.</div>
+
+  <h3>1. pip — người đi chợ của Python</h3>
+  <p>Ở bài 14 bạn dùng thư viện có sẵn (<code class="inline">math</code>, <code class="inline">random</code>, <code class="inline">json</code>). Ngoài ra còn hơn 500.000 thư viện do cộng đồng viết. <code class="inline">pip</code> là công cụ tải chúng về.</p>
+  <table class="cmp">
+    <tr><th>Thư viện</th><th>Dùng để làm gì</th></tr>
+    <tr><td><code>pandas</code></td><td>Xử lý bảng dữ liệu — track 🐼 của khoá này</td></tr>
+    <tr><td><code>requests</code></td><td>Lấy dữ liệu từ internet</td></tr>
+    <tr><td><code>openpyxl</code></td><td>Đọc và ghi file Excel</td></tr>
+    <tr><td><code>matplotlib</code></td><td>Vẽ biểu đồ</td></tr>
+  </table>
+
+  <h3>2. Vấn đề: hai dự án đánh nhau</h3>
+  <p>Dự án A cần <code class="inline">pandas</code> bản 1.5, dự án B cần bản 2.2. Cài chung một chỗ thì cài cái này hỏng cái kia. Giải pháp là <b>môi trường ảo</b>.</p>
+  <div class="note">💡 <b>Hình dung:</b> mỗi dự án được phát một <b>ba lô riêng</b>. Thư viện cài vào ba lô nào thì chỉ dự án đó dùng. Xoá dự án là xoá luôn ba lô, máy vẫn sạch.</div>
+
+  <h3>3. Làm thử trong máy ảo</h3>
+  <p>Làm đúng thứ tự bốn bước: tạo thư mục dự án → tạo ba lô → đeo ba lô → cài thư viện.</p>
+
+  <div class="termsim" data-lesson="m2" data-tasks='[["mkdir","Tạo thư mục dự án: mkdir quan-cafe"],["cd","Vào trong: cd quan-cafe"],["venv","Tạo ba lô: python -m venv .venv"],["activate","Đeo ba lô: source .venv/bin/activate"],["pipinstall","Cài thư viện: pip install pandas"],["piplist","Kiểm tra: pip freeze"]]'>
+    <div class="ts-bar"><div class="dots"><span></span><span></span><span></span></div><span class="ts-title">máy ảo — bài M2</span><button class="ts-reset">↺ Reset</button></div>
+    <div class="ts-screen"></div>
+    <div class="ts-line"><span class="ts-ps1">~$</span><input class="ts-in" spellcheck="false" autocomplete="off" placeholder="bắt đầu: mkdir quan-cafe"></div>
+    <div class="ts-tasks"></div>
+  </div>
+
+  <div class="warn"><b>⚠️ Thử cố tình làm sai:</b> reset máy ảo, rồi gõ <code class="inline">pip install pandas</code> <b>ngay</b> mà không tạo <code class="inline">.venv</code> trước. Máy sẽ cảnh báo bạn đang cài ra ngoài môi trường ảo. Đây chính là tình huống 90% người mới mắc phải mà không biết.</div>
+
+  <h3>4. Dấu hiệu nhận biết đã "đeo ba lô"</h3>
+  <p>Nhìn <b>đầu dòng nhập lệnh</b>. Chưa bật: <code class="inline">~/quan-cafe$</code>. Đã bật: <code class="inline">(.venv) ~/quan-cafe$</code>. Chữ <code class="inline">(.venv)</code> là toàn bộ tín hiệu bạn cần.</p>
+  <p>Gõ <code class="inline">deactivate</code> để tháo ba lô ra và quan sát đầu dòng đổi lại.</p>
+
+  <h3>5. requirements.txt — danh sách đồ trong ba lô</h3>
+  <p>Khi gửi dự án cho người khác, bạn không gửi cả thư viện (nặng hàng trăm MB) mà gửi <b>danh sách</b> để họ tự cài. Lệnh <code class="inline">pip freeze</code> tạo ra danh sách đó.</p>
+  <table class="cmp">
+    <tr><th>Bạn làm</th><th>Người nhận làm</th></tr>
+    <tr><td><code>pip freeze &gt; requirements.txt</code></td><td><code>pip install -r requirements.txt</code></td></tr>
+  </table>
+  <div class="note">💡 Dự án Python trên GitHub mà thiếu file <code class="inline">requirements.txt</code> thì người khác gần như không chạy nổi. Nhà tuyển dụng nhìn vào là biết bạn có làm việc bài bản hay không.</div>
+
+  <div class="chk"><b>✅ Tự kiểm tra</b>
+  <ul>
+    <li>Bạn giải thích được vì sao cần môi trường ảo</li>
+    <li>Bạn nhận ra dấu hiệu <code class="inline">(.venv)</code> ở đầu dòng</li>
+    <li>Bạn biết thứ tự đúng: tạo thư mục → venv → activate → pip install</li>
+    <li>Bạn biết <code class="inline">requirements.txt</code> dùng để làm gì</li>
+  </ul></div>
+</section>
+
+<section class="lesson" id="m3">
+  <div class="eyebrow">Bài M3 / Máy ảo</div>
+  <h2>Tìm lỗi có phương pháp</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Đọc được thông báo lỗi để biết <b>sửa ở dòng nào</b>, và có một quy trình 4 bước để tìm bug thay vì đoán mò.</div>
+
+  <div class="note">💡 Lập trình viên chuyên nghiệp không phải người viết code không lỗi — mà là người <b>tìm ra lỗi nhanh</b>. Đây là kỹ năng được trả tiền nhiều nhất, và cũng là kỹ năng ít được dạy nhất.</div>
+
+  <h3>1. Đọc traceback từ dưới lên</h3>
+  <p>Khi Python báo lỗi, nó in ra một đoạn dài gọi là <b>traceback</b>. Người mới thấy dài thì hoảng. Thật ra chỉ cần đọc <b>dòng cuối cùng</b> và <b>số dòng</b>.</p>
+
+  <div class="runner" data-lesson="m3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">doc_loi.py</span></div>
+    <textarea class="code" rows="8" spellcheck="false">gia = {"ca_phe": 35000, "tra_dao": 45000}
+
+print("Cà phê:", gia["ca_phe"])
+print("Bánh mì:", gia["banh_mi"])
+print("Dòng này sẽ không bao giờ chạy tới")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="decode"><summary>🔍 Giải mã thông báo lỗi vừa hiện ra</summary><div class="dbody"><table class="cmp">
+  <tr><th>Phần</th><th>Nói lên điều gì</th></tr>
+  <tr><td><code>line 4</code></td><td><b>Số dòng gây lỗi.</b> Đây là thông tin quan trọng nhất — nhìn ngay dòng đó.</td></tr>
+  <tr><td><code>KeyError</code></td><td><b>Tên loại lỗi.</b> KeyError = tìm một key không có trong dictionary.</td></tr>
+  <tr><td><code>'banh_mi'</code></td><td><b>Chi tiết cụ thể.</b> Python nói luôn cho bạn key nào bị thiếu.</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> mọi thông báo lỗi Python đều có 3 phần này. Đọc đúng 3 phần là bạn đã biết 80% cần sửa gì, không cần Google.</p></div></details>
+
+  <h3>2. Từ điển lỗi thường gặp</h3>
+  <table class="cmp">
+    <tr><th>Tên lỗi</th><th>Nghĩa thật là</th><th>Thường do</th></tr>
+    <tr><td><code>SyntaxError</code></td><td>Viết sai ngữ pháp Python</td><td>Thiếu ngoặc, thiếu nháy, thiếu dấu hai chấm</td></tr>
+    <tr><td><code>NameError</code></td><td>Dùng một cái tên chưa tồn tại</td><td>Gõ sai tên biến, hoặc dùng trước khi gán</td></tr>
+    <tr><td><code>TypeError</code></td><td>Trộn hai kiểu không hợp nhau</td><td><code>"5" + 5</code> — chuỗi cộng số</td></tr>
+    <tr><td><code>IndexError</code></td><td>Lấy phần tử thứ N mà list không đủ dài</td><td>Đếm từ 0, list 3 phần tử thì chỉ có 0,1,2</td></tr>
+    <tr><td><code>KeyError</code></td><td>Key không có trong dictionary</td><td>Gõ sai tên key, hoặc dữ liệu thiếu</td></tr>
+    <tr><td><code>ZeroDivisionError</code></td><td>Chia cho 0</td><td>Mẫu số là biến, và biến đó bằng 0</td></tr>
+    <tr><td><code>IndentationError</code></td><td>Thụt lề sai</td><td>Trộn tab với dấu cách, hoặc lệch dòng</td></tr>
+  </table>
+
+  <h3>3. Bug khó hơn: chương trình chạy nhưng ra sai</h3>
+  <p>Lỗi báo đỏ còn dễ. Nguy hiểm hơn là code chạy trơn tru mà <b>ra số sai</b> — vì bạn sẽ tin vào nó. Đoạn dưới có một bug loại này:</p>
+
+  <div class="runner" data-lesson="m3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bug_am_tham.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">don_hang = [
+    {"ten": "Cà phê sữa", "sl": 2, "gia": 35000},
+    {"ten": "Trà đào",    "sl": 1, "gia": 45000},
+    {"ten": "Bánh mì",    "sl": 3, "gia": 25000},
+]
+
+tong = 0
+for d in don_hang:
+    tong = d["sl"] * d["gia"]
+
+print("Tổng doanh thu:", tong, "đ")
+print("Nhưng tính tay thì phải là: 70000 + 45000 + 75000 = 190000 đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. Quy trình 4 bước tìm bug</h3>
+  <ol class="steps">
+    <li><b>Biết trước đáp án đúng.</b> Tính tay một trường hợp nhỏ. Không biết đáp án đúng thì không thể biết mình sai.</li>
+    <li><b>In ra giữa chừng.</b> Thêm <code class="inline">print()</code> <i>bên trong</i> vòng lặp để xem giá trị biến đổi qua từng bước.</li>
+    <li><b>Chia đôi.</b> Chương trình 50 dòng bị sai? In ra ở dòng 25. Đúng thì bug nằm nửa sau, sai thì nằm nửa trước. Lặp lại — 50 dòng chỉ cần 6 lần chia là tìm ra.</li>
+    <li><b>Sửa một thứ mỗi lần.</b> Sửa 3 chỗ cùng lúc rồi chạy đúng, bạn vẫn không biết chỗ nào mới là nguyên nhân.</li>
+  </ol>
+
+  <p>Hãy áp dụng bước 2 vào đoạn code trên — thêm dòng in bên trong vòng lặp:</p>
+  <div class="runner" data-lesson="m3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">soi_tung_buoc.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">don_hang = [
+    {"ten": "Cà phê sữa", "sl": 2, "gia": 35000},
+    {"ten": "Trà đào",    "sl": 1, "gia": 45000},
+    {"ten": "Bánh mì",    "sl": 3, "gia": 25000},
+]
+
+tong = 0
+for d in don_hang:
+    tong = d["sl"] * d["gia"]
+    print(f"   [soi] đang xử lý {d['ten']:<12} -> tong hiện tại = {tong}")
+
+print("Kết quả cuối:", tong)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <details><summary>Bạn thấy gì? Lời giải</summary><div class="dbody">
+  <p><code class="inline">tong</code> nhảy 70000 → 45000 → 75000 thay vì tăng dần. Nó bị <b>ghi đè</b> mỗi vòng chứ không cộng dồn.</p>
+  <p>Nguyên nhân: dùng <code class="inline">=</code> thay vì <code class="inline">+=</code>. Sửa thành:</p>
+  <pre>tong += d["sl"] * d["gia"]</pre>
+  <p>Chỉ thêm một dòng <code class="inline">print</code> là bug lộ ra ngay. Đây là kỹ thuật bạn sẽ dùng cả đời làm nghề.</p>
+  </div></details>
+
+  <h3>5. assert — cái bẫy tự động</h3>
+  <p><code class="inline">assert</code> nghĩa là "tôi khẳng định điều này phải đúng". Nếu sai, chương trình dừng ngay và báo. Nó biến việc kiểm tra thủ công thành tự động.</p>
+  <div class="runner" data-lesson="m3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">assert.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">def tinh_tong(don_hang):
+    tong = 0
+    for d in don_hang:
+        tong += d["sl"] * d["gia"]
+    return tong
+
+# --- Các phép kiểm tra tự động ---
+assert tinh_tong([]) == 0, "Danh sách rỗng phải trả về 0"
+assert tinh_tong([{"sl": 2, "gia": 1000}]) == 2000, "Một đơn hàng tính sai"
+assert tinh_tong([{"sl": 1, "gia": 500}, {"sl": 3, "gia": 200}]) == 1100, "Nhiều đơn hàng tính sai"
+
+print("✅ Tất cả phép kiểm tra đều đạt!")
+# Thử đổi 1100 thành 9999 rồi chạy lại để xem assert bắt lỗi thế nào</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 Trường hợp <code class="inline">tinh_tong([])</code> — danh sách rỗng — gọi là <b>edge case</b>. Người mới chỉ thử trường hợp bình thường; người có nghề luôn hỏi thêm: rỗng thì sao? số âm thì sao? thiếu dữ liệu thì sao? Quán chưa bán được đơn nào trong ngày là chuyện có thật.</div>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập M3</span>
+    <p>Đoạn code dưới tìm sản phẩm bán chạy nhất nhưng ra kết quả sai. Dùng quy trình 4 bước để tìm và sửa.</p>
+    <div class="runner" data-lesson="m3">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_m3.py</span></div>
+      <textarea class="code" rows="14" spellcheck="false">don_hang = [
+    {"ten": "Cà phê sữa", "sl": 2},
+    {"ten": "Trà đào",    "sl": 5},
+    {"ten": "Cà phê sữa", "sl": 4},
+    {"ten": "Bánh mì",    "sl": 3},
+]
+
+dem = {}
+for d in don_hang:
+    dem[d["ten"]] = d["sl"]
+
+print(dem)
+print("Bán chạy nhất:", max(dem, key=dem.get))
+print("Đáp án đúng phải là: Cà phê sữa (2+4=6 ly)")</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">In <code class="inline">dem</code> ra <b>sau mỗi vòng lặp</b>, xem "Cà phê sữa" có được cộng dồn không. Vấn đề giống hệt bug ở mục 3.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><p>Dòng trong vòng lặp <b>ghi đè</b> số cũ. Lần gặp "Cà phê sữa" thứ hai đè mất số 2 bằng số 4. Phải cộng dồn:</p><pre>dem[d["ten"]] = dem.get(d["ten"], 0) + d["sl"]</pre><p><code class="inline">.get(ten, 0)</code> nghĩa là "lấy giá trị cũ, chưa có thì coi như 0".</p></div></details>
+  </div>
+
+  <details class="decode"><summary>🧰 Khi nào bạn cần công cụ chuyên nghiệp hơn?</summary><div class="dbody">
+  <p>Bốn bước ở trên giải quyết được đa số bug và dùng được ngay trong trình duyệt. Khi dự án của bạn lớn hơn vài trăm dòng, giới lập trình dùng thêm phần mềm <b>VS Code</b> với chức năng <b>debugger</b>: đặt điểm dừng ở một dòng, chương trình đóng băng tại đó, và bạn xem được giá trị của <b>mọi biến</b> cùng lúc mà không cần thêm dòng <code class="inline">print</code> nào.</p>
+  <p>Đó là bước tiếp theo tự nhiên, nhưng <b>không cần vội</b>. Hãy thành thạo bốn bước thủ công trước — người dùng debugger giỏi là người đã hiểu rõ mình đang tìm gì.</p>
+  </div></details>
+</section>
+
+<section class="lesson" id="m4">
+  <div class="eyebrow">Bài M4 / Máy ảo</div>
+  <h2>Git &amp; GitHub — nơi code được nhìn thấy</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Hiểu và thực hành được vòng lặp lưu code chuyên nghiệp, ngay trong máy ảo trên trang này.</div>
+
+  <div class="note">💡 <b>Vì sao đây là bài quan trọng nhất track này:</b> với người tự học không bằng cấp, <b>GitHub chính là bằng cấp</b>. Nhà tuyển dụng không tin dòng "biết Python" trong CV — họ mở link GitHub và xem bạn thật sự viết được gì.</div>
+
+  <h3>1. Git khác GitHub thế nào?</h3>
+  <table class="cmp">
+    <tr><th></th><th>Git</th><th>GitHub</th></tr>
+    <tr><td>Là gì</td><td>Phần mềm chạy trên máy bạn</td><td>Trang web lưu trữ code</td></tr>
+    <tr><td>Làm gì</td><td>Ghi lại từng phiên bản, cho phép quay ngược thời gian</td><td>Cất bản sao lên mạng, chia sẻ, cộng tác</td></tr>
+    <tr><td>Ví von</td><td>Nút "Save version" thông minh</td><td>Google Drive dành cho code</td></tr>
+  </table>
+
+  <h3>2. Vòng lặp ba lệnh</h3>
+  <p>Chín mươi phần trăm thời gian dùng Git, bạn chỉ lặp lại ba lệnh: <code class="inline">add</code> → <code class="inline">commit</code> → <code class="inline">push</code>.</p>
+  <table class="cmp">
+    <tr><th>Lệnh</th><th>Ví von</th></tr>
+    <tr><td><code>git init</code></td><td>Mở một cuốn sổ nhật ký cho thư mục này (chỉ làm một lần)</td></tr>
+    <tr><td><code>git add .</code></td><td>Gom mọi thay đổi lên bàn, chuẩn bị ghi vào sổ</td></tr>
+    <tr><td><code>git commit -m "..."</code></td><td>Ghi một trang nhật ký, kèm mô tả bạn vừa làm gì</td></tr>
+    <tr><td><code>git push</code></td><td>Photo cuốn sổ gửi lên GitHub</td></tr>
+    <tr><td><code>git status</code></td><td>Hỏi: đang có gì chưa ghi vào sổ?</td></tr>
+    <tr><td><code>git log</code></td><td>Đọc lại toàn bộ nhật ký</td></tr>
+  </table>
+
+  <p>Làm thử đủ vòng trong máy ảo:</p>
+
+  <div class="termsim" data-lesson="m4" data-tasks='[["gitinit","Mở sổ: git init"],["gitstatus","Kiểm tra: git status"],["gitadd","Gom thay đổi: git add ."],["gitcommit","Ghi sổ: git commit -m \"Them bao cao doanh thu\""],["gitlog","Đọc lại: git log"],["gitpush","Đẩy lên GitHub: git push"]]'>
+    <div class="ts-bar"><div class="dots"><span></span><span></span><span></span></div><span class="ts-title">máy ảo — bài M4</span><button class="ts-reset">↺ Reset</button></div>
+    <div class="ts-screen"></div>
+    <div class="ts-line"><span class="ts-ps1">~$</span><input class="ts-in" spellcheck="false" autocomplete="off" placeholder="bắt đầu: git init"></div>
+    <div class="ts-tasks"></div>
+  </div>
+
+  <div class="warn"><b>⚠️ Thử sai để nhớ lâu:</b> reset máy ảo rồi gõ <code class="inline">git commit -m "test"</code> <b>ngay</b> mà chưa <code class="inline">git add .</code>. Máy sẽ báo <i>nothing added to commit</i>. Đây là lỗi phổ biến nhất khi mới dùng Git — thứ tự <b>add trước, commit sau</b> là bắt buộc.</div>
+
+  <h3>3. Commit message viết thế nào</h3>
+  <table class="cmp">
+    <tr><th>❌ Tệ</th><th>✅ Tốt</th></tr>
+    <tr><td><code>update</code></td><td><code>Them chuc nang bao cao theo ngay</code></td></tr>
+    <tr><td><code>fix</code></td><td><code>Sua loi tinh sai tong doanh thu</code></td></tr>
+    <tr><td><code>asdfgh</code></td><td><code>Doi cau truc thu muc theo chuan src/</code></td></tr>
+  </table>
+  <div class="note">💡 Mô tả <b>bạn đã làm gì</b>, không phải bạn sửa file nào. Ba tháng sau chính bạn sẽ đọc lại những dòng này để tìm xem tính năng nào được thêm lúc nào.</div>
+
+  <h3>4. .gitignore — thứ KHÔNG được đưa lên</h3>
+  <p>Một số thứ không bao giờ nên đẩy lên GitHub: thư mục môi trường ảo (nặng hàng trăm MB), file tạm, và <b>thông tin bí mật</b>. Bạn liệt kê chúng trong file <code class="inline">.gitignore</code>:</p>
+  <div class="term">
+    <div class="term-title">.gitignore</div>
+    <pre><span class="o">.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store</span></pre>
+  </div>
+  <div class="warn"><b>⚠️ Rủi ro nghiêm trọng nhất của người mới:</b> vô tình đẩy <b>mật khẩu, API key, token</b> lên GitHub công khai. Có bot quét GitHub liên tục để tìm key bị lộ và lạm dụng trong vòng vài phút. Nguyên tắc: mọi thông tin bí mật để trong file <code class="inline">.env</code>, và <code class="inline">.env</code> luôn nằm trong <code class="inline">.gitignore</code>. Nếu lỡ đẩy lên rồi thì xoá commit là <b>chưa đủ</b> — phải vào ngay dịch vụ đó huỷ key cũ và tạo key mới.</div>
+
+  <h3>5. README.md — trang bìa của dự án</h3>
+  <p>README là file đầu tiên hiện ra khi ai đó mở repo của bạn. Đây là thứ nhà tuyển dụng thật sự đọc, không phải code.</p>
+  <div class="term">
+    <div class="term-title">README.md</div>
+    <pre><span class="o"># Nhà Nắng Coffee — Quản lý doanh thu
+
+Chương trình Python quản lý đơn hàng và tạo báo cáo doanh thu
+cho một quán cà phê nhỏ.
+
+## Tính năng
+- Nhập đơn hàng qua menu dòng lệnh
+- Lưu dữ liệu ra file JSON
+- Báo cáo doanh thu theo ngày và theo sản phẩm
+
+## Cách chạy
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python main.py
+
+## Điều tôi học được từ dự án này
+Thiết kế menu vòng lặp, tách hàm theo chức năng, và xử lý
+trường hợp file dữ liệu chưa tồn tại.</span></pre>
+  </div>
+  <div class="note">💡 Mục cuối — <b>"Điều tôi học được"</b> — là mục hầu hết người mới bỏ qua, và là mục người tuyển dụng đọc kỹ nhất. Nó cho thấy bạn biết phản tư, không phải chỉ copy code từ mạng.</div>
+
+  <div class="chk"><b>✅ Tự kiểm tra</b>
+  <ul>
+    <li>Bạn nói được thứ tự đúng: init → add → commit → push</li>
+    <li>Bạn biết vì sao commit message phải có nghĩa</li>
+    <li>Bạn biết ba thứ tuyệt đối không đẩy lên GitHub</li>
+    <li>Bạn biết README cần có những mục nào</li>
+  </ul></div>
+</section>
+
+<section class="lesson" id="m5">
+  <div class="eyebrow">Bài M5 / Máy ảo</div>
+  <h2>Từ file lẻ tới dự án hoàn chỉnh</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Biết tổ chức code thành nhiều file và hiểu dòng <code class="inline">if __name__ == "__main__"</code> mà bạn gặp ở khắp mọi nơi.</div>
+
+  <h3>1. Cấu trúc thư mục chuẩn</h3>
+  <div class="term">
+    <div class="term-title">nha-nang-coffee/</div>
+    <pre><span class="o">nha-nang-coffee/
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── main.py              # điểm khởi động chương trình
+├── du_lieu/
+│   └── don_hang.json    # dữ liệu
+└── src/
+    ├── nhap_lieu.py     # hàm nhập đơn hàng
+    ├── bao_cao.py       # hàm tính và in báo cáo
+    └── luu_tru.py       # hàm đọc/ghi file</span></pre>
+  </div>
+  <p>Nguyên tắc: <b>mỗi file lo một nhóm việc</b>. Một file 500 dòng làm mọi thứ là dấu hiệu người mới; ba file 100 dòng mỗi file một nhiệm vụ là dấu hiệu người có nghề.</p>
+
+  <h3>2. Tách hàm ra file riêng</h3>
+  <div class="runner" data-lesson="m5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">src/bao_cao.py</span></div>
+    <textarea class="code" rows="18" spellcheck="false"># Nội dung của file src/bao_cao.py
+
+def tinh_tong(don_hang):
+    """Tính tổng doanh thu từ danh sách đơn hàng."""
+    return sum(d["sl"] * d["gia"] for d in don_hang)
+
+def top_ban_chay(don_hang):
+    """Trả về tên sản phẩm bán được nhiều nhất."""
+    dem = {}
+    for d in don_hang:
+        dem[d["ten"]] = dem.get(d["ten"], 0) + d["sl"]
+    return max(dem, key=dem.get)
+
+# Ở file main.py bạn sẽ viết:
+#     from src.bao_cao import tinh_tong, top_ban_chay
+
+don_hang = [{"ten":"Cà phê sữa","sl":2,"gia":35000},
+            {"ten":"Trà đào","sl":1,"gia":45000},
+            {"ten":"Cà phê sữa","sl":3,"gia":35000}]
+
+print("Tổng doanh thu:", tinh_tong(don_hang), "đ")
+print("Bán chạy nhất:", top_ban_chay(don_hang))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>3. Dòng bí ẩn <code class="inline">if __name__ == "__main__"</code></h3>
+  <p>Bạn sẽ thấy dòng này trong hầu hết code Python trên mạng. Nghĩa của nó: <b>"chỉ chạy phần dưới đây khi file này được chạy trực tiếp, đừng chạy khi file bị file khác gọi vào"</b>.</p>
+  <div class="runner" data-lesson="m5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">main.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">def chao(ten):
+    return f"Chào {ten} đến với Nhà Nắng!"
+
+def main():
+    print("=" * 36)
+    print(chao("Lan"))
+    print("Menu:  1-Nhập đơn   2-Báo cáo   0-Thoát")
+    print("=" * 36)
+
+# "Công tắc": chỉ bật khi file này được chạy trực tiếp
+if __name__ == "__main__":
+    main()</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 <b>Vì sao cần:</b> nếu file <code class="inline">bao_cao.py</code> có lệnh <code class="inline">print()</code> nằm ngoài cùng, thì mỗi lần file khác gọi nó vào, đống print đó lại chạy bừa ra. Đặt phần chạy thử trong <code class="inline">if __name__ == "__main__"</code> giải quyết triệt để.</div>
+
+  <h3>4. Chạy dự án nhiều file trong máy ảo</h3>
+  <p>Gõ <code class="inline">python phan_tich.py</code> — file này dùng thư viện pandas. Máy ảo sẽ tự tải thư viện về (lần đầu mất khoảng 10–20 giây), rồi chạy thật:</p>
+
+  <div class="termsim" data-lesson="m5" data-tasks='[["ls","Xem có file gì: ls"],["cat","Đọc code trước khi chạy: cat phan_tich.py"],["runpandas","Chạy file dùng pandas: python phan_tich.py"]]'>
+    <div class="ts-bar"><div class="dots"><span></span><span></span><span></span></div><span class="ts-title">máy ảo — chạy dự án thật</span><button class="ts-reset">↺ Reset</button></div>
+    <div class="ts-screen"></div>
+    <div class="ts-line"><span class="ts-ps1">~$</span><input class="ts-in" spellcheck="false" autocomplete="off" placeholder="bắt đầu: ls"></div>
+    <div class="ts-tasks"></div>
+  </div>
+
+  <div class="chk"><b>✅ Hoàn thành track Máy ảo</b>
+  <ul>
+    <li>Dùng được terminal để đi lại và chạy file Python</li>
+    <li>Hiểu môi trường ảo và biết thứ tự các bước</li>
+    <li>Đọc được thông báo lỗi và có quy trình tìm bug</li>
+    <li>Thực hành đủ vòng Git: init → add → commit → push</li>
+    <li>Biết cách chia code thành nhiều file có cấu trúc</li>
+  </ul></div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Đóng gói hoàn chỉnh</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ cuối:</b> Viết ra giấy (hoặc file text) cấu trúc thư mục cho dự án Nhà Nắng của bạn: file nào chứa hàm gì, dữ liệu để đâu, README viết những mục nào.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Thiết kế cấu trúc <b>trước khi viết code</b> là thói quen phân biệt người làm nghề với người viết code tùy hứng. Khi bạn cài Python thật lên máy, bạn sẽ dựng đúng theo bản thiết kế này — và mọi thao tác terminal, Git đã quen tay từ máy ảo ở đây.</div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="qm">
+  <div class="eyebrow">Kiểm tra ? / Track Máy ảo (bài M1–M5)</div>
+  <h2>Kiểm tra track Máy ảo</h2>
+  <p>8 câu trắc nghiệm, không giới hạn thời gian. Hãy trả lời bằng trí nhớ trước, đừng mở lại bài. Đạt từ 6/8 là ổn.</p>
+
+  <div class="quiz" data-lesson="qm">
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">1. Lệnh nào cho biết bạn đang đứng ở thư mục nào?</p>
+      <label><input type="radio"> ls</label>
+      <label><input type="radio"> pwd</label>
+      <label><input type="radio"> cd</label>
+      <div class="qz-why"><code>pwd</code> = print working directory. <code>ls</code> liệt kê nội dung, <code>cd</code> để di chuyển.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">2. Gõ <code>python bao_cao.py</code> mà báo <code>No such file or directory</code>. Nguyên nhân khả năng cao nhất?</p>
+      <label><input type="radio"> Code trong file bị sai cú pháp</label>
+      <label><input type="radio"> Python chưa được cài</label>
+      <label><input type="radio"> Bạn đang đứng ở thư mục khác, không phải nơi chứa file</label>
+      <div class="qz-why">Python tìm file trong thư mục hiện tại. Gõ <code>ls</code> để kiểm tra, rồi <code>cd</code> đến đúng chỗ.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">3. Thứ tự đúng khi bắt đầu một dự án mới là gì?</p>
+      <label><input type="radio"> Tạo thư mục → tạo venv → activate → pip install</label>
+      <label><input type="radio"> pip install → tạo thư mục → tạo venv</label>
+      <label><input type="radio"> activate → pip install → tạo venv</label>
+      <div class="qz-why">Phải có "ba lô" và đeo nó lên trước, rồi mới bỏ đồ vào. Cài trước khi activate là cài ra ngoài, chung cho cả máy.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">4. Dấu hiệu nào cho biết môi trường ảo đang bật?</p>
+      <label><input type="radio"> Terminal đổi màu chữ</label>
+      <label><input type="radio"> Đầu dòng nhập lệnh có chữ (.venv)</label>
+      <label><input type="radio"> Lệnh pip chạy nhanh hơn</label>
+      <div class="qz-why">Không nhìn thấy <code>(.venv)</code> nghĩa là chưa activate — dù bạn đã tạo nó rồi.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">5. Trong thông báo lỗi Python, thông tin nào quan trọng nhất để bắt đầu sửa?</p>
+      <label><input type="radio"> Dòng đầu tiên của traceback</label>
+      <label><input type="radio"> Độ dài của traceback</label>
+      <label><input type="radio"> Số dòng gây lỗi và tên loại lỗi ở dòng cuối</label>
+      <div class="qz-why">Traceback đọc từ dưới lên: dòng cuối cho tên lỗi và chi tiết, kèm số dòng để biết nhìn vào đâu.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">6. Chương trình chạy không báo lỗi nhưng ra số sai. Bước đầu tiên nên làm gì?</p>
+      <label><input type="radio"> Tính tay một trường hợp nhỏ để biết đáp án đúng là bao nhiêu</label>
+      <label><input type="radio"> Viết lại toàn bộ chương trình từ đầu</label>
+      <label><input type="radio"> Tìm trên mạng xem có ai gặp lỗi giống không</label>
+      <div class="qz-why">Không biết đáp án đúng thì không thể biết mình sai ở đâu. Đây là bước 1 của quy trình 4 bước.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">7. Thứ tự đúng của vòng lặp Git là gì?</p>
+      <label><input type="radio"> commit → add → push</label>
+      <label><input type="radio"> add → commit → push</label>
+      <label><input type="radio"> push → add → commit</label>
+      <div class="qz-why">Gom thay đổi lên bàn (<code>add</code>) → ghi vào sổ (<code>commit</code>) → gửi bản sao lên mạng (<code>push</code>).</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">8. Thứ nào TUYỆT ĐỐI không được đẩy lên GitHub công khai?</p>
+      <label><input type="radio"> File README.md</label>
+      <label><input type="radio"> File requirements.txt</label>
+      <label><input type="radio"> File .env chứa mật khẩu và API key</label>
+      <div class="qz-why">Bot quét GitHub liên tục để tìm key bị lộ. README và requirements.txt thì ngược lại — bắt buộc phải có.</div>
+    </div>
+
+    <div class="qz-actions">
+      <button class="btn btn-run qz-grade">✔ Chấm điểm</button>
+      <button class="btn btn-reset qz-retry" style="color:var(--muted);border-color:var(--line)">↺ Làm lại</button>
+      <span class="qz-score"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRACK: PANDAS ========== -->
+<section class="lesson" id="d1">
+  <div class="eyebrow">Bài D1 / Pandas</div>
+  <h2>DataFrame — Excel bên trong Python</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Tạo và đọc được bảng dữ liệu bằng pandas, hiểu vì sao mọi công việc phân tích dữ liệu đều bắt đầu từ đây.</div>
+
+  <div class="note">💡 <b>Lưu ý về tốc độ:</b> lần đầu chạy code có <code class="inline">import pandas</code>, trang web cần tải thư viện về — khoảng <b>10–20 giây</b>. Từ lần thứ hai trở đi chạy tức thì. Hãy kiên nhẫn ở lần đầu.</div>
+
+  <h3>1. Từ vòng lặp thủ công tới một dòng</h3>
+  <p>Ở bài 19 bạn tự tách chuỗi, đổi kiểu, cộng dồn để tính doanh thu. Việc đó dạy bạn <b>bản chất</b>. Giờ xem công cụ chuyên nghiệp làm cùng việc đó thế nào.</p>
+
+  <div class="runner" data-lesson="d1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">dataframe_dau_tien.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">import pandas as pd
+
+don_hang = {
+    "san_pham": ["Cà phê sữa", "Trà đào", "Bánh mì", "Cà phê sữa", "Trà sữa"],
+    "so_luong": [2, 1, 3, 2, 1],
+    "don_gia":  [35000, 45000, 25000, 35000, 50000],
+}
+
+df = pd.DataFrame(don_hang)
+print(df)
+print()
+print("Kích thước (hàng, cột):", df.shape)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="decode"><summary>🔍 Giải mã từng ký hiệu</summary><div class="dbody"><table class="cmp"><tr><th>Ký hiệu</th><th>Nghĩa &amp; lý do tồn tại</th></tr>
+  <tr><td><code>import pandas as pd</code></td><td>Nhập thư viện và đặt biệt danh <code>pd</code>. Cả thế giới viết <code>pd</code> — đừng đổi, người khác sẽ khó đọc code của bạn.</td></tr>
+  <tr><td><code>pd.DataFrame(...)</code></td><td>Biến dictionary thành <b>bảng</b>. Mỗi key thành một cột, mỗi list thành dữ liệu của cột đó.</td></tr>
+  <tr><td><code>df</code></td><td>Tên biến quy ước cho DataFrame. Gặp <code>df</code> trong bất kỳ code Python nào, gần như chắc chắn đó là một bảng dữ liệu.</td></tr>
+  <tr><td><code>.shape</code></td><td>Không có ngoặc — đây là <b>thuộc tính</b>, không phải hàm. Trả về cặp (số hàng, số cột).</td></tr>
+  </table></div></details>
+
+  <h3>2. Bốn lệnh nhìn dữ liệu đầu tiên</h3>
+  <p>Nhận một file dữ liệu lạ, người có nghề luôn chạy bốn lệnh này trước khi làm bất cứ điều gì khác:</p>
+  <div class="runner" data-lesson="d1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">nhin_du_lieu.py</span></div>
+    <textarea class="code" rows="16" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Cà phê sữa","Trà sữa","Bánh ngọt"],
+    "so_luong": [2, 1, 3, 2, 1, 4],
+    "don_gia":  [35000, 45000, 25000, 35000, 50000, 30000],
+})
+
+print("--- head(3): ba hàng đầu ---")
+print(df.head(3))
+print("\n--- info(): kiểu dữ liệu, ô trống ---")
+df.info()
+print("\n--- describe(): thống kê nhanh các cột số ---")
+print(df.describe())
+print("\n--- columns: tên các cột ---")
+print(list(df.columns))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 <code class="inline">describe()</code> cho ra ngay mean, median (hàng 50%), std — chính là những thứ bạn đã tự code ở bài K1. Đây là ý nghĩa của việc học bản chất trước: giờ bạn <b>đọc hiểu</b> con số, chứ không chỉ nhìn thấy nó.</div>
+
+  <h3>3. Chọn cột</h3>
+  <div class="runner" data-lesson="d1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">chon_cot.py</span></div>
+    <textarea class="code" rows="12" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì"],
+    "so_luong": [2, 1, 3],
+    "don_gia":  [35000, 45000, 25000],
+})
+
+print(df["don_gia"])                      # 1 cột -> Series
+print()
+print(df[["san_pham", "don_gia"]])        # nhiều cột -> DataFrame (2 lớp ngoặc!)
+print()
+print("Đơn giá trung bình:", df["don_gia"].mean())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="pitfall"><summary>⚠️ Lỗi thường gặp ở bài này</summary><div class="dbody">
+  <p><b>1. Quên hai lớp ngoặc khi chọn nhiều cột</b> → <code class="inline">df["san_pham","don_gia"]</code> báo <code class="inline">KeyError</code>. Đúng phải là <code class="inline">df[["san_pham","don_gia"]]</code>: ngoặc ngoài là "lấy", ngoặc trong là "danh sách các cột".</p>
+  <p><b>2. Sai tên cột</b> → <code class="inline">KeyError: 'Don_gia'</code>. Tên cột phân biệt hoa/thường và dính cả khoảng trắng thừa. Chạy <code class="inline">list(df.columns)</code> để xem tên thật.</p>
+  <p><b>3. Nhầm Series với DataFrame</b> → <code class="inline">df["cot"]</code> trả về Series (một cột), <code class="inline">df[["cot"]]</code> trả về DataFrame (bảng một cột). Nhiều hàm chỉ nhận đúng một trong hai.</p>
+  </div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D1</span>
+    <p>Tạo một DataFrame về 4 nhân viên gồm cột <code class="inline">ten</code>, <code class="inline">bo_phan</code>, <code class="inline">luong</code>. Rồi in ra: toàn bảng, kích thước, lương trung bình, và bảng chỉ gồm hai cột <code class="inline">ten</code> + <code class="inline">luong</code>.</p>
+    <div class="runner" data-lesson="d1">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d1.py</span></div>
+      <textarea class="code" rows="6" spellcheck="false">import pandas as pd
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>import pandas as pd
+
+df = pd.DataFrame({
+    "ten": ["Lan", "Minh", "Chi", "Dũng"],
+    "bo_phan": ["Bán hàng", "Kỹ thuật", "Bán hàng", "Kế toán"],
+    "luong": [12000000, 18000000, 13500000, 15000000],
+})
+
+print(df)
+print("Kích thước:", df.shape)
+print("Lương trung bình:", df["luong"].mean())
+print(df[["ten", "luong"]])</pre></div></details>
+  </div>
+</section>
+
+<section class="lesson" id="d2">
+  <div class="eyebrow">Bài D2 / Pandas</div>
+  <h2>Lọc, sắp xếp, tạo cột mới</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Làm được bằng pandas ba việc bạn đã biết làm bằng Python thuần và bằng SQL — và thấy rõ chúng là cùng một tư duy.</div>
+
+  <h3>1. Lọc hàng — chính là WHERE của SQL</h3>
+  <div class="runner" data-lesson="d2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">loc_hang.py</span></div>
+    <textarea class="code" rows="16" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Trà sữa","Bánh ngọt","Nước suối"],
+    "danh_muc": ["đồ uống","đồ uống","đồ ăn","đồ uống","đồ ăn","đồ uống"],
+    "so_luong": [2, 1, 3, 2, 4, 5],
+    "don_gia":  [35000, 45000, 25000, 50000, 30000, 15000],
+})
+
+print("--- Đơn giá từ 30.000 trở lên ---")
+print(df[df["don_gia"] >= 30000])
+
+print("\n--- Đồ uống VÀ đơn giá dưới 40.000 ---")
+print(df[(df["danh_muc"] == "đồ uống") & (df["don_gia"] < 40000)])</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Cùng một việc, ba ngôn ngữ — bấm để so sánh</summary><div class="dbody"><table class="cmp">
+  <tr><th>Việc cần làm</th><th>Python thuần (bài 13)</th><th>SQL (bài S2)</th><th>pandas</th></tr>
+  <tr><td>Lọc theo điều kiện</td><td><code>[x for x in ds if x&gt;=30000]</code></td><td><code>WHERE gia &gt;= 30000</code></td><td><code>df[df.gia &gt;= 30000]</code></td></tr>
+  <tr><td>Ghép 2 điều kiện</td><td><code>if a and b</code></td><td><code>WHERE a AND b</code></td><td><code>df[(a) &amp; (b)]</code></td></tr>
+  <tr><td>Sắp xếp</td><td><code>sorted(ds, key=...)</code></td><td><code>ORDER BY gia DESC</code></td><td><code>df.sort_values("gia", ascending=False)</code></td></tr>
+  <tr><td>Lấy Top 3</td><td><code>ds[:3]</code></td><td><code>LIMIT 3</code></td><td><code>df.head(3)</code></td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> ba công cụ, cú pháp khác nhau, nhưng <b>chỉ có bốn thao tác</b>: lọc, sắp xếp, cắt, tổng hợp. Học một lần tư duy này, đổi công cụ chỉ còn là tra cú pháp.</p></div></details>
+
+  <div class="warn"><b>⚠️ Bẫy cú pháp riêng của pandas:</b> phải dùng <code class="inline">&amp;</code> và <code class="inline">|</code> thay cho <code class="inline">and</code> / <code class="inline">or</code>, và <b>mỗi điều kiện phải bọc trong ngoặc tròn</b>. Viết <code class="inline">df[df.a==1 and df.b==2]</code> sẽ báo lỗi khó hiểu <i>"truth value of a Series is ambiguous"</i>. Đây là lỗi số một của người mới học pandas.</div>
+
+  <h3>2. Sắp xếp và lấy Top N</h3>
+  <div class="runner" data-lesson="d2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">sap_xep.py</span></div>
+    <textarea class="code" rows="14" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Trà sữa","Bánh ngọt"],
+    "so_luong": [2, 1, 3, 2, 4],
+    "don_gia":  [35000, 45000, 25000, 50000, 30000],
+})
+
+print("--- Đắt nhất trước ---")
+print(df.sort_values("don_gia", ascending=False))
+
+print("\n--- Top 2 bán nhiều nhất ---")
+print(df.sort_values("so_luong", ascending=False).head(2))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>3. Tạo cột mới — sức mạnh thật sự</h3>
+  <p>Đây là chỗ pandas bỏ xa vòng lặp: một phép tính áp dụng cho <b>cả cột</b> cùng lúc, không cần vòng lặp nào.</p>
+  <div class="runner" data-lesson="d2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">cot_moi.py</span></div>
+    <textarea class="code" rows="16" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Trà sữa"],
+    "so_luong": [2, 1, 3, 2],
+    "don_gia":  [35000, 45000, 25000, 50000],
+})
+
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]        # cả cột cùng lúc
+df["ty_trong"]   = (df["thanh_tien"] / df["thanh_tien"].sum() * 100).round(1)
+
+print(df)
+print("\nTổng doanh thu:", df["thanh_tien"].sum(), "đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 <b>Đây là ý tưởng quan trọng nhất của pandas:</b> thao tác trên cả cột thay vì lặp từng hàng. Với 5 hàng thì không khác gì, nhưng với 500.000 hàng thì nhanh hơn vòng lặp Python hàng chục lần.</div>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D2</span>
+    <p>Từ bảng dưới: (1) thêm cột <code class="inline">thanh_tien</code>, (2) lọc ra dòng thuộc <b>đồ uống</b> có <code class="inline">thanh_tien</code> trên 50.000, (3) sắp xếp giảm dần theo <code class="inline">thanh_tien</code>.</p>
+    <div class="runner" data-lesson="d2">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d2.py</span></div>
+      <textarea class="code" rows="12" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Trà sữa","Bánh ngọt","Nước suối"],
+    "danh_muc": ["đồ uống","đồ uống","đồ ăn","đồ uống","đồ ăn","đồ uống"],
+    "so_luong": [2, 1, 3, 2, 4, 5],
+    "don_gia":  [35000, 45000, 25000, 50000, 30000, 15000],
+})
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Làm ba bước riêng biệt, gán vào biến mới sau mỗi bước, đừng viết dồn một dòng. Nhớ bọc ngoặc quanh từng điều kiện và dùng <code class="inline">&amp;</code>.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+ket_qua = df[(df["danh_muc"] == "đồ uống") & (df["thanh_tien"] > 50000)]
+ket_qua = ket_qua.sort_values("thanh_tien", ascending=False)
+
+print(ket_qua)</pre></div></details>
+  </div>
+</section>
+
+<section class="lesson" id="d3">
+  <div class="eyebrow">Bài D3 / Pandas</div>
+  <h2>groupby — báo cáo trong một dòng</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Tạo được báo cáo tổng hợp theo nhóm, và nhìn thấy rõ ba con đường bạn đã đi đều dẫn về cùng một đích.</div>
+
+  <h3>1. Bài toán quen thuộc, công cụ mới</h3>
+  <p>Ở bài 19 bạn viết khoảng 10 dòng để cộng dồn doanh thu theo sản phẩm. Ở bài S4 bạn làm bằng <code class="inline">GROUP BY</code>. Giờ là pandas:</p>
+  <div class="runner" data-lesson="d3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">groupby_co_ban.py</span></div>
+    <textarea class="code" rows="18" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Cà phê sữa","Trà sữa","Bánh mì","Cà phê sữa"],
+    "danh_muc": ["đồ uống","đồ uống","đồ ăn","đồ uống","đồ uống","đồ ăn","đồ uống"],
+    "so_luong": [2, 1, 3, 2, 1, 1, 4],
+    "don_gia":  [35000, 45000, 25000, 35000, 50000, 25000, 35000],
+})
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+print("--- Doanh thu theo sản phẩm ---")
+print(df.groupby("san_pham")["thanh_tien"].sum().sort_values(ascending=False))
+
+print("\n--- Doanh thu theo danh mục ---")
+print(df.groupby("danh_muc")["thanh_tien"].sum())
+
+print("\n--- Đếm số lần xuất hiện mỗi sản phẩm ---")
+print(df["san_pham"].value_counts())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Cùng một báo cáo, ba con đường — bấm để so sánh</summary><div class="dbody"><table class="cmp">
+  <tr><th>Python thuần (bài 19)</th><th>SQL (bài S4)</th><th>pandas (bài này)</th></tr>
+  <tr><td><pre>theo_sp = {}
+for d in don_hang:
+    ten = d["ten"]
+    tien = d["sl"]*d["gia"]
+    theo_sp[ten] = \
+      theo_sp.get(ten,0) + tien</pre></td>
+  <td><pre>SELECT ten,
+       SUM(sl*gia) AS dt
+FROM don_hang
+GROUP BY ten
+ORDER BY dt DESC;</pre></td>
+  <td><pre>df.groupby("ten")["thanh_tien"] \
+  .sum() \
+  .sort_values(ascending=False)</pre></td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> cả ba đều là <b>chia nhóm → tính trong từng nhóm → sắp xếp</b>. Python thuần dạy bạn <i>cơ chế</i>, SQL dạy bạn <i>lấy dữ liệu tận gốc</i>, pandas dạy bạn <i>làm nhanh trên máy</i>. Trong công việc thật, một người phân tích dùng cả ba trong cùng một ngày.</p></div></details>
+
+  <h3>2. Nhiều phép tính cùng lúc với agg</h3>
+  <div class="runner" data-lesson="d3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">agg_nhieu_phep.py</span></div>
+    <textarea class="code" rows="18" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Cà phê sữa","Trà sữa","Bánh mì","Cà phê sữa"],
+    "so_luong": [2, 1, 3, 2, 1, 1, 4],
+    "don_gia":  [35000, 45000, 25000, 35000, 50000, 25000, 35000],
+})
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+bao_cao = df.groupby("san_pham").agg(
+    so_don     = ("so_luong", "count"),
+    tong_sl    = ("so_luong", "sum"),
+    doanh_thu  = ("thanh_tien", "sum"),
+    tb_moi_don = ("thanh_tien", "mean"),
+).sort_values("doanh_thu", ascending=False)
+
+print(bao_cao)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">💡 Cú pháp <code class="inline">ten_cot_moi = ("cot_goc", "phep_tinh")</code> tương đương <code class="inline">SUM(x) AS ten_moi</code> trong SQL, và giúp bảng kết quả có tên cột đọc được ngay thay vì tên máy tự sinh khó hiểu.</div>
+
+  <h3>3. pivot_table — bảng chéo như trong Excel</h3>
+  <div class="runner" data-lesson="d3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">pivot.py</span></div>
+    <textarea class="code" rows="18" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "ngay":      ["01/07","01/07","02/07","02/07","03/07","03/07","03/07"],
+    "danh_muc":  ["đồ uống","đồ ăn","đồ uống","đồ ăn","đồ uống","đồ ăn","đồ uống"],
+    "thanh_tien":[105000, 75000, 90000, 50000, 140000, 60000, 70000],
+})
+
+bang = pd.pivot_table(df,
+    index="ngay",              # hàng
+    columns="danh_muc",        # cột
+    values="thanh_tien",
+    aggfunc="sum",
+    fill_value=0)
+
+print(bang)
+print("\nTổng mỗi ngày:")
+print(bang.sum(axis=1))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="pitfall"><summary>⚠️ Lỗi thường gặp ở bài này</summary><div class="dbody">
+  <p><b>1. Quên tạo cột trước khi group</b> → <code class="inline">KeyError: 'thanh_tien'</code>. Phải tính <code class="inline">df["thanh_tien"] = ...</code> <b>trước</b> khi gọi <code class="inline">groupby</code>.</p>
+  <p><b>2. Nhầm groupby trả về cái gì</b> → <code class="inline">df.groupby("a")</code> một mình không in ra bảng, nó chỉ là "kế hoạch chia nhóm". Phải nối thêm phép tính: <code class="inline">.sum()</code>, <code class="inline">.mean()</code>, <code class="inline">.agg(...)</code>.</p>
+  <p><b>3. Kết quả có tên cột lạ</b> → dùng <code class="inline">.reset_index()</code> để biến nhóm từ chỉ mục thành cột bình thường, dễ xuất ra Excel hơn.</p>
+  </div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D3</span>
+    <p>Với bảng ở mục 2, tạo báo cáo theo <code class="inline">san_pham</code> gồm: tổng số lượng, tổng doanh thu, và <b>tỷ trọng doanh thu (%)</b> trên tổng toàn quán. Sắp xếp giảm dần theo doanh thu.</p>
+    <div class="runner" data-lesson="d3">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d3.py</span></div>
+      <textarea class="code" rows="12" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Cà phê sữa","Trà sữa","Bánh mì","Cà phê sữa"],
+    "so_luong": [2, 1, 3, 2, 1, 1, 4],
+    "don_gia":  [35000, 45000, 25000, 35000, 50000, 25000, 35000],
+})
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Dùng <code class="inline">.agg()</code> để có hai cột đầu, rồi tạo cột tỷ trọng bằng cách chia cho <code class="inline">.sum()</code> của chính cột doanh thu vừa tạo.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>bc = df.groupby("san_pham").agg(
+    tong_sl   = ("so_luong", "sum"),
+    doanh_thu = ("thanh_tien", "sum"),
+)
+
+bc["ty_trong_%"] = (bc["doanh_thu"] / bc["doanh_thu"].sum() * 100).round(1)
+bc = bc.sort_values("doanh_thu", ascending=False)
+
+print(bc)
+print("\nTổng doanh thu toàn quán:", bc["doanh_thu"].sum(), "đ")</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Bản pandas</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Viết lại phần báo cáo của dự án Nhà Nắng bằng pandas. So sánh số dòng code với bản Python thuần ở bài 22 — và quan trọng hơn, kiểm tra hai bản có ra <b>cùng một con số</b> không.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Viết lại cùng một chức năng bằng công cụ khác rồi đối chiếu kết quả là <b>kỹ thuật kiểm chứng chuyên nghiệp</b>. Hai cách tính độc lập ra cùng con số thì con số đó gần như chắc chắn đúng. Đây cũng là câu chuyện tốt để kể trong buổi phỏng vấn.</div>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" id="qd">
+  <div class="eyebrow">Kiểm tra ? / Track Pandas (bài D1–D3)</div>
+  <h2>Kiểm tra track Pandas</h2>
+  <p>8 câu trắc nghiệm. Hãy "chạy trong đầu" trước khi chọn — đừng mở runner ra thử. Đạt từ 6/8 là ổn.</p>
+
+  <div class="quiz" data-lesson="qd">
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">1. <code>df.shape</code> trả về cái gì?</p>
+      <label><input type="radio"> Tên các cột</label>
+      <label><input type="radio"> Cặp (số hàng, số cột)</label>
+      <label><input type="radio"> Kiểu dữ liệu của từng cột</label>
+      <div class="qz-why">Muốn tên cột thì dùng <code>df.columns</code>, muốn kiểu dữ liệu thì <code>df.info()</code>.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">2. Cách nào chọn ĐÚNG hai cột <code>ten</code> và <code>gia</code>?</p>
+      <label><input type="radio"> df["ten", "gia"]</label>
+      <label><input type="radio"> df("ten", "gia")</label>
+      <label><input type="radio"> df[["ten", "gia"]]</label>
+      <div class="qz-why">Hai lớp ngoặc: ngoặc ngoài là "lấy", ngoặc trong là "danh sách các cột cần lấy".</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">3. Vì sao <code>df[df.a==1 and df.b==2]</code> bị lỗi?</p>
+      <label><input type="radio"> pandas cần <code>&</code> và ngoặc quanh từng điều kiện, không dùng <code>and</code></label>
+      <label><input type="radio"> Phải viết <code>df.loc</code> thay vì <code>df[]</code></label>
+      <label><input type="radio"> Không được so sánh bằng <code>==</code> trong pandas</label>
+      <div class="qz-why">Đúng phải là <code>df[(df.a==1) & (df.b==2)]</code>. Đây là lỗi số một của người mới học pandas.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">4. <code>df["tien"] = df["sl"] * df["gia"]</code> làm gì?</p>
+      <label><input type="radio"> Chỉ tính cho hàng đầu tiên</label>
+      <label><input type="radio"> Tạo cột mới, tính cho TẤT CẢ các hàng cùng lúc</label>
+      <label><input type="radio"> Báo lỗi vì chưa có vòng lặp</label>
+      <div class="qz-why">Đây là ý tưởng cốt lõi của pandas: thao tác trên cả cột, không cần vòng lặp.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">5. <code>df.groupby("san_pham")</code> đứng một mình sẽ in ra gì?</p>
+      <label><input type="radio"> Bảng đã nhóm sẵn</label>
+      <label><input type="radio"> Danh sách các nhóm</label>
+      <label><input type="radio"> Không ra bảng — cần nối thêm phép tính như .sum()</label>
+      <div class="qz-why"><code>groupby</code> chỉ là "kế hoạch chia nhóm". Phải nối <code>.sum()</code>, <code>.mean()</code> hoặc <code>.agg()</code> mới ra kết quả.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">6. Lệnh pandas nào tương đương <code>ORDER BY gia DESC</code> trong SQL?</p>
+      <label><input type="radio"> df.sort_values("gia", ascending=False)</label>
+      <label><input type="radio"> df.groupby("gia")</label>
+      <label><input type="radio"> df.describe("gia")</label>
+      <div class="qz-why"><code>ascending=False</code> chính là <code>DESC</code>. Bỏ tham số này thì mặc định tăng dần.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">7. Bốn lệnh nên chạy đầu tiên khi nhận một bảng dữ liệu lạ là gì?</p>
+      <label><input type="radio"> groupby, agg, pivot_table, sort_values</label>
+      <label><input type="radio"> head, info, describe, columns</label>
+      <label><input type="radio"> mean, median, std, sum</label>
+      <div class="qz-why">Nhìn dữ liệu trước, phân tích sau. <code>info()</code> còn cho biết cột nào có ô trống — thứ dễ làm sai mọi con số phía sau.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">8. Vì sao khoá học bắt bạn học Python thuần (bài 19) TRƯỚC pandas?</p>
+      <label><input type="radio"> Vì pandas khó cài đặt</label>
+      <label><input type="radio"> Vì pandas chỉ dùng cho dữ liệu lớn</label>
+      <label><input type="radio"> Vì hiểu cơ chế "tách → đổi kiểu → cộng dồn" giúp bạn đọc hiểu và kiểm chứng kết quả pandas</label>
+      <div class="qz-why">Người chỉ biết gọi hàm sẽ không phát hiện được khi kết quả sai. Người hiểu bản chất thì có.</div>
+    </div>
+
+    <div class="qz-actions">
+      <button class="btn btn-run qz-grade">✔ Chấm điểm</button>
+      <button class="btn btn-reset qz-retry" style="color:var(--muted);border-color:var(--line)">↺ Làm lại</button>
+      <span class="qz-score"></span>
+    </div>
+  </div>
+</section>
+
 <div class="lesson-nav" id="lessonNav">
   <button class="btn-nav" id="btnPrev">← Bài trước</button>
   <button class="btn-nav primary" id="btnNext">Bài tiếp theo →</button>
@@ -5331,9 +6749,42 @@ WHERE hang = 1;</pre></div></details>
 
 <div id="pystatus"><span class="spinner"></span><span id="pystatusText">Đang tải Python…</span></div>
 
+
+<button id="tgBtn" aria-label="Mở trợ giảng"><span class="tg-ico">?_</span> Trợ giảng</button>
+<div id="tgScrim"></div>
+<aside id="tgPanel" aria-label="Trợ giảng">
+  <div class="tg-head">
+    <div>
+      <h3>Trợ giảng</h3>
+      <p>Chạy hoàn toàn trong trình duyệt — không cần mạng, không gửi code đi đâu.</p>
+    </div>
+    <button id="tgClose" aria-label="Đóng">×</button>
+  </div>
+  <div class="tg-tabs">
+    <button class="tg-tab on" data-tab="loi">🩺 Giải mã lỗi</button>
+    <button class="tg-tab" data-tab="tra">🔎 Tra cú pháp</button>
+    <button class="tg-tab" data-tab="map">🗺️ Học ở bài nào</button>
+  </div>
+  <div class="tg-pane on" data-pane="loi">
+    <label for="tgErrIn">Dán thông báo lỗi vào đây</label>
+    <textarea id="tgErrIn" spellcheck="false" placeholder="IndentationError: unexpected indent"></textarea>
+    <button id="tgErrClear">Xoá</button>
+    <div id="tgErrOut"></div>
+  </div>
+  <div class="tg-pane" data-pane="tra">
+    <label for="tgQ">Gõ ký hiệu hoặc từ khoá</label>
+    <input id="tgQ" type="text" spellcheck="false" placeholder="for, return, :,.0f, thụt lề…">
+    <div id="tgQOut"></div>
+  </div>
+  <div class="tg-pane" data-pane="map">
+    <p class="tg-empty" style="margin-top:0">Mỗi cú pháp được dạy chính thức ở đúng một bài. Gặp ký hiệu lạ trong lời giải, tra ở đây để biết nó thuộc bài nào.</p>
+    <div id="tgMapOut"></div>
+  </div>
+</aside>
+
 <script>
 /* ================= Điều hướng bài học ================= */
-const LESSONS = ["l0","dx0","l1","l2","l3","l4","l5","p1","q1","l6","l7","l8","l9","p2","q2","l10","l11","l12","l13","l14","l15","p3","q3","l16","l17","l18","l19","l20","l21","p4","q4","l22","e1","e2","e3","e4","s1","s2","s3","s4","s5","s6","s7","s8","s9","ps","qs"];
+const LESSONS = ["l0","dx0","l1","l2","l3","l4","l5","p1","q1","l6","l7","l8","l9","p2","q2","l10","l11","l12","l13","l14","l15","p3","q3","l16","l17","l18","l19","l20","l21","p4","q4","l22","e1","e2","e3","e4","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","ps","qs","m1","m2","m3","m4","m5","qm","d1","d2","d3","qd"];
 let current = "l0";
 
 const store = (() => {           // localStorage an toàn (fallback bộ nhớ tạm)
@@ -5443,6 +6894,11 @@ async function runCode(runner){
   btn.disabled = true;
   try{
     const py = await loadPyodideOnce();
+    // Tự tải thư viện (pandas, numpy...) khi code có lệnh import
+    if(/^\s*(import|from)\s+/m.test(ta.value)){
+      out.innerHTML = '<span class="sysmsg">Đang tải thư viện (lần đầu có thể mất 10-20 giây)...</span>';
+      try{ await py.loadPackagesFromImports(ta.value); }catch(e){}
+    }
     out.textContent = "";
     py.setStdout({batched: t => { out.append(t + "\n"); }});
     py.setStderr({batched: t => {
@@ -5458,6 +6914,12 @@ async function runCode(runner){
     if(ix > -1) msg = msg.slice(ix);
     const s = document.createElement("span"); s.className="err"; s.textContent = "❌ Lỗi:\n" + msg;
     out.textContent = ""; out.append(s);
+    if(typeof window.tgShowError === "function"){
+      const hb = document.createElement("button");
+      hb.type = "button"; hb.className = "errhelp"; hb.textContent = "🩺 Giải thích lỗi này";
+      hb.addEventListener("click", () => window.tgShowError(msg));
+      out.append("\n"); out.append(hb);
+    }
   }finally{
     btn.disabled = false;
   }
@@ -5624,10 +7086,582 @@ document.querySelectorAll(".quiz").forEach((quiz, qi) => {
   });
 });
 
+/* ================= Terminal giả lập (máy ảo trong trình duyệt) ================= */
+function seedFS(){
+  return {
+    "hello.py": {f:'ten = "bạn"\nprint("Chào " + ten + " — Python đang chạy thật!")\nprint("2 + 2 =", 2 + 2)'},
+    "bao_cao.py": {f:'don_hang = [("Ca phe sua",2,35000),("Tra dao",1,45000),("Banh mi",3,25000)]\ntong = 0\nfor ten, sl, gia in don_hang:\n    tien = sl * gia\n    tong += tien\n    print(f"{ten:<12} {sl} x {gia:>6} = {tien:>7}")\nprint("-" * 36)\nprint(f"TONG DOANH THU: {tong} d")'},
+    "phan_tich.py": {f:'import pandas as pd\n\ndf = pd.DataFrame({\n    "san_pham": ["Ca phe sua","Tra dao","Banh mi","Ca phe sua"],\n    "so_luong": [2,1,3,2],\n    "don_gia":  [35000,45000,25000,35000],\n})\ndf["thanh_tien"] = df["so_luong"] * df["don_gia"]\nprint(df.groupby("san_pham")["thanh_tien"].sum())'},
+    "du_lieu": {d:{ "ghi_chu.txt": {f:"Thu muc nay de chua du lieu cua quan."} }}
+  };
+}
+
+document.querySelectorAll(".termsim").forEach(term => {
+  const screen = term.querySelector(".ts-screen");
+  const input  = term.querySelector(".ts-in");
+  const ps1El  = term.querySelector(".ts-ps1");
+  const tasksWrap = term.querySelector(".ts-tasks");
+  const doneEl = term.querySelector(".ts-done");
+  const tasks  = JSON.parse(term.dataset.tasks || "[]");
+  let fs, cwd, venv, installed, git, hist, hi, busy;
+
+  /* ---------- vẽ danh sách nhiệm vụ ---------- */
+  if(tasks.length){
+    tasksWrap.innerHTML = "<b>🎯 Nhiệm vụ</b>" + tasks.map(t =>
+      `<div class="ts-task" data-key="${t[0]}"><span class="bx">✓</span><span>${t[1]}</span></div>`
+    ).join("") + '<div class="ts-done">🎉 Xong hết nhiệm vụ! Bạn vừa dùng terminal thật sự.</div>';
+  }
+
+  function markTask(key){
+    if(!key) return;
+    const el = term.querySelector(`.ts-task[data-key="${key}"]`);
+    if(el && !el.classList.contains("ok")){
+      el.classList.add("ok");
+      const all = [...term.querySelectorAll(".ts-task")];
+      if(all.length && all.every(t => t.classList.contains("ok"))){
+        term.querySelector(".ts-done").classList.add("show");
+        markDone(term.dataset.lesson);
+      }
+    }
+  }
+
+  /* ---------- màn hình ---------- */
+  function say(txt, cls){
+    const d = document.createElement("div");
+    if(cls) d.className = cls;
+    d.textContent = txt;
+    screen.appendChild(d);
+    screen.scrollTop = screen.scrollHeight;
+  }
+  function sayHTML(html){
+    const d = document.createElement("div");
+    d.innerHTML = html;
+    screen.appendChild(d);
+    screen.scrollTop = screen.scrollHeight;
+  }
+  function ps1(){
+    return (venv ? "(.venv) " : "") + "~/" + cwd.join("/") + "$";
+  }
+  function refreshPs1(){ ps1El.textContent = ps1(); }
+
+  /* ---------- hệ thống file ảo ---------- */
+  function node(path){                       // path: mảng
+    let cur = fs;
+    for(const p of path){
+      if(!cur[p] || !cur[p].d) return null;
+      cur = cur[p].d;
+    }
+    return cur;
+  }
+  function here(){ return node(cwd); }
+
+  /* ---------- các lệnh ---------- */
+  const CMD = {
+    help(){
+      sayHTML(`<span class="o">Các lệnh dùng được trong máy ảo này:</span>
+<span class="g">  pwd</span>                    <span class="o">đang đứng ở thư mục nào</span>
+<span class="g">  ls</span> / <span class="g">dir</span>              <span class="o">liệt kê file trong thư mục</span>
+<span class="g">  cd &lt;thư mục&gt;</span>           <span class="o">đi vào thư mục ( cd .. để lùi ra )</span>
+<span class="g">  mkdir &lt;tên&gt;</span>            <span class="o">tạo thư mục mới</span>
+<span class="g">  cat &lt;file&gt;</span>             <span class="o">xem nội dung file</span>
+<span class="g">  python &lt;file.py&gt;</span>       <span class="o">CHẠY THẬT file Python đó</span>
+<span class="g">  python --version</span>       <span class="o">xem phiên bản Python</span>
+<span class="g">  python -m venv .venv</span>   <span class="o">tạo môi trường ảo</span>
+<span class="g">  source .venv/bin/activate</span> <span class="o">bật môi trường ảo</span>
+<span class="g">  deactivate</span>             <span class="o">tắt môi trường ảo</span>
+<span class="g">  pip install &lt;tên&gt;</span>      <span class="o">cài thư viện</span>
+<span class="g">  pip list</span>               <span class="o">xem thư viện đã cài</span>
+<span class="g">  pip freeze</span>             <span class="o">xuất danh sách thư viện</span>
+<span class="g">  git init / add . / commit -m "..." / status / log</span>
+<span class="g">  clear</span>                  <span class="o">xoá màn hình</span>`);
+    },
+    pwd(){ say("/home/ban/" + cwd.join("/"), "o"); return "pwd"; },
+    ls(){
+      const h = here();
+      const keys = Object.keys(h);
+      if(!keys.length){ say("(thư mục rỗng)", "o"); return "ls"; }
+      sayHTML(keys.map(k => h[k].d
+        ? `<span class="g">${k}/</span>`
+        : `<span class="o">${k}</span>`).join("   "));
+      return "ls";
+    },
+    cd(args){
+      const t = args[0];
+      if(!t || t === "~"){ cwd = []; refreshPs1(); return "cd"; }
+      if(t === ".."){
+        if(cwd.length) cwd.pop();
+        refreshPs1(); return "cd";
+      }
+      const h = here();
+      if(h[t] && h[t].d){ cwd.push(t); refreshPs1(); return "cd"; }
+      say(`cd: ${t}: Không tìm thấy thư mục này`, "e");
+      say("Gõ ls để xem thư mục hiện có gì.", "o");
+    },
+    mkdir(args){
+      const t = args[0];
+      if(!t){ say("mkdir: thiếu tên thư mục. Ví dụ: mkdir quan-cafe", "e"); return; }
+      if(/[\s]/.test(t)){ say("mkdir: tên thư mục không nên có khoảng trắng — dùng dấu gạch ngang.", "e"); return; }
+      const h = here();
+      if(h[t]){ say(`mkdir: '${t}' đã tồn tại`, "e"); return; }
+      h[t] = {d:{}};
+      say(`Đã tạo thư mục '${t}'`, "g");
+      return "mkdir";
+    },
+    cat(args){
+      const t = args[0], h = here();
+      if(!t || !h[t] || h[t].d){ say(`cat: ${t||""}: Không tìm thấy file`, "e"); return; }
+      say(h[t].f, "o");
+      return "cat";
+    },
+    clear(){ screen.innerHTML = ""; },
+    echo(args){ say(args.join(" ").replace(/^["']|["']$/g,""), "o"); },
+    deactivate(){
+      if(!venv){ say("Chưa bật môi trường ảo nào.", "e"); return; }
+      venv = false; refreshPs1();
+      say("Đã tắt môi trường ảo (chú ý đầu dòng không còn chữ .venv).", "g");
+      return "deactivate";
+    },
+  };
+  CMD.dir = CMD.ls;
+  CMD.type = CMD.cat;
+
+  /* ---------- pip ---------- */
+  function doPip(args){
+    const sub = args[0];
+    if(sub === "install"){
+      const pkg = args[1];
+      if(!pkg){ say("pip: thiếu tên thư viện. Ví dụ: pip install pandas", "e"); return; }
+      if(!venv){
+        say(`⚠️  Bạn đang cài '${pkg}' ra ngoài môi trường ảo (cài chung cho cả máy).`, "e");
+        say("Chạy được, nhưng về lâu dài các dự án sẽ giẫm chân nhau. Nên tạo .venv trước.", "o");
+      }
+      say(`Collecting ${pkg}`, "o");
+      say(`Successfully installed ${pkg}-2.2.3`, "g");
+      installed.add(pkg);
+      return "pipinstall";
+    }
+    if(sub === "list" || sub === "freeze"){
+      if(!installed.size){ say("(chưa cài thư viện nào)", "o"); return "piplist"; }
+      [...installed].forEach(p => say(sub === "freeze" ? `${p}==2.2.3` : `${p}    2.2.3`, "o"));
+      return "piplist";
+    }
+    if(sub === "uninstall"){
+      installed.delete(args[1]);
+      say(`Successfully uninstalled ${args[1]}`, "g");
+      return;
+    }
+    say("pip: lệnh chưa hỗ trợ trong máy ảo này. Thử: pip install / pip list / pip freeze", "e");
+  }
+
+  /* ---------- git ---------- */
+  function doGit(args){
+    const sub = args[0];
+    if(sub === "init"){
+      if(git.init){ say("Thư mục này đã là kho Git rồi.", "o"); return; }
+      git.init = true;
+      say("Initialized empty Git repository in /home/ban/" + (cwd.length ? cwd.join("/") + "/" : "") + ".git/", "g");
+      return "gitinit";
+    }
+    if(!git.init && sub !== "config" && sub !== "--version"){
+      say("fatal: not a git repository", "e");
+      say("Chạy 'git init' trước để biến thư mục này thành kho Git.", "o");
+      return;
+    }
+    if(sub === "status"){
+      if(git.staged) say("Changes to be committed:  (đã sẵn sàng commit)", "g");
+      else if(git.commits.length) say("nothing to commit, working tree clean", "o");
+      else { say("Untracked files:", "o"); say("  hello.py  bao_cao.py", "e"); say('Dùng "git add ." để đưa vào danh sách chuẩn bị lưu.', "o"); }
+      return "gitstatus";
+    }
+    if(sub === "add"){
+      git.staged = true;
+      say("Đã thêm mọi thay đổi vào danh sách chuẩn bị lưu.", "g");
+      return "gitadd";
+    }
+    if(sub === "commit"){
+      const m = term.dataset._raw && term.dataset._raw.match(/-m\s+["'](.+?)["']/);
+      if(!git.staged){ say("nothing added to commit — chạy 'git add .' trước.", "e"); return; }
+      if(!m){ say('git commit cần lời mô tả: git commit -m "Mo ta viec ban da lam"', "e"); return; }
+      git.commits.push(m[1]); git.staged = false;
+      say(`[main ${(Math.random().toString(16).slice(2,9))}] ${m[1]}`, "g");
+      say(" 2 files changed, 18 insertions(+)", "o");
+      return "gitcommit";
+    }
+    if(sub === "log"){
+      if(!git.commits.length){ say("chưa có commit nào", "o"); return; }
+      git.commits.slice().reverse().forEach(c => say(Math.random().toString(16).slice(2,9) + " " + c, "o"));
+      return "gitlog";
+    }
+    if(sub === "remote"){ git.remote = true; say("Đã kết nối tới kho trên GitHub.", "g"); return "gitremote"; }
+    if(sub === "push"){
+      if(!git.commits.length){ say("Chưa có gì để đẩy lên — hãy commit trước.", "e"); return; }
+      say("Enumerating objects: 6, done.", "o");
+      say("To https://github.com/ban/quan-cafe.git", "o");
+      say(" * [new branch]      main -> main", "g");
+      say("✅ Code của bạn đã nằm trên GitHub — có thể gửi link cho người khác xem.", "g");
+      return "gitpush";
+    }
+    if(sub === "config" || sub === "--version"){ say("git version 2.47.0", "o"); return; }
+    say("git: lệnh chưa hỗ trợ trong máy ảo này.", "e");
+  }
+
+  /* ---------- chạy Python thật bằng Pyodide ---------- */
+  async function doPython(args){
+    if(args[0] === "--version" || args[0] === "-V"){
+      say("Python 3.12.7", "o"); return "pyver";
+    }
+    if(args[0] === "-m" && args[1] === "venv"){
+      const name = args[2] || ".venv";
+      here()[name] = {d:{}};
+      say(`Đã tạo môi trường ảo '${name}'.`, "g");
+      say("Bật nó lên bằng:  source .venv/bin/activate", "o");
+      return "venv";
+    }
+    const file = args[0];
+    if(!file){ say("Thiếu tên file. Ví dụ: python hello.py", "e"); return; }
+    const h = here();
+    if(!h[file] || h[file].d){
+      say(`python: can't open file '${file}': No such file or directory`, "e");
+      say("Gõ ls để xem thư mục này có file nào.", "o");
+      return;
+    }
+    if(!file.endsWith(".py")){ say("File Python phải có đuôi .py", "e"); return; }
+
+    const code = h[file].f;
+    busy = true;
+    say("(đang chạy…)", "o");
+    try{
+      const py = await loadPyodideOnce();
+      if(/^\s*(import|from)\s+/m.test(code)){
+        try{ await py.loadPackagesFromImports(code); }catch(e){}
+      }
+      let buf = [];
+      py.setStdout({batched: t => buf.push(t)});
+      py.setStderr({batched: t => buf.push("!!" + t)});
+      await py.runPythonAsync(code);
+      screen.lastChild.remove();
+      buf.forEach(l => say(l.startsWith("!!") ? l.slice(2) : l, l.startsWith("!!") ? "e" : ""));
+      if(!buf.length) say("(chạy xong, chương trình không in gì)", "o");
+      markTask("runpy");
+      if(file === "phan_tich.py") markTask("runpandas");
+    }catch(err){
+      screen.lastChild.remove();
+      let m = String(err.message || err);
+      const ix = m.indexOf('File "<exec>"');
+      if(ix > -1) m = m.slice(ix);
+      say("❌ Lỗi:", "e"); say(m, "e");
+    }finally{ busy = false; }
+  }
+
+  /* ---------- bộ điều phối ---------- */
+  async function exec(raw){
+    term.dataset._raw = raw;
+    const parts = raw.trim().split(/\s+/);
+    const cmd = parts[0], args = parts.slice(1);
+    if(!cmd) return;
+
+    if(/^(source\s+)?\.?\/?\.venv[\/\\](bin[\/\\]activate|Scripts[\/\\]activate)$/.test(raw.trim())
+       || raw.trim() === "source .venv/bin/activate" || raw.trim() === ".venv\\Scripts\\activate"){
+      if(!here()[".venv"]){ say("Chưa có môi trường ảo. Tạo trước bằng: python -m venv .venv", "e"); return; }
+      venv = true; refreshPs1();
+      say("Đã bật môi trường ảo — chú ý đầu dòng giờ có chữ (.venv).", "g");
+      return markTask("activate");
+    }
+    if(cmd === "python" || cmd === "python3"){ return markTask(await doPython(args)); }
+    if(cmd === "pip" || cmd === "pip3"){ return markTask(doPip(args)); }
+    if(cmd === "git"){ return markTask(doGit(args)); }
+    if(CMD[cmd]){ return markTask(CMD[cmd](args)); }
+
+    say(`${cmd}: không tìm thấy lệnh này`, "e");
+    say("Gõ  help  để xem danh sách lệnh dùng được.", "o");
+  }
+
+  /* ---------- vòng lặp nhập ---------- */
+  input.addEventListener("keydown", async e => {
+    if(e.key === "Enter"){
+      if(busy) return;
+      const raw = input.value;
+      sayHTML(`<span class="u">${ps1()} ${raw.replace(/</g,"&lt;")}</span>`);
+      input.value = "";
+      if(raw.trim()){ hist.push(raw); hi = hist.length; }
+      await exec(raw);
+    }
+    if(e.key === "ArrowUp"){ e.preventDefault(); if(hi > 0){ hi--; input.value = hist[hi]; } }
+    if(e.key === "ArrowDown"){ e.preventDefault(); if(hi < hist.length-1){ hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ""; } }
+  });
+  term.querySelector(".ts-screen").addEventListener("click", () => input.focus());
+
+  function reset(){
+    fs = seedFS(); cwd = []; venv = false; installed = new Set();
+    git = {init:false, staged:false, commits:[], remote:false};
+    hist = []; hi = 0; busy = false;
+    screen.innerHTML = "";
+    term.querySelectorAll(".ts-task").forEach(t => t.classList.remove("ok"));
+    const d = term.querySelector(".ts-done"); if(d) d.classList.remove("show");
+    refreshPs1();
+    sayHTML('<span class="o">Máy ảo đã sẵn sàng. Gõ </span><span class="g">help</span><span class="o"> để xem các lệnh dùng được.</span>');
+  }
+  term.querySelector(".ts-reset").addEventListener("click", reset);
+  reset();
+});
+
 /* Mở đúng bài theo #hash trên URL */
 /* Ban đầu: thu gọn mọi track, showLesson sẽ mở track chứa bài hiện tại */
 tracks.forEach(t => setTrack(t, false));
 showLesson(location.hash ? location.hash.slice(1) : "l0", false);
+
+/* ================= TRỢ GIẢNG OFFLINE ================= */
+const TG_BAI = {
+  l1:"Bài 1 — print()", l2:"Bài 2 — Biến & kiểu dữ liệu", l3:"Bài 3 — Tính toán với số",
+  l4:"Bài 4 — Chuỗi (string)", l5:"Bài 5 — input()", l6:"Bài 6 — if / elif / else",
+  l7:"Bài 7 — Vòng lặp for & while", l8:"Bài 8 — List", l9:"Bài 9 — Hàm",
+  l10:"Bài 10 — Dictionary & dự án nhỏ", l11:"Bài 11 — try / except", l12:"Bài 12 — Đọc & ghi file",
+  l13:"Bài 13 — List nâng cao", l14:"Bài 14 — Module & thư viện", l15:"Bài 15 — Class",
+  l17:"Bài 17 — Dictionary chuyên sâu", l18:"Bài 18 — Tuple & Set", l19:"Bài 19 — CSV",
+  l20:"Bài 20 — Hàm nâng cao", l21:"Bài 21 — JSON"
+};
+
+/* k: cú pháp | a: từ khoá tìm | l: bài dạy | d: giải thích | e: ví dụ */
+const TG_CUPHAP = [
+{k:'print()', a:'in ra man hinh xuat hien thi', l:'l1', d:'In giá trị ra màn hình. Nhiều thứ cách nhau bởi dấu phẩy thì Python tự chèn một khoảng trắng.', e:'print("Xin chào", 2026)'},
+{k:'#', a:'comment ghi chu chu thich', l:'l1', d:'Mọi thứ sau dấu # trên cùng dòng bị Python bỏ qua — dùng để ghi chú cho người đọc.', e:'gia = 35000   # giá một ly'},
+{k:'=', a:'gan bien tao bien assign', l:'l2', d:'Gán: tính vế PHẢI trước, rồi cất kết quả vào tên ở vế TRÁI. Khác hoàn toàn dấu == (so sánh).', e:'tong = 5 + 3   # tong nhận giá trị 8'},
+{k:'int / float / str / bool', a:'kieu du lieu type so nguyen thuc chuoi logic', l:'l2', d:'Bốn kiểu cơ bản: int số nguyên, float số lẻ, str chuỗi (trong nháy), bool True/False. Sai kiểu là nguồn gốc của rất nhiều lỗi.', e:'type(3.14)   # <class \'float\'>'},
+{k:'int(x) / float(x) / str(x)', a:'chuyen doi kieu ep kieu convert', l:'l3', d:'Đổi kiểu. Rất hay dùng với input() vì input() luôn trả về chuỗi.', e:'tuoi = int("20") + 1   # 21'},
+{k:'+ - * /', a:'phep toan cong tru nhan chia', l:'l3', d:'Bốn phép cơ bản. Lưu ý: dấu / luôn cho ra số lẻ (float), kể cả 10 / 2 ra 5.0.', e:'print(10 / 4)   # 2.5'},
+{k:'//', a:'chia lay nguyen phan nguyen', l:'l3', d:'Chia lấy phần nguyên, bỏ phần lẻ.', e:'print(17 // 5)   # 3'},
+{k:'%', a:'chia lay du modulo chan le', l:'l3', d:'Chia lấy phần dư. Mẹo kinh điển: n % 2 == 0 nghĩa là n chẵn.', e:'print(17 % 5)   # 2'},
+{k:'**', a:'luy thua mu', l:'l3', d:'Luỹ thừa.', e:'print(2 ** 10)   # 1024'},
+{k:'round()', a:'lam tron', l:'l3', d:'Làm tròn số. Tham số thứ hai là số chữ số thập phân giữ lại.', e:'round(3.14159, 2)   # 3.14'},
+{k:'+= -= *=', a:'cong don gan gon tang bien', l:'l3', d:'Viết tắt của "lấy giá trị cũ, tính rồi cất lại". Biến phải tồn tại TRƯỚC đó.', e:'tong = 0\ntong += 5   # tong = tong + 5'},
+{k:'f"..."', a:'f-string chen bien dinh dang chuoi', l:'l4', d:'Chuỗi có chữ f phía trước: mọi thứ trong { } được tính ra giá trị rồi ghép vào chuỗi.', e:'ten = "Lan"\nprint(f"Chào {ten}!")'},
+{k:'{ } trong f-string', a:'ngoac nhon f-string bieu thuc goi ham', l:'l9', d:'Trong { } đặt được BẤT KỲ biểu thức nào ra giá trị: biến, phép tính, lời gọi hàm có sẵn hay hàm bạn tự viết.', e:'print(f"Tổng: {a + b}")\nprint(f"Dài: {len(ten)}")\nprint(f"Thuế: {tinh_thue(5000000)}")'},
+{k:':,.0f  :.2f  :>10', a:'dinh dang so dau phay lam tron can le format spec', l:'l4', d:'Phần SAU dấu hai chấm, nằm TRONG ngoặc nhọn, chỉ điều khiển cách hiển thị: dấu phẩy ngăn nghìn, .Nf số chữ số lẻ, > canh phải. Đặt ra ngoài ngoặc là in ra nguyên cụm ký tự.', e:'print(f"{1234567:,.0f}")   # 1,234,567\nprint(f"{3.14159:.2f}")    # 3.14'},
+{k:'"a" + "b"', a:'noi chuoi cong chuoi', l:'l4', d:'Dấu + nối hai chuỗi. Không cộng được chuỗi với số — phải str() số đó, hoặc dùng f-string.', e:'print("Tổng: " + str(100))'},
+{k:'"=" * 20', a:'lap chuoi nhan chuoi ke duong ke', l:'l4', d:'Chuỗi nhân số nguyên = lặp lại chuỗi đó. Dùng kẻ đường phân cách hoặc vẽ biểu đồ cột.', e:'print("-" * 30)'},
+{k:'.upper() .lower() .strip()', a:'chu hoa chu thuong cat khoang trang chuan hoa', l:'l4', d:'Công cụ của chuỗi: viết hoa, viết thường, cắt khoảng trắng thừa hai đầu. Chúng TRẢ VỀ chuỗi mới chứ không sửa chuỗi cũ.', e:'ten = "  lan  ".strip().title()   # "Lan"'},
+{k:'len()', a:'do dai so phan tu dem', l:'l4', d:'Độ dài: số ký tự của chuỗi, số phần tử của list, số key của dict.', e:'len("Python")   # 6'},
+{k:'chuoi[0]  chuoi[-1]', a:'index vi tri ky tu lay phan tu', l:'l4', d:'Lấy phần tử theo vị trí. Python đếm từ 0. Số âm đếm ngược từ cuối: -1 là phần tử cuối cùng.', e:'"Python"[0]    # "P"\n"Python"[-1]   # "n"'},
+{k:'[a:b]', a:'slicing cat lat cat chuoi lay doan', l:'l13', d:'Cắt lát: lấy từ vị trí a đến TRƯỚC vị trí b. Bỏ trống một đầu = lấy tới hết đầu đó.', e:'"Python"[0:3]   # "Pyt"\nds[:3]          # 3 phần tử đầu'},
+{k:'input()', a:'nhap du lieu nguoi dung hoi', l:'l5', d:'Dừng chương trình, chờ người dùng gõ. LUÔN trả về chuỗi — muốn tính toán phải bọc int() hoặc float().', e:'tuoi = int(input("Tuổi: "))'},
+{k:'== != > >= < <=', a:'so sanh dieu kien bang khac', l:'l6', d:'So sánh, cho ra True hoặc False. Hai dấu bằng == là SO SÁNH, một dấu bằng = là GÁN.', e:'if diem >= 8:'},
+{k:'if / elif / else', a:'dieu kien re nhanh neu', l:'l6', d:'Rẽ nhánh. Python xét từ trên xuống, nhánh nào đúng TRƯỚC thì chạy nhánh đó rồi bỏ qua phần còn lại. Nhớ dấu hai chấm và thụt lề 4 dấu cách.', e:'if diem >= 8:\n    print("Giỏi")\nelif diem >= 6.5:\n    print("Khá")\nelse:\n    print("Trung bình")'},
+{k:'thụt lề (indent)', a:'indent thut le khoang trang khoi lenh', l:'l6', d:'Python dùng thụt lề để biết dòng nào thuộc về khối nào. Cùng một khối phải thụt bằng nhau — chuẩn là 4 dấu cách. Thụt sai là lỗi ngay, không phải chuyện thẩm mỹ.', e:'if x > 0:\n    print("dương")   # thuộc if\nprint("xong")        # ngoài if'},
+{k:'and / or / not', a:'va hoac phu dinh ghep dieu kien', l:'l6', d:'and: cả hai cùng đúng. or: ít nhất một đúng. not: đảo ngược.', e:'if tuoi >= 18 and co_bang:'},
+{k:'A if đk else B', a:'if mot dong ternary toan tu ba ngoi rut gon', l:'l6', d:'if/else viết gọn một dòng, chỉ dùng khi mỗi nhánh cho ra ĐÚNG MỘT giá trị. Đọc theo thứ tự: xét điều kiện ở giữa trước.', e:'trang_thai = "Đạt" if diem >= 5 else "Trượt"'},
+{k:'None / is None', a:'none rong chua co gia tri null', l:'l6', d:'None nghĩa là "chưa có giá trị nào" — khác 0 và khác chuỗi rỗng. Kiểm tra bằng "is None", không dùng "== None".', e:'truoc = None\nif truoc is None:\n    print("mốc đầu tiên")'},
+{k:'for i in range(n)', a:'vong lap for lap n lan dem', l:'l7', d:'Lặp n lần, i nhận 0, 1, ... n-1. range(a, b) chạy từ a đến TRƯỚC b. range(a, b, c) thêm bước nhảy c.', e:'for i in range(1, 11):\n    print(i)'},
+{k:'for x in danh_sach', a:'duyet list lap qua danh sach', l:'l8', d:'Lấy lần lượt từng phần tử ra gán vào x rồi chạy thân vòng lặp. Tên x do bạn đặt.', e:'for gia in don_hang:\n    print(gia)'},
+{k:'for x in [1, 2, 3]', a:'duyet list viet thang literal trong for', l:'l8', d:'Y hệt kiểu trên, chỉ khác là list được viết thẳng vào dòng for thay vì đặt tên trước. Dùng khi vài giá trị cố định chỉ chạy một lần.', e:'for tn in [4_000_000, 8_000_000]:\n    print(tn)'},
+{k:'for i, x in enumerate(ds)', a:'enumerate so thu tu vi tri danh so', l:'l8', d:'Phát ra HAI giá trị mỗi vòng: vị trí trước, phần tử sau — nên vế trái cần hai biến. Vị trí đếm từ 0, muốn hiện "thứ 1" thì viết i + 1.', e:'for i, mon in enumerate(thuc_don):\n    print(f"{i + 1}. {mon}")'},
+{k:'while điều_kiện:', a:'while lap khi con dung vong lap vo tan', l:'l7', d:'Lặp chừng nào điều kiện còn đúng. Bắt buộc phải có dòng làm điều kiện tiến tới sai, nếu không chương trình treo.', e:'dem = 5\nwhile dem > 0:\n    dem -= 1'},
+{k:'break / continue', a:'thoat vong lap bo qua', l:'l7', d:'break: thoát hẳn vòng lặp. continue: bỏ qua phần còn lại của vòng này, nhảy sang vòng kế.', e:'for i in range(10):\n    if i == 5:\n        break'},
+{k:'[ ]  (list)', a:'list danh sach mang tao list', l:'l8', d:'Danh sách nhiều giá trị trong một biến, có thứ tự, sửa được. Truy cập bằng vị trí, đếm từ 0.', e:'gia = [150000, 320000, 89000]\nprint(gia[0])'},
+{k:'.append()', a:'them phan tu vao list', l:'l8', d:'Thêm một phần tử vào CUỐI list. Sửa trực tiếp list gốc, không trả về list mới.', e:'ds = []\nds.append("Cà phê")'},
+{k:'.remove() / .pop()', a:'xoa phan tu list', l:'l8', d:'remove(giá_trị) xoá theo giá trị; pop(vị_trí) xoá theo vị trí và trả về phần tử vừa xoá.', e:'ds.remove("Trà")\ncuoi = ds.pop()'},
+{k:'sum() / max() / min()', a:'tong lon nhat nho nhat', l:'l8', d:'Tổng, lớn nhất, nhỏ nhất của một list số.', e:'print(sum(don_hang) / len(don_hang))'},
+{k:'in', a:'kiem tra co ton tai thuoc', l:'l8', d:'Kiểm tra một giá trị có nằm trong list / chuỗi / dict hay không, cho ra True hoặc False.', e:'if "Cà phê" in thuc_don:'},
+{k:'sort() / sorted()', a:'sap xep thu tu tang giam', l:'l13', d:'sort() sắp xếp TẠI CHỖ list gốc (không trả về gì). sorted() để nguyên gốc và trả về list mới. Thêm reverse=True để giảm dần.', e:'moi = sorted(diem, reverse=True)'},
+{k:'.split() / .join()', a:'tach chuoi noi list thanh chuoi', l:'l13', d:'split() cắt chuỗi thành list theo ký tự phân cách. join() ghép list thành chuỗi.', e:'"a,b,c".split(",")      # ["a","b","c"]\n", ".join(["a","b"])   # "a, b"'},
+{k:'[x for x in ds if ...]', a:'list comprehension tao list mot dong loc', l:'l13', d:'Tạo list mới trong một dòng: "lấy x, với mỗi x trong ds, nếu thoả điều kiện". Tương đương một vòng for + append.', e:'gioi = [d for d in diem if d >= 8]'},
+{k:'def', a:'dinh nghia ham tao ham function', l:'l9', d:'Định nghĩa hàm. Dòng def chỉ GHI NHỚ công thức, chưa chạy gì — code chỉ chạy khi bạn gọi tên hàm kèm dấu ngoặc.', e:'def chao(ten):\n    print("Chào", ten)\n\nchao("Lan")'},
+{k:'return', a:'tra ve ket qua ham', l:'l9', d:'Trả giá trị về cho chỗ gọi rồi kết thúc hàm ngay. return KHÔNG in gì ra màn hình — muốn thấy kết quả vẫn phải print. Trong thân hàm phải dùng TÊN THAM SỐ, không dùng lại tên hàm.', e:'def gap_doi(x):\n    return x * 2\n\nprint(gap_doi(21))   # 42'},
+{k:'tham số mặc định', a:'gia tri mac dinh tham so default', l:'l9', d:'Cho tham số một giá trị sẵn — gọi hàm mà không truyền thì dùng giá trị đó.', e:'def tinh(gia, vat=0.08):\n    return gia * (1 + vat)'},
+{k:'biến trong hàm (scope)', a:'scope pham vi bien noi bo', l:'l20', d:'Biến tạo bên trong hàm chỉ sống trong hàm đó, ra ngoài là không thấy. Muốn đưa ra ngoài phải return.', e:'def f():\n    x = 1   # chỉ sống trong f'},
+{k:'{ } (dictionary)', a:'dict tu dien key value nhan', l:'l10', d:'Dữ liệu có nhãn: mỗi giá trị gắn với một key. Truy cập bằng key thay vì bằng vị trí.', e:'sp = {"ten": "Tai nghe", "gia": 590000}\nprint(sp["ten"])'},
+{k:'.get()', a:'lay gia tri an toan dict khong loi', l:'l17', d:'Lấy giá trị theo key; nếu key không tồn tại thì trả về giá trị mặc định thay vì báo lỗi KeyError.', e:'dem = d.get("ao", 0) + 1'},
+{k:'.items() / .keys() / .values()', a:'duyet dictionary lap qua dict', l:'l17', d:'Duyệt dict: items() cho cả cặp key-value (cần hai biến), keys() chỉ key, values() chỉ giá trị.', e:'for ten, tien in doanh_thu.items():\n    print(ten, tien)'},
+{k:'( ) (tuple)', a:'tuple khoa cung khong sua duoc', l:'l18', d:'Giống list nhưng KHÔNG sửa được sau khi tạo. Dùng cho dữ liệu cố định.', e:'toa_do = (21.03, 105.85)'},
+{k:'a, b = ...', a:'unpacking mo goi gan nhieu bien cung luc', l:'l18', d:'"Mở gói": tách nhiều giá trị vào nhiều biến cùng lúc. Số biến bên trái phải khớp số giá trị bên phải.', e:'ten, gia = "Ao", 150000\nvi_do, kinh_do = toa_do'},
+{k:'set()', a:'tap hop khong trung lap loai bo trung', l:'l18', d:'Tập hợp không có phần tử trùng và không có thứ tự. Mẹo lọc trùng: bọc list vào set().', e:'len(set(ds))   # số giá trị khác nhau'},
+{k:'try / except', a:'bat loi xu ly loi khong sap', l:'l11', d:'"Thử làm, nếu lỗi thì làm việc khác" — giúp chương trình không sập khi gặp dữ liệu xấu. Nên ghi rõ loại lỗi cần bắt.', e:'try:\n    n = int(input("Số: "))\nexcept ValueError:\n    print("Không phải số!")'},
+{k:'with open(...)', a:'mo file doc ghi', l:'l12', d:'Mở file và tự đóng khi xong. Chế độ: "r" đọc, "w" ghi đè, "a" ghi thêm vào cuối. Luôn thêm encoding="utf-8" cho tiếng Việt.', e:'with open("data.txt", "a", encoding="utf-8") as f:\n    f.write("dòng mới\\n")'},
+{k:'.splitlines()', a:'tach nhieu dong chuoi thanh list dong', l:'l19', d:'Cắt một chuỗi nhiều dòng thành list các dòng. Hay dùng với dữ liệu dạng CSV viết sẵn trong code.', e:'for dong in du_lieu.splitlines():\n    print(dong)'},
+{k:'import', a:'thu vien module nhap khau', l:'l14', d:'Mượn công cụ có sẵn. Đặt ở đầu file. Sau khi import phải gọi kèm tên thư viện.', e:'import random\nprint(random.randint(1, 50))'},
+{k:'class / self / __init__', a:'lop doi tuong oop khoi tao', l:'l15', d:'Gom dữ liệu và hành vi vào một khuôn. __init__ chạy lúc tạo đối tượng; self là chính đối tượng đang được thao tác.', e:'class TaiKhoan:\n    def __init__(self, so_du):\n        self.so_du = so_du'},
+{k:'lambda', a:'ham mini khong ten vo danh', l:'l20', d:'Hàm một dòng không cần đặt tên, hay dùng làm key cho sorted().', e:'sorted(ds, key=lambda x: x[1], reverse=True)'},
+{k:'json.dump / json.load', a:'json luu du lieu co cau truc', l:'l21', d:'Lưu dict/list ra file và đọc lại mà vẫn giữ nguyên cấu trúc và kiểu dữ liệu.', e:'json.dump(data, f, ensure_ascii=False)'}
+];
+
+/* p: regex khớp thông báo lỗi | t: tên lỗi | d: nghĩa | c: nguyên nhân + cách sửa | l: bài liên quan */
+const TG_LOI = [
+{p:/IndentationError.*unexpected indent/i, t:'IndentationError: unexpected indent', d:'Dòng này bị thụt vào nhưng không có lý do gì để thụt.', c:'Dòng phía trên không phải là <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>… nên dòng này phải nằm sát lề trái. Xoá các dấu cách đầu dòng.<br><b>Hay gặp:</b> viết xong hàm rồi vô tình để <code>print()</code> thụt vào như thể vẫn trong hàm.', l:'l6'},
+{p:/IndentationError.*expected an indented block/i, t:'IndentationError: expected an indented block', d:'Sau dòng có dấu hai chấm, Python chờ một khối thụt vào nhưng không thấy.', c:'Mọi dòng kết thúc bằng <code>:</code> đều phải có ít nhất một dòng thụt vào 4 dấu cách ngay bên dưới.', l:'l6'},
+{p:/IndentationError|TabError/i, t:'IndentationError', d:'Thụt lề không nhất quán.', c:'Các dòng cùng một khối phải thụt bằng nhau. Đừng trộn Tab với dấu cách — chọn 4 dấu cách cho tất cả.', l:'l6'},
+{p:/unterminated string literal|EOL while scanning string/i, t:'SyntaxError: chuỗi chưa đóng', d:'Có dấu nháy mở nhưng thiếu dấu nháy đóng.', c:'Kiểm tra dòng được chỉ ra: mỗi chuỗi cần đủ hai dấu nháy cùng loại. Mở bằng <code>"</code> thì phải đóng bằng <code>"</code>.', l:'l1'},
+{p:/was never closed|unexpected EOF/i, t:'SyntaxError: ngoặc chưa đóng', d:'Có dấu ngoặc mở mà thiếu ngoặc đóng.', c:'Python báo ở dòng phát hiện ra, nhưng lỗi thật thường ở dòng TRƯỚC đó. Đếm lại số ngoặc mở và đóng ở dòng phía trên.', l:'l1'},
+{p:/SyntaxError.*invalid syntax/i, t:'SyntaxError: invalid syntax', d:'Python không hiểu cấu trúc của dòng này.', c:'Ba nguyên nhân phổ biến nhất:<br>1. Thiếu dấu <code>:</code> ở cuối dòng <code>if</code> / <code>for</code> / <code>while</code> / <code>def</code>.<br>2. Dùng một dấu <code>=</code> để so sánh — so sánh phải là <code>==</code>.<br>3. Thiếu ngoặc đóng ở dòng ngay phía trên.', l:'l6'},
+{p:/NameError.*name '([^']+)'/i, t:'NameError: tên chưa được định nghĩa', d:'Python gặp một cái tên mà nó chưa từng thấy được tạo ra.', c:'1. Gõ sai tên biến (<code>doanh_thu</code> vs <code>doanhthu</code>) — Python phân biệt hoa thường.<br>2. Dùng biến trước khi gán giá trị cho nó.<br>3. Quên dấu nháy nên chuỗi bị hiểu thành tên biến.<br>4. Biến được tạo bên TRONG hàm nhưng lại dùng ở ngoài.', l:'l2'},
+{p:/unsupported operand type\(s\) for [*+\-\/]+: '(?:function|builtin_function_or_method)'/i, t:"TypeError: đang tính toán với chính TÊN HÀM", d:'Bạn nhân/cộng với tên hàm chứ không phải với giá trị.', c:'Trong thân hàm phải dùng <b>tên tham số</b>, không dùng lại tên hàm.<br><code>def tinh_thue(thu_nhap):<br>&nbsp;&nbsp;&nbsp;&nbsp;return <s>tinh_thue</s> * 0.05</code> → phải là <code>return thu_nhap * 0.05</code>.<br>Nếu muốn gọi hàm thì phải có ngoặc: <code>tinh_thue(5000000)</code>.', l:'l9'},
+{p:/unsupported operand type\(s\) for \+: 'int' and 'str'|can only concatenate str/i, t:'TypeError: cộng số với chuỗi', d:'Không cộng trực tiếp được số và chuỗi.', c:'Nguyên nhân số một: <code>input()</code> trả về CHUỖI. Bọc lại: <code>int(input(...))</code>.<br>Muốn ghép để in thì dùng f-string: <code>print(f"Tổng {tong}")</code>.', l:'l5'},
+{p:/TypeError.*'(?:int|float)' object is not (?:subscriptable|iterable)/i, t:'TypeError: số không phải danh sách', d:'Bạn đang lấy phần tử hoặc duyệt vòng lặp trên một con số.', c:'Chỉ list, chuỗi, dict mới lấy được <code>x[0]</code> hoặc duyệt bằng <code>for</code>. Kiểm tra lại biến đó thực sự đang chứa gì — in ra bằng <code>print(type(x))</code>.', l:'l8'},
+{p:/TypeError.*'function' object is not subscriptable/i, t:'TypeError: đang lấy phần tử của một hàm', d:'Bạn viết <code>ten_ham[...]</code> — nhưng hàm phải gọi bằng ngoặc TRÒN.', c:'Sửa <code>tinh_thue[5000]</code> thành <code>tinh_thue(5000)</code>.', l:'l9'},
+{p:/TypeError.*takes \d+ positional argument.*but \d+/i, t:'TypeError: số tham số không khớp', d:'Số giá trị bạn truyền vào khác số tham số hàm khai báo.', c:'Đếm lại: <code>def f(a, b)</code> thì phải gọi <code>f(1, 2)</code>. Với hàm trong class, đừng quên <code>self</code> là tham số đầu tiên.', l:'l9'},
+{p:/TypeError.*missing \d+ required positional/i, t:'TypeError: thiếu tham số', d:'Gọi hàm mà quên truyền giá trị cho một tham số bắt buộc.', c:'Xem lại dòng <code>def</code> để biết hàm cần bao nhiêu giá trị, hoặc cho tham số đó một giá trị mặc định.', l:'l9'},
+{p:/ValueError.*invalid literal for int/i, t:'ValueError: không đổi được sang số', d:'Chuỗi bạn đưa vào <code>int()</code> không phải là một số nguyên hợp lệ.', c:'1. Người dùng gõ chữ, gõ rỗng, hoặc gõ số lẻ như "3.5" — số lẻ phải dùng <code>float()</code>.<br>2. Chuỗi còn khoảng trắng hoặc ký tự lạ → thêm <code>.strip()</code>.<br>3. Muốn chương trình không sập thì bọc <code>try / except ValueError</code>.', l:'l11'},
+{p:/ValueError.*not enough values to unpack|too many values to unpack/i, t:'ValueError: số biến không khớp khi mở gói', d:'Vế trái có N biến nhưng vế phải cho ra số giá trị khác N.', c:'Thường gặp khi <code>split()</code> ra ít cột hơn dự kiến — ví dụ dòng dữ liệu bị rỗng hoặc thiếu dấu phân cách. In thử <code>print(dong)</code> để xem dòng nào hỏng.', l:'l18'},
+{p:/IndexError.*out of range/i, t:'IndexError: vượt quá danh sách', d:'Bạn lấy phần tử ở vị trí không tồn tại.', c:'List có 5 phần tử thì vị trí hợp lệ là 0 đến 4 — <code>ds[5]</code> là lỗi. Kiểm tra bằng <code>len(ds)</code>. Phần tử cuối luôn là <code>ds[-1]</code>.', l:'l8'},
+{p:/KeyError/i, t:'KeyError: không có key này', d:'Bạn lấy một key không tồn tại trong dictionary.', c:'Gõ sai tên key, hoặc key chưa được tạo. Muốn an toàn thì dùng <code>d.get("key", 0)</code> — không có thì trả về giá trị mặc định thay vì báo lỗi.', l:'l17'},
+{p:/AttributeError.*'([^']+)' object has no attribute/i, t:'AttributeError: kiểu này không có công cụ đó', d:'Bạn gọi một phương thức không tồn tại trên kiểu dữ liệu đang dùng.', c:'Ví dụ <code>.append()</code> là của list, chuỗi không có. <code>.upper()</code> là của chuỗi, số không có. Gõ sai tên cũng ra lỗi này. Kiểm tra bằng <code>print(type(x))</code>.', l:'l8'},
+{p:/ZeroDivisionError/i, t:'ZeroDivisionError: chia cho 0', d:'Mẫu số bằng 0.', c:'Hay gặp khi tính trung bình của một list rỗng: <code>sum(ds) / len(ds)</code> với <code>ds = []</code>. Kiểm tra trước: <code>if len(ds) > 0:</code>.', l:'l3'},
+{p:/ModuleNotFoundError|No module named/i, t:'ModuleNotFoundError: không tìm thấy thư viện', d:'Thư viện chưa có hoặc tên bị gõ sai.', c:'Kiểm tra chính tả. Trên trang này chỉ chạy được các thư viện Pyodide hỗ trợ sẵn (math, random, datetime, json, pandas, numpy).', l:'l14'},
+{p:/FileNotFoundError/i, t:'FileNotFoundError: không thấy file', d:'File cần đọc chưa tồn tại.', c:'Phải GHI file (chế độ "w" hoặc "a") trước rồi mới đọc được. Lưu ý: file trên trang này chỉ tồn tại trong phiên làm việc, tải lại trang là mất.', l:'l12'},
+{p:/UnboundLocalError/i, t:'UnboundLocalError: biến trong hàm chưa có giá trị', d:'Trong hàm, bạn đọc một biến trước khi gán cho nó.', c:'Nếu định cộng dồn thì phải khởi tạo trước: <code>tong = 0</code> đặt ở đầu hàm.', l:'l20'},
+{p:/RecursionError/i, t:'RecursionError: hàm gọi chính nó vô tận', d:'Hàm tự gọi lại mình mà không có điểm dừng.', c:'Kiểm tra xem trong thân hàm có vô tình gọi lại chính tên hàm đó không.', l:'l9'},
+{p:/TypeError.*'str' object cannot be interpreted as an integer/i, t:'TypeError: cần số nguyên nhưng nhận chuỗi', d:'Hàm như <code>range()</code> chỉ nhận số nguyên.', c:'Bọc <code>int()</code>: <code>range(int(n))</code>. Nguồn gốc thường vẫn là <code>input()</code> trả về chuỗi.', l:'l5'}
+];
+
+/* ---------- Dựng giao diện ---------- */
+(function(){
+  const panel = document.getElementById('tgPanel');
+  const btn   = document.getElementById('tgBtn');
+  const scrim = document.getElementById('tgScrim');
+  if(!panel) return;
+
+  function open(tab){
+    panel.classList.add('open'); scrim.classList.add('show');
+    if(tab) switchTab(tab);
+  }
+  function close(){ panel.classList.remove('open'); scrim.classList.remove('show'); }
+  btn.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
+  scrim.addEventListener('click', close);
+  document.getElementById('tgClose').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && panel.classList.contains('open')) close(); });
+
+  function switchTab(name){
+    panel.querySelectorAll('.tg-tab').forEach(t => t.classList.toggle('on', t.dataset.tab===name));
+    panel.querySelectorAll('.tg-pane').forEach(p => p.classList.toggle('on', p.dataset.pane===name));
+  }
+  panel.querySelectorAll('.tg-tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+  function goBai(id){ close(); if(typeof showLesson==='function') showLesson(id); }
+  panel.addEventListener('click', e => {
+    const a = e.target.closest('[data-bai]');
+    if(a){ e.preventDefault(); goBai(a.dataset.bai); }
+  });
+
+  /* ----- Tab 1: giải mã lỗi ----- */
+  const errIn = document.getElementById('tgErrIn');
+  const errOut = document.getElementById('tgErrOut');
+  function decode(msg){
+    if(!msg || !msg.trim()){
+      errOut.innerHTML = '<p class="tg-empty">Dán thông báo lỗi vào ô trên, hoặc bấm nút <b>Giải thích lỗi này</b> hiện ra ngay dưới code khi chạy bị lỗi.</p>';
+      return;
+    }
+    const hits = TG_LOI.filter(e => e.p.test(msg)).slice(0,1);
+    if(!hits.length){
+      errOut.innerHTML = '<div class="tg-card"><h4>Chưa có sẵn lời giải thích cho lỗi này</h4>'
+        + '<p>Ba bước đọc lỗi luôn dùng được:</p><ol>'
+        + '<li>Đọc <b>dòng cuối cùng</b> — đó là tên lỗi và mô tả thật sự.</li>'
+        + '<li>Tìm số dòng trong phần <code>line N</code> — lỗi ở đó hoặc ngay phía trên.</li>'
+        + '<li>In thử giá trị nghi ngờ: <code>print(type(x), x)</code>.</li></ol></div>';
+      return;
+    }
+    errOut.innerHTML = hits.map(e => `<div class="tg-card">
+      <h4>${e.t}</h4>
+      <p class="tg-mean">${e.d}</p>
+      <div class="tg-fix">${e.c}</div>
+      ${TG_BAI[e.l] ? `<a href="#" class="tg-golink" data-bai="${e.l}">📖 Ôn lại: ${TG_BAI[e.l]}</a>` : ''}
+    </div>`).join('');
+  }
+  errIn.addEventListener('input', () => decode(errIn.value));
+  document.getElementById('tgErrClear').addEventListener('click', () => { errIn.value=''; decode(''); });
+  window.tgShowError = function(msg){ errIn.value = msg; decode(msg); open('loi'); };
+  decode('');
+
+  /* ----- Tab 2: tra cứu cú pháp ----- */
+  const q = document.getElementById('tgQ');
+  const qOut = document.getElementById('tgQOut');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  function card(it){
+    return `<div class="tg-card">
+      <h4><code>${it.k.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code></h4>
+      <p class="tg-mean">${it.d}</p>
+      ${it.e ? `<pre class="tg-ex">${it.e.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>` : ''}
+      ${TG_BAI[it.l] ? `<a href="#" class="tg-golink" data-bai="${it.l}">📖 Học ở: ${TG_BAI[it.l]}</a>` : ''}
+    </div>`;
+  }
+  function search(v){
+    const s = norm(v.trim());
+    if(!s){ qOut.innerHTML = '<p class="tg-empty">Gõ một ký hiệu hoặc từ khoá: <b>for</b>, <b>return</b>, <b>:,.0f</b>, <b>thụt lề</b>, <b>enumerate</b>, <b>chia lấy dư</b>…</p>'; return; }
+    const hits = TG_CUPHAP.filter(it => norm(it.k).includes(s) || norm(it.a).includes(s) || norm(it.d).includes(s));
+    qOut.innerHTML = hits.length ? hits.slice(0,12).map(card).join('')
+      : '<p class="tg-empty">Không tìm thấy. Thử từ khoá ngắn hơn, ví dụ <b>list</b> thay vì <b>danh sách nhiều phần tử</b>.</p>';
+  }
+  q.addEventListener('input', () => search(q.value));
+  search('');
+
+  /* ----- Tab 3: bảng tra ngược ----- */
+  const mapOut = document.getElementById('tgMapOut');
+  const order = Object.keys(TG_BAI);
+  const grouped = {};
+  TG_CUPHAP.forEach(it => { (grouped[it.l] = grouped[it.l] || []).push(it); });
+  mapOut.innerHTML = order.filter(l => grouped[l]).map(l => `
+    <div class="tg-grp">
+      <div class="tg-grp-h"><span>${TG_BAI[l]}</span><a href="#" class="tg-open" data-bai="${l}">Mở bài →</a></div>
+      <div class="tg-chips">${grouped[l].map(it => `<code>${it.k.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code>`).join('')}</div>
+    </div>`).join('');
+})();
+
+/* ================= Gom giải thích thành thanh tab ================= */
+(function(){
+  const LABEL = { decode:'🔍 Ký hiệu', think:'🧭 Thứ tự chạy', pitfall:'⚠️ Lỗi hay gặp' };
+  const KIND  = ['decode','think','pitfall'];
+  const nhan = d => {
+    const c = KIND.find(k => d.classList.contains(k));
+    if(c) return [LABEL[c], c];
+    const s = (d.querySelector('summary')?.textContent || 'Giải thích').trim();
+    let icon = '📄';
+    if(/gợi ý/i.test(s)) icon = '💡';
+    else if(/lời giải|đáp án/i.test(s)) icon = '✅';
+    return [icon + ' ' + s.replace(/\s*\(bấm để xem\)\s*/i,''), 'plain'];
+  };
+  const cha = new Set();
+  document.querySelectorAll('details').forEach(d => {
+    if(d.closest('#tgPanel')) return;
+    if(d.parentElement && !d.parentElement.closest('details')) cha.add(d.parentElement);
+  });
+  cha.forEach(box0 => {
+    const kids = [...box0.children];
+    let i = 0;
+    while(i < kids.length){
+      if(kids[i].tagName !== 'DETAILS'){ i++; continue; }
+      let j = i;
+      const group = [];
+      while(j < kids.length && kids[j].tagName === 'DETAILS'){ group.push(kids[j]); j++; }
+      const box = document.createElement('div');
+      box.className = 'xtabs';
+      const prev = kids[i].previousElementSibling;
+      if(prev && prev.classList.contains('runner')) box.classList.add('attached');
+      const bar  = document.createElement('div'); bar.className  = 'xtabs-bar';
+      const body = document.createElement('div'); body.className = 'xtabs-body';
+      group.forEach(d => {
+        const [txt, kind] = nhan(d);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'xtab xtab-' + kind; b.textContent = txt;
+        b.setAttribute('aria-expanded','false');
+        const pane = document.createElement('div'); pane.className = 'xpane';
+        const inner = d.querySelector('.dbody');
+        if(inner) pane.appendChild(inner);
+        else { d.querySelector('summary')?.remove(); while(d.firstChild) pane.appendChild(d.firstChild); }
+        body.appendChild(pane);
+        b.addEventListener('click', () => {
+          const wasOn = b.classList.contains('on');
+          bar.querySelectorAll('.xtab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-expanded','false'); });
+          body.querySelectorAll('.xpane').forEach(p => p.classList.remove('on'));
+          if(wasOn){ box.classList.remove('open'); return; }
+          b.classList.add('on'); b.setAttribute('aria-expanded','true');
+          pane.classList.add('on'); box.classList.add('open');
+        });
+        bar.appendChild(b);
+      });
+      box.appendChild(bar); box.appendChild(body);
+      box0.insertBefore(box, kids[i]);
+      group.forEach(d => d.remove());
+      i = j;
+    }
+  });
+})();
 </script>
 </body>
 </html>
