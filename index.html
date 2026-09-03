@@ -204,6 +204,10 @@ textarea.code:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
 }
 .out .err{color:var(--red)}
 .out .sysmsg{color:#63749A;font-style:italic}
+.out img.pkfig{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px;margin:8px 0;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.preload{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.preload .pl-status{font-size:13px;color:#63749A}
+.savetag{margin-left:auto;font-size:12px;color:#7FB77E;white-space:nowrap}
 .out:empty{display:none}
 
 /* ===== Exercise ===== */
@@ -580,8 +584,22 @@ details.decode table.cmp{margin:8px 0 2px;font-size:14px}
   <button class="lesson-link" data-goto="d1"><span class="lnum">D1</span> DataFrame — bảng dữ liệu <span class="tick">✓</span></button>
   <button class="lesson-link" data-goto="d2"><span class="lnum">D2</span> Lọc, sắp xếp, cột mới <span class="tick">✓</span></button>
   <button class="lesson-link" data-goto="d3"><span class="lnum">D3</span> groupby — báo cáo 1 dòng <span class="tick">✓</span></button>
-  <button class="lesson-link" data-goto="qd"><span class="lnum">?</span> Kiểm tra track Pandas <span class="tick">✓</span></button>
-</nav>
+  <button class="lesson-link" data-goto="qd"><span class="lnum">?</span> Kiểm tra Pandas D1–D3 <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d4"><span class="lnum">D4</span> Đọc dữ liệu thật: CSV, Excel <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d5"><span class="lnum">D5</span> Làm sạch dữ liệu <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d6"><span class="lnum">D6</span> merge — nối bảng <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d7"><span class="lnum">D7</span> Ngày tháng &amp; time series <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d8"><span class="lnum">D8</span> melt, pivot, apply, xuất Excel <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d9"><span class="lnum">D9</span> Matplotlib — biểu đồ <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="d10"><span class="lnum">?</span> Kiểm tra &amp; luyện tập D4–D9 <span class="tick">✓</span></button>
+
+  <div class="navtrack">🌍 DỰ ÁN DỮ LIỆU THẬT</div>
+  <div class="navgroup">World Bank, SSB Na Uy, đóng gói GitHub</div>
+  <button class="lesson-link" data-goto="g0"><span class="lnum">G0</span> Nạp dữ liệu thật: pk_data <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="g1"><span class="lnum">G1</span> Dự án: Việt Nam vs Bắc Âu (World Bank) <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="g2"><span class="lnum">G2</span> Dự án: Lạm phát Na Uy (SSB) <span class="tick">✓</span></button>
+  <button class="lesson-link" data-goto="g3"><span class="lnum">G3</span> Dự án: Nhà Nắng → repo GitHub <span class="tick">✓</span></button>
+  </nav>
 
 <!-- ============ MAIN ============ -->
 <main>
@@ -631,6 +649,8 @@ print("Hãy thử sửa chữ trong ngoặc rồi bấm Chạy lại xem sao �
 
   <h3>Trang này hoạt động thế nào?</h3>
   <p>Trang dùng <b>Pyodide</b> — phiên bản Python chạy trực tiếp trong trình duyệt (công nghệ WebAssembly). Nghĩa là code của bạn chạy <b>trên máy bạn</b>, không gửi đi đâu cả, và không cần cài Python. Sau này khi học sâu hơn, bạn nên cài Python thật từ <code class="inline">python.org</code>, nhưng với toàn bộ nội dung khóa này thì trình duyệt là đủ.</p>
+  <div class="note">💾 <b>Tự lưu bài làm:</b> mọi thứ bạn gõ vào ô code được lưu tự động trên trình duyệt này (không gửi đi đâu). Đóng tab, mở lại vẫn còn — ô nào có bài đã gõ sẽ hiện chữ <i>"đã khôi phục bài bạn gõ"</i>. Bấm <b>↺ Làm lại</b> để về code gốc của một ô, hoặc <button class="btn btn-reset" type="button" onclick="pkClearAllSaved()" style="padding:2px 10px;font-size:12px">xoá toàn bộ bài đã lưu</button> nếu muốn học lại từ đầu. Lưu ý: xoá dữ liệu trình duyệt hoặc dùng tab ẩn danh sẽ mất bài đã lưu.</div>
+
 
   <h3>Cách đọc một đoạn code dài mà không bị "loạn"</h3>
   <p>Càng học lên, code ví dụ càng dài. Người mới thường đọc từ dòng 1 xuống dòng cuối và rối — vì <b>thứ tự viết không phải thứ tự chạy</b>. Hãy dùng 4 nguyên tắc này:</p>
@@ -6306,7 +6326,25 @@ if __name__ == "__main__":
   <h2>DataFrame — Excel bên trong Python</h2>
   <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Tạo và đọc được bảng dữ liệu bằng pandas, hiểu vì sao mọi công việc phân tích dữ liệu đều bắt đầu từ đây.</div>
 
-  <div class="note">💡 <b>Lưu ý về tốc độ:</b> lần đầu chạy code có <code class="inline">import pandas</code>, trang web cần tải thư viện về — khoảng <b>10–20 giây</b>. Từ lần thứ hai trở đi chạy tức thì. Hãy kiên nhẫn ở lần đầu.</div>
+  <div class="note">💡 <b>Lưu ý về tốc độ:</b> lần đầu chạy code có <code class="inline">import pandas</code>, trang web cần tải thư viện về — khoảng <b>10–20 giây</b>. Từ lần thứ hai trở đi chạy tức thì. Bạn có thể bấm nút dưới đây để tải trước trong lúc đọc bài.</div>
+  <div class="preload"><button class="btn btn-run" type="button" onclick="pkPreload(this)">⬇ Tải trước pandas &amp; matplotlib</button><span class="pl-status">Chưa tải. Tải trước để các bài D1–D9 và dự án chạy không phải chờ.</span></div>
+
+  <div class="note">📈 <b>Mới:</b> trang này giờ hiển thị được <b>biểu đồ</b>. Khi code gọi <code class="inline">plt.show()</code> (hoặc chỉ cần vẽ xong), hình sẽ hiện ngay dưới ô kết quả. Chạy thử đoạn dưới để kiểm tra:</div>
+  <div class="runner" data-lesson="d1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">kiem_tra_bieu_do.py</span></div>
+    <textarea class="code" rows="9" spellcheck="false">import matplotlib.pyplot as plt
+
+thang     = ["T1", "T2", "T3", "T4", "T5", "T6"]
+doanh_thu = [42, 48, 45, 60, 66, 71]   # triệu đồng
+
+plt.plot(thang, doanh_thu, marker="o")
+plt.title("Nhà Nắng — doanh thu 6 tháng (triệu đồng)")
+plt.grid(alpha=0.3)
+plt.show()
+print("Nếu bạn thấy biểu đồ đường phía trên → mọi thứ đã sẵn sàng!")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
 
   <h3>1. Từ vòng lặp thủ công tới một dòng</h3>
   <p>Ở bài 19 bạn tự tách chuỗi, đổi kiểu, cộng dồn để tính doanh thu. Việc đó dạy bạn <b>bản chất</b>. Giờ xem công cụ chuyên nghiệp làm cùng việc đó thế nào.</p>
@@ -6738,6 +6776,2620 @@ print("\nTổng doanh thu toàn quán:", bc["doanh_thu"].sum(), "đ")</pre></div
   </div>
 </section>
 
+<!-- ========== BÀI D4 ========== -->
+<section class="lesson" id="d4">
+  <div class="eyebrow">Bài D4 / Pandas</div>
+  <h2>Đọc dữ liệu thật — CSV, Excel và "cái nhìn đầu tiên"</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Nạp được một file CSV/Excel thật vào pandas (kể cả file "bẩn" xuất từ máy POS hay ngân hàng), và có quy trình 6 lệnh để hiểu bộ dữ liệu trong 2 phút trước khi phân tích.</div>
+
+  <div class="note">💡 <b>Vì sao bài này quan trọng:</b> ở D1–D3 dữ liệu được gõ sẵn trong code. Trong công việc thật, <b>100% dữ liệu đến từ file</b>: CSV xuất từ phần mềm bán hàng, Excel từ kế toán, file tải từ Tổng cục Thống kê hay World Bank. Người phân tích giỏi được nhận ra ngay ở bước đầu: họ không "nhìn" dữ liệu bằng mắt, họ hỏi dữ liệu bằng lệnh.</div>
+
+  <h3>1. Đọc CSV — và một mẹo để học ngay trên trình duyệt</h3>
+  <p>Trên máy thật bạn viết <code class="inline">pd.read_csv("don_hang.csv")</code>. Trang web này không có ổ đĩa, nên ta dùng <code class="inline">io.StringIO(...)</code> để "giả" một file từ chuỗi. Mọi thứ khác <b>giống hệt</b> khi làm với file thật.</p>
+  <div class="runner" data-lesson="d4">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">doc_csv_dau_tien.py</span></div>
+    <textarea class="code" rows="20" spellcheck="false">import pandas as pd
+import io
+
+# Đây là nội dung một file CSV do máy POS của Nhà Nắng xuất ra.
+# Trên máy thật: df = pd.read_csv("don_hang_thang6.csv")
+csv_text = """ma_don,ngay,san_pham,so_luong,don_gia,kenh
+1001,2026-06-01,Cà phê sữa,2,35000,tại quán
+1002,2026-06-01,Trà đào,1,45000,giao hàng
+1003,2026-06-02,Bánh mì,3,25000,tại quán
+1004,2026-06-02,Cà phê sữa,1,35000,giao hàng
+1005,2026-06-03,Trà sữa,2,50000,tại quán
+1006,2026-06-03,Bánh mì,1,25000,tại quán
+1007,2026-06-04,Cà phê sữa,4,35000,giao hàng
+"""
+
+df = pd.read_csv(io.StringIO(csv_text))
+
+print("Kích thước (dòng, cột):", df.shape)
+print()
+print(df.head())          # 5 dòng đầu — luôn xem cái này trước tiên</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <p>Chú ý: pandas <b>tự đoán</b> cột nào là số, cột nào là chữ. Đoán đúng thì tốt — nhưng đoán sai là nguồn gốc của rất nhiều lỗi âm thầm, nên bước tiếp theo là kiểm tra.</p>
+
+  <h3>2. Sáu lệnh "chào hỏi" một bộ dữ liệu</h3>
+  <p>Đây là thói quen bạn cần có với <b>mọi</b> file mới, theo đúng thứ tự này. Mất 2 phút, tiết kiệm nhiều giờ sửa lỗi sau đó.</p>
+  <div class="runner" data-lesson="d4">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">sau_lenh_chao_hoi.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+import io
+
+csv_text = """ma_don,ngay,san_pham,so_luong,don_gia,kenh,ghi_chu
+1001,2026-06-01,Cà phê sữa,2,35000,tại quán,
+1002,2026-06-01,Trà đào,1,45000,giao hàng,ít đá
+1003,2026-06-02,Bánh mì,3,25000,tại quán,
+1004,2026-06-02,Cà phê sữa,1,35000,giao hàng,
+1005,2026-06-03,Trà sữa,2,50000,tại quán,không đường
+1006,2026-06-03,Bánh mì,,25000,tại quán,
+1007,2026-06-04,Cà phê sữa,4,35000,giao hàng,
+"""
+df = pd.read_csv(io.StringIO(csv_text))
+
+print("1) shape — bao nhiêu dòng, bao nhiêu cột?")
+print(df.shape, "\n")
+
+print("2) columns — tên các cột (để gõ đúng chính tả sau này)")
+print(list(df.columns), "\n")
+
+print("3) dtypes — pandas hiểu mỗi cột là kiểu gì?")
+print(df.dtypes, "\n")
+
+print("4) info — tổng hợp: kiểu + số ô KHÔNG trống ở mỗi cột")
+df.info()
+print()
+
+print("5) describe — thống kê nhanh các cột số")
+print(df.describe(), "\n")
+
+print("6) isna().sum() — mỗi cột thiếu bao nhiêu ô?")
+print(df.isna().sum())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Đọc kết quả thế nào — bấm để xem cách một DA "đọc" 6 lệnh này</summary><div class="dbody">
+  <table class="cmp">
+  <tr><th>Lệnh</th><th>Câu hỏi nó trả lời</th><th>Dấu hiệu cần cảnh giác</th></tr>
+  <tr><td><code>shape</code></td><td>Có đúng số dòng tôi mong đợi không?</td><td>Ít hơn kỳ vọng → file bị cắt, hoặc dòng đầu bị hiểu nhầm là tiêu đề</td></tr>
+  <tr><td><code>columns</code></td><td>Tên cột có khoảng trắng thừa, chữ hoa/thường lộn xộn?</td><td><code>" so_luong"</code> (có dấu cách) sẽ làm <code>df["so_luong"]</code> báo lỗi KeyError</td></tr>
+  <tr><td><code>dtypes</code></td><td>Cột số có thật là số không?</td><td>Cột tiền là <code>object</code> → có ký tự lạ (dấu chấm ngăn nghìn, "đ", khoảng trắng). Cột ngày là <code>object</code> → chưa phải ngày thật</td></tr>
+  <tr><td><code>info()</code></td><td>Cột nào thiếu dữ liệu?</td><td>Cột có <i>non-null</i> ít hơn tổng số dòng</td></tr>
+  <tr><td><code>describe()</code></td><td>Số có hợp lý không?</td><td><code>min</code> âm ở cột số lượng, <code>max</code> lớn bất thường ở giá → nhập sai</td></tr>
+  <tr><td><code>isna().sum()</code></td><td>Thiếu bao nhiêu, ở đâu?</td><td>Quyết định bài D5: bỏ dòng, điền giá trị, hay hỏi lại người cấp dữ liệu</td></tr>
+  </table>
+  <p class="think-key">🔑 <b>Chốt tư duy:</b> ở kết quả trên, <code>so_luong</code> thành kiểu <code>float64</code> chứ không phải <code>int64</code> — chỉ vì <b>một ô trống</b> ở đơn 1006. Đó là kiểu chuyện xảy ra hằng ngày với dữ liệu thật, và <code>dtypes</code> là nơi bạn phát hiện ra nó.</p>
+  </div></details>
+
+  <h3>3. File CSV "bẩn" kiểu Việt Nam — các tham số cứu nguy của read_csv</h3>
+  <p>Excel tiếng Việt thường xuất CSV với dấu <b>chấm phẩy</b> ngăn cột, dấu <b>phẩy</b> làm phần thập phân, dấu <b>chấm</b> ngăn hàng nghìn, và vài dòng tiêu đề thừa ở trên. Đọc kiểu mặc định sẽ ra một cột duy nhất vô nghĩa. Hãy chạy và so sánh hai cách:</p>
+  <div class="runner" data-lesson="d4">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">csv_ban_kieu_viet_nam.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+import io
+
+# File kế toán xuất ra: 2 dòng tiêu đề thừa, ngăn cột bằng ";", 
+# số dùng "." ngăn nghìn và "," thập phân, ngày kiểu Việt Nam
+csv_text = """BÁO CÁO DOANH THU THÁNG 6/2026;;;;
+Nhà Nắng Coffee - Chi nhánh 1;;;;
+Ngày;Sản phẩm;Số lượng;Đơn giá;Chiết khấu (%)
+01/06/2026;Cà phê sữa;2;35.000;0
+01/06/2026;Trà đào;1;45.000;10
+02/06/2026;Bánh mì;3;25.000;0
+02/06/2026;Cà phê sữa;1;35.000;5,5
+03/06/2026;Trà sữa;2;50.000;0
+"""
+
+print("=== CÁCH 1: đọc mặc định — SAI ===")
+sai = pd.read_csv(io.StringIO(csv_text))
+print(sai.head(3))
+print("Số cột:", sai.shape[1], "→ tất cả dính vào 1 cột!\n")
+
+print("=== CÁCH 2: khai báo đúng định dạng ===")
+dung = pd.read_csv(
+    io.StringIO(csv_text),
+    sep=";",            # ngăn cột bằng chấm phẩy
+    skiprows=2,         # bỏ 2 dòng tiêu đề thừa
+    thousands=".",      # 35.000 là ba mươi lăm nghìn
+    decimal=",",        # 5,5 là năm phẩy năm
+    parse_dates=["Ngày"],   # cột Ngày → kiểu ngày thật
+    dayfirst=True,          # 01/06 là ngày 1 tháng 6 (không phải 6 tháng 1)
+)
+print(dung)
+print()
+print(dung.dtypes)
+print()
+print("Tổng tiền (đã trừ chiết khấu):",
+      int((dung["Số lượng"] * dung["Đơn giá"] * (1 - dung["Chiết khấu (%)"]/100)).sum()), "đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details><summary>📖 Bảng tra nhanh: các tham số read_csv hay dùng</summary><div class="dbody"><table class="cmp">
+  <tr><th>Tham số</th><th>Dùng khi</th><th>Ví dụ</th></tr>
+  <tr><td><code>sep</code></td><td>Cột không ngăn bằng dấu phẩy</td><td><code>sep=";"</code>, <code>sep="\t"</code> (file TSV)</td></tr>
+  <tr><td><code>skiprows</code></td><td>Có dòng tiêu đề/ghi chú thừa ở đầu</td><td><code>skiprows=2</code></td></tr>
+  <tr><td><code>thousands</code>, <code>decimal</code></td><td>Số kiểu Việt/Âu: 1.234.567,89</td><td><code>thousands=".", decimal=","</code></td></tr>
+  <tr><td><code>parse_dates</code>, <code>dayfirst</code></td><td>Có cột ngày; ngày viết trước tháng</td><td><code>parse_dates=["Ngày"], dayfirst=True</code></td></tr>
+  <tr><td><code>usecols</code></td><td>Chỉ cần vài cột trong file 50 cột</td><td><code>usecols=["Ngày","Đơn giá"]</code></td></tr>
+  <tr><td><code>encoding</code></td><td>Tiếng Việt hiện ra ký tự lạ (chỉ xảy ra trên máy thật)</td><td><code>encoding="utf-8-sig"</code> (file từ Excel), <code>encoding="cp1258"</code> (file cũ)</td></tr>
+  <tr><td><code>names</code>, <code>header=None</code></td><td>File không có dòng tiêu đề</td><td><code>header=None, names=["ngay","sp","sl"]</code></td></tr>
+  <tr><td><code>nrows</code></td><td>File hàng triệu dòng, chỉ muốn xem thử</td><td><code>nrows=1000</code></td></tr>
+  </table></div></details>
+
+  <h3>4. Đọc và ghi Excel</h3>
+  <p>Excel cần thêm thư viện <code class="inline">openpyxl</code>. Trên máy thật: <code class="inline">pip install openpyxl</code>. Trên trang này, chỉ cần có dòng <code class="inline">import openpyxl</code> ở đầu để trang tự tải thư viện (lần đầu mất vài giây). Ta sẽ <b>ghi</b> một file Excel rồi <b>đọc lại</b> — trọn vòng đời như khi gửi báo cáo cho kế toán.</p>
+  <div class="runner" data-lesson="d4">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">doc_ghi_excel.py</span></div>
+    <textarea class="code" rows="28" spellcheck="false">import pandas as pd
+import openpyxl   # cần dòng này để trang web tải thư viện Excel
+
+df = pd.DataFrame({
+    "ngay":     ["2026-06-01","2026-06-01","2026-06-02","2026-06-02"],
+    "san_pham": ["Cà phê sữa","Trà đào","Bánh mì","Cà phê sữa"],
+    "so_luong": [2, 1, 3, 1],
+    "don_gia":  [35000, 45000, 25000, 35000],
+})
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+# --- GHI: một file Excel có 2 sheet ---
+with pd.ExcelWriter("bao_cao_nha_nang.xlsx") as w:
+    df.to_excel(w, sheet_name="chi_tiet", index=False)
+    df.groupby("san_pham")["thanh_tien"].sum().to_excel(w, sheet_name="tong_hop")
+
+print("Đã ghi file bao_cao_nha_nang.xlsx\n")
+
+# --- ĐỌC LẠI: chọn sheet theo tên ---
+chi_tiet = pd.read_excel("bao_cao_nha_nang.xlsx", sheet_name="chi_tiet")
+tong_hop = pd.read_excel("bao_cao_nha_nang.xlsx", sheet_name="tong_hop")
+
+print("Sheet chi_tiet:"); print(chi_tiet); print()
+print("Sheet tong_hop:"); print(tong_hop); print()
+print("Kiểu cột ngay sau khi đọc từ Excel:", chi_tiet["ngay"].dtype,
+      "← Excel giữ ngày dạng chữ; bài D7 sẽ xử lý")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">⚠️ <b>Hai bẫy Excel kinh điển:</b> (1) <code class="inline">index=False</code> — nếu quên, Excel sẽ có thêm một cột số thứ tự vô nghĩa ở đầu. (2) File Excel thật thường có <b>ô gộp (merged cells)</b> và tiêu đề nhiều dòng — dùng <code class="inline">skiprows</code> và <code class="inline">header=</code> giống như CSV. Nếu file Excel rất bẩn, cách nhanh nhất là mở bằng Excel, "Save as CSV UTF-8", rồi đọc bằng <code class="inline">read_csv</code>.</div>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D4</span>
+    <p>Ngân hàng gửi sao kê giao dịch của Nhà Nắng dạng CSV bên dưới: ngăn cột bằng <code class="inline">|</code>, có 1 dòng tiêu đề thừa, số tiền dùng dấu chấm ngăn nghìn, ngày kiểu Việt Nam. Hãy đọc đúng, rồi in: <b>(a)</b> <code class="inline">dtypes</code> để chứng minh cột tiền là số và cột ngày là ngày, <b>(b)</b> tổng tiền vào và tổng tiền ra, <b>(c)</b> số dư cuối = vào − ra.</p>
+    <div class="runner" data-lesson="d4">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d4.py</span></div>
+      <textarea class="code" rows="18" spellcheck="false">import pandas as pd
+import io
+
+csv_text = """SAO KÊ TÀI KHOẢN 0123456789 - THÁNG 6/2026
+Ngày GD|Nội dung|Tiền vào|Tiền ra
+01/06/2026|Thu bán hàng POS|3.150.000|0
+02/06/2026|Thu bán hàng POS|2.980.000|0
+02/06/2026|Trả tiền nguyên liệu|0|1.200.000
+03/06/2026|Thu bán hàng POS|3.420.000|0
+04/06/2026|Trả tiền điện|0|850.000
+04/06/2026|Thu bán hàng POS|4.010.000|0
+"""
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Cần 5 tham số: <code class="inline">sep="|"</code>, <code class="inline">skiprows=1</code>, <code class="inline">thousands="."</code>, <code class="inline">parse_dates=["Ngày GD"]</code>, <code class="inline">dayfirst=True</code>. Đáp án phần (c): 10.310.000 đ.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>sk = pd.read_csv(io.StringIO(csv_text), sep="|", skiprows=1,
+                 thousands=".", parse_dates=["Ngày GD"], dayfirst=True)
+print(sk.dtypes, "\n")
+vao = sk["Tiền vào"].sum()
+ra  = sk["Tiền ra"].sum()
+print("Tổng tiền vào:", f"{vao:,.0f}", "đ")
+print("Tổng tiền ra: ", f"{ra:,.0f}", "đ")
+print("Số dư cuối:   ", f"{vao - ra:,.0f}", "đ")</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Từ file thật</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Ở bài 19 và 22, dữ liệu đơn hàng của Nhà Nắng nằm trong file CSV do chính bạn ghi ra. Hãy đọc lại file đó bằng <code class="inline">pd.read_csv</code> thay vì tự tách chuỗi, chạy đủ 6 lệnh "chào hỏi", và ghi báo cáo tổng hợp ra một file Excel 2 sheet như mục 4.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Từ giờ dự án của bạn có <b>đầu vào là file, đầu ra là Excel</b> — đúng hình dạng của một công việc phân tích thật. Đây cũng là nền cho bài D5: file thật hiếm khi sạch, và bạn vừa học được cách phát hiện chỗ bẩn.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D5 ========== -->
+<section class="lesson" id="d5">
+  <div class="eyebrow">Bài D5 / Pandas</div>
+  <h2>Làm sạch dữ liệu — 80% thời gian của nghề phân tích</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Xử lý được 5 loại "bẩn" phổ biến nhất của dữ liệu thật: ô trống, sai kiểu, trùng lặp, chuỗi lộn xộn, và giá trị bất thường — theo một quy trình có thể lặp lại cho mọi bộ dữ liệu.</div>
+
+  <div class="note">💡 <b>Sự thật nghề nghiệp:</b> khảo sát các DA/DS đều cho cùng một con số — khoảng <b>60–80% thời gian</b> là làm sạch và chuẩn hoá dữ liệu, chỉ 20% là phân tích. Người mới thường bỏ qua bước này và ra kết luận sai mà không biết. Nhà tuyển dụng hỏi về làm sạch dữ liệu ở gần như mọi buổi phỏng vấn analyst.</div>
+
+  <h3>1. Ô trống (NaN) — bỏ, điền, hay giữ?</h3>
+  <p>Ở D4 bạn đã phát hiện ô trống bằng <code class="inline">isna().sum()</code>. Câu hỏi tiếp theo là <b>làm gì với nó</b> — và câu trả lời phụ thuộc vào cột, không có công thức chung:</p>
+  <div class="runner" data-lesson="d5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">o_trong_nan.py</span></div>
+    <textarea class="code" rows="32" spellcheck="false">import pandas as pd
+import io
+
+csv_text = """ma_don,san_pham,so_luong,don_gia,kenh,ghi_chu
+1001,Cà phê sữa,2,35000,tại quán,
+1002,Trà đào,1,,giao hàng,ít đá
+1003,Bánh mì,3,25000,,
+1004,Cà phê sữa,,35000,giao hàng,
+1005,Trà sữa,2,50000,tại quán,không đường
+1006,Bánh mì,1,25000,tại quán,
+"""
+df = pd.read_csv(io.StringIO(csv_text))
+print("Số ô trống mỗi cột:\n", df.isna().sum(), "\n")
+
+# Cách 1: XOÁ dòng thiếu — chỉ khi cột đó bắt buộc phải có (giá, số lượng)
+sach = df.dropna(subset=["so_luong", "don_gia"])
+print("Sau khi bỏ dòng thiếu so_luong/don_gia: còn", len(sach), "dòng\n")
+
+# Cách 2: ĐIỀN giá trị hợp lý — khi trống có nghĩa rõ ràng
+df["ghi_chu"] = df["ghi_chu"].fillna("")            # trống = không ghi chú
+df["kenh"]    = df["kenh"].fillna("tại quán")       # mặc định của quán
+print("Sau khi điền ghi_chu và kenh:\n", df[["ma_don","kenh","ghi_chu"]], "\n")
+
+# Cách 3: ĐIỀN bằng thống kê — giá thiếu → lấy giá thường thấy của sản phẩm đó
+gia_chuan = df.groupby("san_pham")["don_gia"].transform("median")
+df["don_gia"] = df["don_gia"].fillna(gia_chuan)
+print("Giá sau khi điền theo sản phẩm:\n", df[["ma_don","san_pham","don_gia"]], "\n")
+
+print("Còn trống:", df.isna().sum().sum(), "ô — so_luong của đơn 1004 vẫn trống: KHÔNG được đoán số lượng, phải hỏi lại!")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Quy tắc quyết định với ô trống — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Tình huống</th><th>Làm gì</th><th>Lệnh</th></tr>
+  <tr><td>Cột bắt buộc, không thể suy ra (số lượng bán, mã đơn)</td><td>Bỏ dòng, và <b>ghi lại</b> số dòng đã bỏ để báo cáo</td><td><code>dropna(subset=[...])</code></td></tr>
+  <tr><td>Trống có nghĩa rõ ràng (không ghi chú, không giảm giá = 0)</td><td>Điền giá trị mang nghĩa đó</td><td><code>fillna("")</code>, <code>fillna(0)</code></td></tr>
+  <tr><td>Giá trị ổn định theo nhóm (giá của một sản phẩm)</td><td>Điền bằng trung vị của nhóm</td><td><code>groupby().transform("median")</code></td></tr>
+  <tr><td>Thiếu quá nhiều (&gt; 40% cột)</td><td>Cân nhắc bỏ cả cột, hoặc phân tích riêng "có/không có"</td><td><code>drop(columns=[...])</code></td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> <code>fillna(0)</code> cho mọi cột là lỗi phổ biến nhất của người mới — điền 0 vào cột giá hay số lượng làm sai mọi con số trung bình phía sau. Trước khi điền, luôn hỏi: <i>"trống này có nghĩa là gì trong đời thật?"</i></p></div></details>
+
+  <h3>2. Sai kiểu dữ liệu — cột tiền là chữ, cột ngày là chữ</h3>
+  <p>Đây là lỗi âm thầm nhất: pandas không báo gì, nhưng <code class="inline">sum()</code> trên cột chữ sẽ nối chuỗi thay vì cộng số, hoặc báo lỗi ở một chỗ rất xa.</p>
+  <div class="runner" data-lesson="d5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">ep_kieu_du_lieu.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+import io
+
+csv_text = """ma_don,ngay,san_pham,so_luong,don_gia
+1001,01/06/2026,Cà phê sữa,2,35.000 đ
+1002,01/06/2026,Trà đào,1,45.000 đ
+1003,02/06/2026,Bánh mì,ba,25.000 đ
+1004,02/06/2026,Cà phê sữa,1,35.000 đ
+1005,03/06/2026,Trà sữa,2,N/A
+"""
+df = pd.read_csv(io.StringIO(csv_text))
+print("Kiểu ban đầu:\n", df.dtypes, "\n")   # so_luong, don_gia, ngay đều là object → sai hết
+
+# --- Cột tiền: bỏ ký tự thừa rồi ép sang số ---
+df["don_gia"] = (df["don_gia"]
+                 .str.replace(".", "", regex=False)   # bỏ dấu chấm ngăn nghìn
+                 .str.replace("đ", "", regex=False)   # bỏ chữ đ
+                 .str.strip())                        # bỏ khoảng trắng
+df["don_gia"] = pd.to_numeric(df["don_gia"], errors="coerce")  # "N/A" → NaN thay vì báo lỗi
+
+# --- Cột số lượng: "ba" không phải số → coerce biến thành NaN để ta thấy ---
+df["so_luong"] = pd.to_numeric(df["so_luong"], errors="coerce")
+
+# --- Cột ngày ---
+df["ngay"] = pd.to_datetime(df["ngay"], dayfirst=True)
+
+print("Kiểu sau khi ép:\n", df.dtypes, "\n")
+print(df, "\n")
+print("Dòng có vấn đề (NaN xuất hiện sau khi ép kiểu):")
+print(df[df.isna().any(axis=1)])</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">🔑 <code class="inline">errors="coerce"</code> là bạn thân của người làm sạch dữ liệu: thay vì chương trình sập ở giá trị đầu tiên không hợp lệ, nó biến giá trị đó thành NaN để bạn <b>lọc ra và xem tất cả cùng lúc</b> — như dòng cuối ở trên.</div>
+
+  <h3>3. Trùng lặp — cùng một đơn xuất hiện hai lần</h3>
+  <p>Máy POS bị lỗi mạng gửi hai lần, hai file xuất chồng ngày, nhân viên nhập tay hai lần — trùng lặp thổi phồng doanh thu mà không ai để ý.</p>
+  <div class="runner" data-lesson="d5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">trung_lap.py</span></div>
+    <textarea class="code" rows="26" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "ma_don":   [1001, 1002, 1002, 1003, 1004, 1004],
+    "san_pham": ["Cà phê sữa","Trà đào","Trà đào","Bánh mì","Trà sữa","Trà sữa"],
+    "so_luong": [2, 1, 1, 3, 2, 2],
+    "don_gia":  [35000, 45000, 45000, 25000, 50000, 50000],
+})
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+
+print("Doanh thu NẾU KHÔNG kiểm tra:", df["thanh_tien"].sum(), "đ")
+print("Số dòng trùng hoàn toàn:", df.duplicated().sum())
+print("Các dòng trùng:\n", df[df.duplicated(keep=False)], "\n")
+
+# Bỏ trùng: giữ lần xuất hiện đầu tiên
+sach = df.drop_duplicates()
+print("Doanh thu SAU khi bỏ trùng:", sach["thanh_tien"].sum(), "đ")
+print("Chênh lệch:", df["thanh_tien"].sum() - sach["thanh_tien"].sum(), "đ bị thổi phồng\n")
+
+# Trùng theo KHOÁ (mã đơn) — cẩn thận hơn: cùng mã nhưng nội dung khác là lỗi cần điều tra
+print("Mã đơn bị lặp:", df[df.duplicated(subset=["ma_don"], keep=False)]["ma_don"].unique())
+print("Có phải mọi cặp trùng mã đều trùng nội dung?",
+      df.duplicated(subset=["ma_don"]).sum() == df.duplicated().sum())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. Chuỗi lộn xộn — "Cà phê sữa", "ca phe sua ", "CÀ PHÊ SỮA"</h3>
+  <p>Ba cách viết, một sản phẩm. Nếu không chuẩn hoá, <code class="inline">groupby</code> sẽ tách thành ba nhóm và báo cáo của bạn sai ngay từ dòng đầu.</p>
+  <div class="runner" data-lesson="d5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">chuoi_lon_xon.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "san_pham": ["Cà phê sữa", " cà phê sữa", "CÀ PHÊ SỮA ", "Trà đào", "trà  đào", "Bánh mì", "Bánh mì  "],
+    "kenh":     ["tại quán", "Tại Quán", "GRAB", "grab", "tại quán", "Grab", "tại quán "],
+    "so_luong": [2, 1, 4, 1, 2, 3, 1],
+})
+
+print("Trước khi chuẩn hoá — groupby tách thành", df["san_pham"].nunique(), "sản phẩm:")
+print(df.groupby("san_pham")["so_luong"].sum(), "\n")
+
+# Quy trình chuẩn: strip → lower → gộp khoảng trắng thừa → viết hoa chữ đầu
+df["san_pham"] = (df["san_pham"]
+                  .str.strip()
+                  .str.lower()
+                  .str.replace(r"\s+", " ", regex=True)
+                  .str.capitalize())
+
+# Kênh bán: chuẩn hoá bằng "từ điển ánh xạ" — cách dùng nhiều nhất trong thực tế
+kenh_map = {"tại quán": "tại quán", "grab": "giao hàng"}
+df["kenh"] = df["kenh"].str.strip().str.lower().map(kenh_map)
+
+print("Sau khi chuẩn hoá — còn", df["san_pham"].nunique(), "sản phẩm:")
+print(df.groupby("san_pham")["so_luong"].sum(), "\n")
+print("Số lượng theo kênh:\n", df.groupby("kenh")["so_luong"].sum(), "\n")
+print("Giá trị không nằm trong từ điển (NaN) — phải bổ sung map:", df["kenh"].isna().sum())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>5. Giá trị bất thường (outlier) — số đúng cú pháp nhưng sai đời thật</h3>
+  <p>Một đơn 350 ly cà phê, một đơn giá 3.500 đ: cả hai đều là số hợp lệ, nhưng một là lỗi thừa số 0, một là thiếu số 0. Không ai bảo bạn, chỉ có <code class="inline">describe()</code> và quy tắc nghiệp vụ mới lộ ra.</p>
+  <div class="runner" data-lesson="d5">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">gia_tri_bat_thuong.py</span></div>
+    <textarea class="code" rows="28" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "ma_don":   range(1001, 1013),
+    "san_pham": ["Cà phê sữa"]*12,
+    "so_luong": [2, 1, 3, 2, 350, 1, 2, 4, 1, 2, 3, 2],
+    "don_gia":  [35000, 35000, 35000, 3500, 35000, 35000, 35000, 35000, 350000, 35000, 35000, 35000],
+})
+print(df.describe().round(0), "\n")   # min và max của don_gia ngay lập tức lộ vấn đề
+
+# Cách 1: quy tắc NGHIỆP VỤ — mạnh nhất, vì bạn biết quán mình
+bat_thuong = df[(df["so_luong"] > 50) | (df["don_gia"] < 10000) | (df["don_gia"] > 200000)]
+print("Theo quy tắc nghiệp vụ, đáng ngờ:\n", bat_thuong, "\n")
+
+# Cách 2: quy tắc THỐNG KÊ (IQR) — khi bạn chưa hiểu nghiệp vụ
+q1, q3 = df["so_luong"].quantile([0.25, 0.75])
+iqr = q3 - q1
+nguong_tren = q3 + 1.5 * iqr
+print(f"Ngưỡng IQR cho so_luong: > {nguong_tren:.1f} là bất thường")
+print(df[df["so_luong"] > nguong_tren][["ma_don", "so_luong"]], "\n")
+
+# Xử lý: KHÔNG xoá vội — tách ra để kiểm tra, phân tích trên phần sạch
+sach = df.drop(bat_thuong.index)
+print("Doanh thu TB/đơn có outlier:   ", int((df["so_luong"]*df["don_gia"]).mean()), "đ")
+print("Doanh thu TB/đơn sau khi tách:", int((sach["so_luong"]*sach["don_gia"]).mean()), "đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">⚠️ <b>Outlier không đồng nghĩa với lỗi.</b> Một đơn 50 ly cho hội nghị là thật và quan trọng. Quy tắc: tách ra, kiểm tra nguồn (hỏi nhân viên, xem hoá đơn), rồi mới quyết định. Trong báo cáo, luôn ghi rõ "đã loại N giao dịch bất thường, lý do…". Người phân tích âm thầm xoá dữ liệu là người phân tích không đáng tin.</div>
+
+  <details><summary>📋 Checklist làm sạch — dán vào đầu mọi dự án</summary><div class="dbody"><pre># 1. Chào hỏi (D4)
+df.shape; df.dtypes; df.isna().sum(); df.describe()
+
+# 2. Chuẩn hoá tên cột
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# 3. Ép kiểu
+df["gia"]  = pd.to_numeric(df["gia"].str.replace(".", "", regex=False), errors="coerce")
+df["ngay"] = pd.to_datetime(df["ngay"], dayfirst=True, errors="coerce")
+
+# 4. Chuỗi
+df["sp"] = df["sp"].str.strip().str.lower().str.replace(r"\s+", " ", regex=True)
+
+# 5. Trùng lặp
+truoc = len(df); df = df.drop_duplicates(); print("Bỏ", truoc - len(df), "dòng trùng")
+
+# 6. Ô trống — theo từng cột, có lý do
+df = df.dropna(subset=["gia", "so_luong"])
+
+# 7. Bất thường — tách, không xoá vội
+nghi_ngo = df[(df["so_luong"] > 50) | (df["gia"] < 1000)]
+
+# 8. Ghi lại: bao nhiêu dòng vào, bao nhiêu dòng ra, vì sao</pre></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D5</span>
+    <p>File dưới đây gộp đủ 5 loại bẩn. Hãy làm sạch theo checklist và in ra: <b>(a)</b> số dòng trước/sau, <b>(b)</b> bảng doanh thu theo sản phẩm đã chuẩn hoá tên, <b>(c)</b> danh sách dòng bạn loại bỏ hoặc nghi ngờ, kèm lý do.</p>
+    <div class="runner" data-lesson="d5">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d5.py</span></div>
+      <textarea class="code" rows="20" spellcheck="false">import pandas as pd
+import io
+
+csv_text = """Mã đơn,Sản phẩm,Số lượng,Đơn giá
+1001,Cà phê sữa,2,35.000 đ
+1002,trà đào ,1,45.000 đ
+1002,trà đào ,1,45.000 đ
+1003,BÁNH MÌ,3,25.000 đ
+1004,Cà phê sữa,hai,35.000 đ
+1005,Trà sữa,2,
+1006,Cà phê  sữa,1,35.000 đ
+1007,Bánh mì,200,25.000 đ
+1008,Trà đào,1,45.000 đ
+"""
+df = pd.read_csv(io.StringIO(csv_text))
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Thứ tự: chuẩn hoá tên cột → ép <code class="inline">Đơn giá</code> (bỏ dấu chấm và chữ đ, <code class="inline">to_numeric</code>) và <code class="inline">Số lượng</code> với <code class="inline">errors="coerce"</code> → chuẩn hoá chuỗi sản phẩm → <code class="inline">drop_duplicates</code> → tách dòng có NaN và dòng số lượng &gt; 50 vào bảng "nghi ngờ" → tính doanh thu trên phần sạch. Kết quả đúng: còn 5 dòng sạch, doanh thu 270.000 đ.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>truoc = len(df)
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")   # mã_đơn, sản_phẩm, ...
+df["đơn_giá"]  = pd.to_numeric(df["đơn_giá"].str.replace(".", "", regex=False)
+                                          .str.replace("đ", "", regex=False), errors="coerce")
+df["số_lượng"] = pd.to_numeric(df["số_lượng"], errors="coerce")
+df["sản_phẩm"] = (df["sản_phẩm"].str.strip().str.lower()
+                  .str.replace(r"\s+", " ", regex=True).str.capitalize())
+df = df.drop_duplicates()
+
+nghi_ngo = df[df.isna().any(axis=1) | (df["số_lượng"] > 50)].copy()
+nghi_ngo["lý_do"] = ["thiếu/sai dữ liệu" if r.isna().any() else "số lượng bất thường"
+                     for _, r in nghi_ngo.iterrows()]
+sach = df.drop(nghi_ngo.index)
+
+print("Dòng trước:", truoc, "| sau bỏ trùng:", len(df), "| sạch:", len(sach), "\n")
+sach["thành_tiền"] = sach["số_lượng"] * sach["đơn_giá"]
+print(sach.groupby("sản_phẩm")["thành_tiền"].sum().sort_values(ascending=False), "\n")
+print("Tổng doanh thu sạch:", int(sach["thành_tiền"].sum()), "đ\n")
+print("Dòng loại/nghi ngờ:\n", nghi_ngo)</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Hàm làm sạch</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Gói checklist ở trên thành một hàm <code class="inline">lam_sach(df)</code> trả về hai thứ: bảng sạch và bảng "nghi ngờ". Hàm phải in ra nhật ký ngắn: "Vào N dòng — bỏ X trùng — tách Y nghi ngờ — ra Z dòng". Từ giờ mọi file đơn hàng mới của Nhà Nắng đều đi qua hàm này trước khi vào báo cáo.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Bạn vừa tạo <b>bước kiểm soát chất lượng dữ liệu</b> — thứ tách người "chạy được code" với người "đưa ra được con số tin cậy". Dòng nhật ký đó chính là cái nhà tuyển dụng muốn nghe khi hỏi: "Bạn đảm bảo dữ liệu đúng bằng cách nào?"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D6 ========== -->
+<section class="lesson" id="d6">
+  <div class="eyebrow">Bài D6 / Pandas</div>
+  <h2>merge — nối bảng, phiên bản pandas của JOIN</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Ghép được nhiều bảng thành một bằng <code class="inline">merge</code>, chọn đúng kiểu nối cho từng câu hỏi, và tự kiểm tra được lỗi "nối xong số dòng tăng vọt" — lỗi số một khi ghép dữ liệu.</div>
+
+  <div class="note">💡 <b>Bạn đã học cái này rồi.</b> Ở bài S5 bạn dùng <code class="inline">JOIN</code> để nối bảng đơn hàng với bảng sản phẩm. <code class="inline">merge</code> là đúng ý tưởng đó trong pandas — cùng tên các kiểu nối, cùng cách nghĩ. Bài này chủ yếu là dịch ngôn ngữ, cộng thêm hai kỹ năng mà SQL không dạy bạn: kiểm tra kết quả nối và xử lý cột trùng tên.</div>
+
+  <h3>1. Ba bảng, một câu hỏi</h3>
+  <p>Dữ liệu thật hầu như luôn nằm rải rác: đơn hàng ở một bảng, giá và danh mục ở bảng sản phẩm, thông tin khách ở bảng khách hàng. Câu hỏi "doanh thu theo danh mục" cần ghép cả hai bảng đầu.</p>
+  <div class="runner" data-lesson="d6">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">merge_co_ban.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+don_hang = pd.DataFrame({
+    "ma_don":  [1001, 1002, 1003, 1004, 1005],
+    "ma_sp":   ["CF01", "TR02", "BM01", "CF01", "TS03"],
+    "so_luong":[2, 1, 3, 1, 2],
+    "ma_kh":   ["K1", "K2", "K1", "K3", "K2"],
+})
+san_pham = pd.DataFrame({
+    "ma_sp":   ["CF01", "TR02", "BM01", "TS03"],
+    "ten":     ["Cà phê sữa", "Trà đào", "Bánh mì", "Trà sữa"],
+    "danh_muc":["đồ uống", "đồ uống", "đồ ăn", "đồ uống"],
+    "don_gia": [35000, 45000, 25000, 50000],
+})
+
+# Nối theo cột chung "ma_sp"
+df = don_hang.merge(san_pham, on="ma_sp")
+print("Sau khi nối:", df.shape)
+print(df, "\n")
+
+df["thanh_tien"] = df["so_luong"] * df["don_gia"]
+print("Doanh thu theo danh mục:")
+print(df.groupby("danh_muc")["thanh_tien"].sum())
+
+# So sánh với SQL ở bài S5:
+# SELECT sp.danh_muc, SUM(dh.so_luong * sp.don_gia)
+# FROM don_hang dh JOIN san_pham sp ON dh.ma_sp = sp.ma_sp
+# GROUP BY sp.danh_muc;</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>2. Bốn kiểu nối — chọn theo câu hỏi, không theo thói quen</h3>
+  <p>Khác biệt giữa các kiểu nối chỉ lộ ra khi <b>hai bảng không khớp hoàn toàn</b>: có sản phẩm chưa bán được, có đơn ghi mã sản phẩm sai. Hãy cố ý tạo tình huống đó:</p>
+  <div class="runner" data-lesson="d6">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bon_kieu_noi.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+
+don_hang = pd.DataFrame({
+    "ma_don":  [1001, 1002, 1003, 1004],
+    "ma_sp":   ["CF01", "TR02", "XX99", "CF01"],   # XX99: mã sai, không có trong danh mục
+    "so_luong":[2, 1, 3, 1],
+})
+san_pham = pd.DataFrame({
+    "ma_sp":   ["CF01", "TR02", "BM01"],           # BM01: có trong danh mục nhưng chưa ai mua
+    "ten":     ["Cà phê sữa", "Trà đào", "Bánh mì"],
+    "don_gia": [35000, 45000, 25000],
+})
+
+for kieu in ["inner", "left", "right", "outer"]:
+    kq = don_hang.merge(san_pham, on="ma_sp", how=kieu)
+    print(f"=== how='{kieu}' → {len(kq)} dòng ===")
+    print(kq.to_string(index=False), "\n")
+
+print("Câu hỏi nào dùng kiểu nào?")
+print("- Doanh thu thực tế (chỉ đơn hợp lệ)          → inner")
+print("- Kiểm tra: đơn nào có mã sản phẩm sai?        → left  (dòng có ten = NaN)")
+print("- Sản phẩm nào chưa bán được?                  → right (dòng có ma_don = NaN)")
+print("- Đối soát toàn bộ, không bỏ sót bên nào       → outer")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Bảng đối chiếu SQL ↔ pandas — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>SQL (bài S5)</th><th>pandas</th><th>Giữ lại gì</th></tr>
+  <tr><td><code>INNER JOIN</code></td><td><code>how="inner"</code> (mặc định)</td><td>Chỉ dòng có khoá ở <b>cả hai</b> bảng</td></tr>
+  <tr><td><code>LEFT JOIN</code></td><td><code>how="left"</code></td><td>Mọi dòng bảng trái; bảng phải thiếu thì NaN</td></tr>
+  <tr><td><code>RIGHT JOIN</code></td><td><code>how="right"</code></td><td>Mọi dòng bảng phải</td></tr>
+  <tr><td><code>FULL OUTER JOIN</code></td><td><code>how="outer"</code></td><td>Mọi dòng cả hai bên</td></tr>
+  <tr><td><code>ON a.x = b.y</code> (tên khác nhau)</td><td><code>left_on="x", right_on="y"</code></td><td>—</td></tr>
+  <tr><td><code>ON a.x = b.x AND a.y = b.y</code></td><td><code>on=["x", "y"]</code></td><td>Nối theo nhiều cột</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> trong thực tế, <code>left</code> được dùng nhiều nhất — bạn có bảng "chính" (đơn hàng) và muốn <i>bổ sung thông tin</i> từ bảng phụ mà không làm mất đơn nào. Dùng <code>inner</code> khi chưa chắc bảng phụ đầy đủ là cách âm thầm đánh mất dữ liệu.</p></div></details>
+
+  <h3>3. Lỗi số một: nối xong số dòng tăng vọt</h3>
+  <p>Nếu khoá nối <b>không duy nhất</b> ở bảng phụ (ví dụ bảng giá có 2 dòng cho cùng một sản phẩm — giá cũ và giá mới), mỗi đơn sẽ bị nhân đôi. Doanh thu tăng gấp đôi mà không ai báo lỗi. Đây là lỗi mà người phỏng vấn rất hay hỏi.</p>
+  <div class="runner" data-lesson="d6">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">noi_bi_nhan_doi.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+
+don_hang = pd.DataFrame({
+    "ma_don":  [1001, 1002, 1003],
+    "ma_sp":   ["CF01", "TR02", "CF01"],
+    "so_luong":[2, 1, 1],
+})
+# Bảng giá có LỊCH SỬ: CF01 tăng giá, nên xuất hiện 2 lần
+bang_gia = pd.DataFrame({
+    "ma_sp":   ["CF01", "CF01", "TR02"],
+    "hieu_luc":["2026-01-01", "2026-06-01", "2026-01-01"],
+    "don_gia": [30000, 35000, 45000],
+})
+
+print("Đơn hàng:", len(don_hang), "dòng")
+kq = don_hang.merge(bang_gia, on="ma_sp")
+print("Sau khi nối:", len(kq), "dòng  ← TĂNG! Đơn CF01 bị nhân đôi\n")
+print(kq, "\n")
+print("Doanh thu SAI:", (kq["so_luong"] * kq["don_gia"]).sum(), "đ\n")
+
+# --- Phòng ngừa 1: kiểm tra khoá có duy nhất không TRƯỚC khi nối ---
+print("ma_sp duy nhất trong bang_gia?", bang_gia["ma_sp"].is_unique)
+
+# --- Phòng ngừa 2: bắt pandas kiểm tra hộ bằng validate ---
+try:
+    don_hang.merge(bang_gia, on="ma_sp", validate="many_to_one")
+except Exception as e:
+    print("validate bắt được lỗi:", type(e).__name__, "\n")
+
+# --- Sửa: lấy giá mới nhất của mỗi sản phẩm rồi mới nối ---
+gia_moi_nhat = bang_gia.sort_values("hieu_luc").drop_duplicates("ma_sp", keep="last")
+kq_dung = don_hang.merge(gia_moi_nhat[["ma_sp", "don_gia"]], on="ma_sp", validate="many_to_one")
+print("Sau khi sửa:", len(kq_dung), "dòng — bằng số đơn ban đầu ✔")
+print("Doanh thu ĐÚNG:", (kq_dung["so_luong"] * kq_dung["don_gia"]).sum(), "đ")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">🔑 <b>Thói quen bắt buộc:</b> in <code class="inline">len()</code> trước và sau mỗi lần <code class="inline">merge</code>. Với nối <code class="inline">left</code>, số dòng sau <b>phải bằng</b> số dòng bảng trái; nếu tăng, khoá bên phải bị trùng. Thêm <code class="inline">validate="many_to_one"</code> để pandas tự kiểm tra và dừng ngay khi có vấn đề.</div>
+
+  <h3>4. Cột trùng tên, khoá khác tên, và nối ba bảng</h3>
+  <div class="runner" data-lesson="d6">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">merge_nang_cao.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+
+don_hang = pd.DataFrame({
+    "ma_don":   [1001, 1002, 1003, 1004],
+    "ma_sp":    ["CF01", "TR02", "BM01", "CF01"],
+    "so_luong": [2, 1, 3, 1],
+    "khach":    ["K1", "K2", "K1", "K3"],
+    "ghi_chu":  ["", "ít đá", "", ""],
+})
+san_pham = pd.DataFrame({
+    "ma_sp":   ["CF01", "TR02", "BM01"],
+    "ten":     ["Cà phê sữa", "Trà đào", "Bánh mì"],
+    "don_gia": [35000, 45000, 25000],
+    "ghi_chu": ["bán chạy", "", "mới"],     # trùng tên cột với don_hang!
+})
+khach_hang = pd.DataFrame({
+    "ma_kh":  ["K1", "K2", "K3"],           # tên khoá khác với cột "khach"
+    "ten_kh": ["Lan", "Minh", "Hà"],
+    "hang":   ["vàng", "bạc", "mới"],
+})
+
+# (1) Cột trùng tên → pandas tự thêm hậu tố; nên đặt hậu tố có nghĩa
+b1 = don_hang.merge(san_pham, on="ma_sp", suffixes=("_don", "_sp"))
+print(list(b1.columns), "\n")
+
+# (2) Khoá khác tên → left_on / right_on
+b2 = b1.merge(khach_hang, left_on="khach", right_on="ma_kh", how="left")
+
+# (3) Dọn cột thừa sau khi nối
+b2 = b2.drop(columns=["ma_kh"])
+b2["thanh_tien"] = b2["so_luong"] * b2["don_gia"]
+print(b2[["ma_don", "ten", "ten_kh", "hang", "thanh_tien"]], "\n")
+
+print("Doanh thu theo hạng khách hàng:")
+print(b2.groupby("hang")["thanh_tien"].sum().sort_values(ascending=False))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details><summary>📖 concat — "nối" theo nghĩa khác: chồng bảng lên nhau</summary><div class="dbody">
+  <p><code class="inline">merge</code> ghép <b>theo chiều ngang</b> (thêm cột từ bảng khác). Khi bạn có file tháng 5 và file tháng 6 <b>cùng cấu trúc</b> và muốn xếp chồng thành một bảng dài, đó là <code class="inline">concat</code> — giống <code class="inline">UNION ALL</code> trong SQL:</p>
+  <pre>thang5 = pd.read_csv("don_hang_t5.csv")
+thang6 = pd.read_csv("don_hang_t6.csv")
+ca_quy = pd.concat([thang5, thang6], ignore_index=True)   # ignore_index: đánh lại số dòng 0..n
+print(len(thang5), "+", len(thang6), "=", len(ca_quy))</pre>
+  <p>Quy tắc nhớ: <b>merge = thêm cột theo khoá</b>, <b>concat = thêm dòng cùng cấu trúc</b>. Nhầm hai cái này là lỗi rất phổ biến của người mới.</p>
+  </div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D6</span>
+    <p>Nhà Nắng có 3 bảng dưới đây. Hãy: <b>(a)</b> nối để tính doanh thu theo <b>chi nhánh</b>, <b>(b)</b> tìm đơn hàng có mã sản phẩm không tồn tại trong danh mục, <b>(c)</b> tìm chi nhánh chưa có đơn nào. In số dòng trước/sau mỗi lần nối để chứng minh không bị nhân đôi.</p>
+    <div class="runner" data-lesson="d6">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d6.py</span></div>
+      <textarea class="code" rows="22" spellcheck="false">import pandas as pd
+
+don_hang = pd.DataFrame({
+    "ma_don":  [1001, 1002, 1003, 1004, 1005, 1006],
+    "ma_sp":   ["CF01", "TR02", "BM01", "CF01", "ZZ00", "TS03"],
+    "so_luong":[2, 1, 3, 1, 2, 2],
+    "ma_cn":   ["CN1", "CN1", "CN2", "CN2", "CN1", "CN2"],
+})
+san_pham = pd.DataFrame({
+    "ma_sp":   ["CF01", "TR02", "BM01", "TS03"],
+    "ten":     ["Cà phê sữa", "Trà đào", "Bánh mì", "Trà sữa"],
+    "don_gia": [35000, 45000, 25000, 50000],
+})
+chi_nhanh = pd.DataFrame({
+    "ma_cn":  ["CN1", "CN2", "CN3"],
+    "ten_cn": ["Quận 1", "Thủ Đức", "Bình Thạnh"],
+})
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">(a) hai lần <code class="inline">merge</code> với <code class="inline">how="left"</code>, rồi <code class="inline">groupby("ten_cn")</code>. (b) sau khi nối left với san_pham, lọc <code class="inline">ten.isna()</code>. (c) nối <code class="inline">chi_nhanh</code> với đơn hàng bằng <code class="inline">how="left"</code> theo chiều ngược lại, lọc <code class="inline">ma_don.isna()</code>. Đáp án: Quận 1 = 115.000 đ, Thủ Đức = 210.000 đ; đơn 1005 mã sai; Bình Thạnh chưa có đơn.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>print("Đơn hàng:", len(don_hang))
+df = don_hang.merge(san_pham, on="ma_sp", how="left", validate="many_to_one")
+print("Sau nối san_pham:", len(df))
+df = df.merge(chi_nhanh, on="ma_cn", how="left", validate="many_to_one")
+print("Sau nối chi_nhanh:", len(df), "\n")
+
+# (b) đơn có mã sản phẩm sai — tách ra trước khi tính tiền
+sai_ma = df[df["ten"].isna()]
+print("Đơn có mã sản phẩm không tồn tại:\n", sai_ma[["ma_don", "ma_sp"]], "\n")
+
+# (a) doanh thu theo chi nhánh trên phần hợp lệ
+hop_le = df.dropna(subset=["don_gia"]).copy()
+hop_le["thanh_tien"] = hop_le["so_luong"] * hop_le["don_gia"]
+print("Doanh thu theo chi nhánh:\n", hop_le.groupby("ten_cn")["thanh_tien"].sum(), "\n")
+
+# (c) chi nhánh chưa có đơn
+cn = chi_nhanh.merge(don_hang, on="ma_cn", how="left")
+print("Chi nhánh chưa có đơn:", cn[cn["ma_don"].isna()]["ten_cn"].tolist())</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Tách bảng chuẩn</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Hiện tại đơn hàng của Nhà Nắng chứa cả tên và giá sản phẩm trong từng dòng. Hãy tách thành hai bảng <code class="inline">don_hang</code> (chỉ mã sản phẩm) và <code class="inline">san_pham</code> (mã, tên, giá, danh mục) — giống cách bạn thiết kế bảng ở track SQL — rồi viết lại báo cáo bằng <code class="inline">merge</code> với <code class="inline">validate</code>. Kiểm tra: tổng doanh thu phải bằng đúng con số ở bài D3.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Khi giá thay đổi, bạn chỉ sửa <b>một dòng</b> ở bảng sản phẩm thay vì hàng trăm dòng đơn hàng. Đây là tư duy "chuẩn hoá dữ liệu" mà bài Power BI (track sau) sẽ dùng lại nguyên vẹn dưới tên <i>star schema</i>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D7 ========== -->
+<section class="lesson" id="d7">
+  <div class="eyebrow">Bài D7 / Pandas</div>
+  <h2>Ngày tháng và chuỗi thời gian — "tháng này so với tháng trước"</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Biến cột ngày dạng chữ thành ngày thật, tổng hợp theo tuần/tháng/quý bằng <code class="inline">resample</code>, tính trung bình trượt, và trả lời câu hỏi mà mọi chủ doanh nghiệp đều hỏi: <i>"tăng hay giảm so với kỳ trước?"</i></div>
+
+  <div class="note">💡 <b>Vì sao bài này quan trọng:</b> gần như mọi báo cáo kinh doanh đều là báo cáo <b>theo thời gian</b> — doanh thu tháng, tăng trưởng quý, xu hướng năm. Và gần như mọi bộ dữ liệu kinh tế (GDP, CPI, thất nghiệp) đều là chuỗi thời gian. Dự án World Bank và SSB ở các bài G1–G2 sẽ dùng chính xác những gì bạn học ở đây.</div>
+
+  <h3>1. Từ chữ thành ngày — và tại sao phải làm</h3>
+  <p>Chừng nào cột ngày còn là chữ, pandas không biết "01/06/2026" đến sau "31/05/2026" — nó chỉ so sánh chuỗi ký tự, và "01/06" đứng trước "31/05" theo bảng chữ cái. Sắp xếp sai, lọc sai, tổng hợp sai.</p>
+  <div class="runner" data-lesson="d7">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">to_datetime.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+df = pd.DataFrame({
+    "ngay":      ["31/05/2026", "01/06/2026", "15/06/2026", "02/06/2026", "20/05/2026"],
+    "doanh_thu": [3200000, 3500000, 2900000, 4100000, 2800000],
+})
+
+print("--- Sắp xếp khi ngày còn là CHỮ (sai) ---")
+print(df.sort_values("ngay"), "\n")
+
+df["ngay"] = pd.to_datetime(df["ngay"], dayfirst=True)   # dayfirst: 01/06 là 1 tháng 6
+print("Kiểu cột ngay:", df["ngay"].dtype, "\n")
+
+print("--- Sắp xếp khi ngày là NGÀY THẬT (đúng) ---")
+print(df.sort_values("ngay"), "\n")
+
+# Ngày thật cho phép "bóc" từng phần ra — thứ mà chuỗi ký tự không làm được
+df["nam"]   = df["ngay"].dt.year
+df["thang"] = df["ngay"].dt.month
+df["thu"]   = df["ngay"].dt.day_name()          # tên thứ trong tuần (tiếng Anh)
+df["cuoi_tuan"] = df["ngay"].dt.dayofweek >= 5  # 5 = thứ Bảy, 6 = Chủ nhật
+print(df, "\n")
+
+print("Lọc tháng 6:\n", df[df["ngay"].dt.month == 6][["ngay", "doanh_thu"]], "\n")
+print("Khoảng cách từ ngày đầu đến ngày cuối:", df["ngay"].max() - df["ngay"].min())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details><summary>📖 Các định dạng ngày hay gặp và cách khai báo</summary><div class="dbody"><table class="cmp">
+  <tr><th>Dữ liệu trông như</th><th>Cách đọc</th><th>Ghi chú</th></tr>
+  <tr><td><code>2026-06-01</code> (ISO)</td><td><code>pd.to_datetime(s)</code></td><td>Chuẩn quốc tế, pandas tự hiểu. Luôn <b>ghi</b> ngày theo dạng này</td></tr>
+  <tr><td><code>01/06/2026</code> (Việt Nam, châu Âu)</td><td><code>pd.to_datetime(s, dayfirst=True)</code></td><td>Không có <code>dayfirst</code>, pandas đoán kiểu Mỹ: 1 tháng 6 thành 6 tháng 1</td></tr>
+  <tr><td><code>01-06-2026 14:30</code></td><td><code>pd.to_datetime(s, format="%d-%m-%Y %H:%M")</code></td><td>Khai báo <code>format</code> khi định dạng lạ hoặc file rất lớn (nhanh hơn nhiều)</td></tr>
+  <tr><td><code>Tháng 6/2026</code>, <code>Q2-2026</code></td><td>Tách bằng <code>str.extract</code> rồi ghép lại</td><td>Định dạng tự chế của Excel Việt Nam, phải xử lý thủ công</td></tr>
+  <tr><td>Số như <code>45809</code></td><td><code>pd.to_datetime(s, unit="D", origin="1899-12-30")</code></td><td>Excel lưu ngày dưới dạng số ngày kể từ 30/12/1899</td></tr>
+  <tr><td>Lẫn lộn, có ô rác</td><td><code>pd.to_datetime(s, dayfirst=True, errors="coerce")</code></td><td>Ô lỗi thành NaT (Not a Time) thay vì sập chương trình</td></tr>
+  </table></div></details>
+
+  <h3>2. resample — tổng hợp theo tuần, tháng, quý</h3>
+  <p>Bạn có dữ liệu <b>theo ngày</b> nhưng sếp muốn xem <b>theo tháng</b>. Với <code class="inline">groupby</code> bạn phải tự tạo cột tháng; <code class="inline">resample</code> làm việc đó trong một dòng và không bỏ sót tháng nào, kể cả tháng không có giao dịch.</p>
+  <div class="runner" data-lesson="d7">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">resample.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+import numpy as np
+
+# Tạo 120 ngày dữ liệu doanh thu giả lập (cố định seed để kết quả giống nhau mỗi lần chạy)
+rng = np.random.default_rng(7)
+ngay = pd.date_range("2026-03-01", periods=120, freq="D")
+xu_huong = np.linspace(2.8, 3.6, 120)                 # tăng dần theo thời gian
+cuoi_tuan = np.where(ngay.dayofweek >= 5, 0.9, 0)      # cuối tuần bán thêm ~0.9 triệu
+nhieu = rng.normal(0, 0.3, 120)
+df = pd.DataFrame({"ngay": ngay, "doanh_thu": (xu_huong + cuoi_tuan + nhieu).round(2)})  # triệu đồng
+
+# resample cần cột ngày làm INDEX
+ts = df.set_index("ngay")["doanh_thu"]
+
+print("Theo tuần (7 ngày, kết thúc Chủ nhật) — 5 tuần đầu:")
+print(ts.resample("W").sum().round(1).head(), "\n")
+
+print("Theo tháng (ME = Month End):")
+theo_thang = ts.resample("ME").agg(["sum", "mean", "count"]).round(2)
+theo_thang.columns = ["tong", "tb_ngay", "so_ngay"]
+print(theo_thang, "\n")
+
+print("Theo quý:")
+print(ts.resample("QE").sum().round(1), "\n")
+
+# Cùng ý tưởng với groupby — nhưng resample gọn hơn và giữ đúng thứ tự thời gian
+print("Kiểm chứng bằng groupby theo tháng:")
+print(df.groupby(df["ngay"].dt.to_period("M"))["doanh_thu"].sum().round(1))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">📖 <b>Mã tần suất hay dùng:</b> <code class="inline">"D"</code> ngày · <code class="inline">"W"</code> tuần · <code class="inline">"ME"</code> cuối tháng · <code class="inline">"QE"</code> cuối quý · <code class="inline">"YE"</code> cuối năm · <code class="inline">"h"</code> giờ. Phiên bản pandas cũ dùng <code class="inline">"M"</code>, <code class="inline">"Q"</code>, <code class="inline">"Y"</code> — vẫn chạy nhưng có cảnh báo.</div>
+
+  <h3>3. rolling — trung bình trượt để nhìn xu hướng qua "nhiễu"</h3>
+  <p>Doanh thu theo ngày lên xuống thất thường: cuối tuần cao, mưa thì thấp. Trung bình trượt 7 ngày làm mượt đường đó, để bạn thấy <b>xu hướng thật</b> thay vì dao động ngẫu nhiên. Bài này dùng biểu đồ — nếu chưa tải matplotlib, lần chạy đầu sẽ chờ vài giây.</p>
+  <div class="runner" data-lesson="d7">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">rolling.py</span></div>
+    <textarea class="code" rows="28" spellcheck="false">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+ngay = pd.date_range("2026-03-01", periods=120, freq="D")
+doanh_thu = (np.linspace(2.8, 3.6, 120) + np.where(ngay.dayofweek >= 5, 0.9, 0) + rng.normal(0, 0.3, 120)).round(2)
+ts = pd.Series(doanh_thu, index=ngay, name="doanh_thu")
+
+ts_7  = ts.rolling(7).mean()      # trung bình 7 ngày gần nhất (6 giá trị đầu là NaN)
+ts_30 = ts.rolling(30).mean()
+
+print("5 dòng cuối — thô vs trượt 7 ngày vs trượt 30 ngày:")
+print(pd.DataFrame({"tho": ts, "tb_7": ts_7, "tb_30": ts_30}).round(2).tail(), "\n")
+
+# Biểu đồ: đường thô mờ, hai đường trượt đậm
+plt.figure(figsize=(9, 4))
+plt.plot(ts.index, ts, alpha=0.3, label="Theo ngày (thô)")
+plt.plot(ts_7.index, ts_7, linewidth=2, label="Trung bình trượt 7 ngày")
+plt.plot(ts_30.index, ts_30, linewidth=2, label="Trung bình trượt 30 ngày")
+plt.title("Nhà Nắng — doanh thu ngày (triệu đồng)")
+plt.legend(); plt.grid(alpha=0.3)
+plt.show()
+
+print("Xu hướng: từ", round(ts_30.dropna().iloc[0], 2), "→", round(ts_30.iloc[-1], 2), "triệu/ngày")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. So sánh kỳ trước — shift, pct_change và tăng trưởng cùng kỳ</h3>
+  <p>"Tháng 6 tăng 12% so với tháng 5" và "quý 2 tăng 8% so với cùng kỳ năm ngoái" — hai câu này là <b>linh hồn của mọi báo cáo</b>, và cả hai đều là phép chia với dòng trước đó.</p>
+  <div class="runner" data-lesson="d7">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">so_sanh_ky_truoc.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+# Doanh thu theo tháng của Nhà Nắng, 2 năm (triệu đồng)
+thang = pd.date_range("2025-01-31", periods=18, freq="ME")
+dt = pd.Series([80, 72, 88, 91, 95, 99, 104, 101, 97, 105, 110, 128,
+                92, 84, 101, 106, 111, 117], index=thang, name="doanh_thu")
+
+bc = pd.DataFrame({"doanh_thu": dt})
+bc["thang_truoc"]  = bc["doanh_thu"].shift(1)                 # dịch xuống 1 dòng
+bc["mom_%"]        = (bc["doanh_thu"].pct_change() * 100).round(1)   # Month-over-Month
+bc["cung_ky_nam_truoc"] = bc["doanh_thu"].shift(12)
+bc["yoy_%"]        = (bc["doanh_thu"].pct_change(12) * 100).round(1) # Year-over-Year
+bc["luy_ke_nam"]   = bc.groupby(bc.index.year)["doanh_thu"].cumsum() # YTD
+
+print(bc.tail(8), "\n")
+
+# Đọc con số như một người phân tích
+t6_25, t6_26 = bc.loc["2025-06-30", "doanh_thu"], bc.loc["2026-06-30", "doanh_thu"]
+print(f"Tháng 6/2026: {t6_26} triệu, tăng {bc.loc['2026-06-30','mom_%']}% so với tháng 5")
+print(f"                      tăng {bc.loc['2026-06-30','yoy_%']}% so với tháng 6/2025 ({t6_25} triệu)")
+print(f"Luỹ kế 6 tháng 2026: {bc.loc['2026-06-30','luy_ke_nam']} triệu"
+      f" vs 6 tháng 2025: {bc.loc['2025-06-30','luy_ke_nam']} triệu")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 MoM hay YoY — dùng cái nào? Bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Chỉ số</th><th>So với</th><th>Dùng khi</th><th>Bẫy</th></tr>
+  <tr><td>MoM (<code>pct_change()</code>)</td><td>Tháng liền trước</td><td>Theo dõi đà ngắn hạn, phát hiện sự cố sớm</td><td>Bị mùa vụ đánh lừa: tháng 1 luôn giảm so với tháng 12 (Tết) dù kinh doanh vẫn tốt</td></tr>
+  <tr><td>YoY (<code>pct_change(12)</code>)</td><td>Cùng tháng năm trước</td><td>Đánh giá tăng trưởng thật, báo cáo cho chủ/nhà đầu tư</td><td>Cần ít nhất 13 tháng dữ liệu; năm trước bất thường (dịch, mở cửa hàng mới) làm méo con số</td></tr>
+  <tr><td>YTD (<code>cumsum</code> theo năm)</td><td>Luỹ kế từ đầu năm</td><td>So tiến độ với kế hoạch năm</td><td>Phải so YTD với YTD cùng kỳ, không so với cả năm trước</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> trong dữ liệu trên, tháng 1/2026 <b>giảm 28% MoM</b> nhưng <b>tăng 15% YoY</b>. Cả hai đều đúng — và chỉ YoY nói lên sự thật về sức khoẻ của quán. Người phân tích giỏi luôn đưa cả hai và giải thích vì sao chúng khác nhau.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D7</span>
+    <p>Dưới đây là 90 ngày giao dịch của Nhà Nắng ở dạng <b>từng đơn</b> (nhiều đơn một ngày). Hãy: <b>(a)</b> chuyển cột ngày sang kiểu ngày, <b>(b)</b> tổng hợp doanh thu theo <b>tuần</b> bằng <code class="inline">resample</code>, <b>(c)</b> tính % thay đổi tuần so với tuần trước, <b>(d)</b> vẽ biểu đồ cột doanh thu tuần và cho biết tuần nào cao nhất, tuần nào giảm mạnh nhất so với tuần trước.</p>
+    <div class="runner" data-lesson="d7">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d7.py</span></div>
+      <textarea class="code" rows="18" spellcheck="false">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Tạo dữ liệu từng đơn: ~15 đơn/ngày trong 90 ngày, ngày ghi kiểu Việt Nam
+rng = np.random.default_rng(42)
+ngay_list = pd.date_range("2026-04-01", periods=90, freq="D")
+rows = []
+for d in ngay_list:
+    so_don = rng.integers(10, 20) + (6 if d.dayofweek >= 5 else 0)
+    for _ in range(so_don):
+        rows.append({"ngay": d.strftime("%d/%m/%Y"), "tien": int(rng.choice([25000, 35000, 45000, 50000]))})
+don = pd.DataFrame(rows)
+print(don.head(), "\n", don.dtypes, "\n")
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody"><code class="inline">to_datetime(dayfirst=True)</code> → <code class="inline">set_index("ngay")["tien"].resample("W").sum()</code> → <code class="inline">pct_change()</code> → <code class="inline">.idxmax()</code> để tìm tuần cao nhất và <code class="inline">.idxmin()</code> trên cột % để tìm tuần giảm mạnh nhất. Vẽ bằng <code class="inline">plt.bar(tuan.index, tuan.values, width=5)</code>.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>don["ngay"] = pd.to_datetime(don["ngay"], dayfirst=True)
+tuan = don.set_index("ngay")["tien"].resample("W").sum() / 1e6     # triệu đồng
+bc = pd.DataFrame({"doanh_thu": tuan.round(2), "wow_%": (tuan.pct_change()*100).round(1)})
+print(bc, "\n")
+
+print("Tuần cao nhất:", tuan.idxmax().date(), "-", round(tuan.max(), 2), "triệu")
+print("Giảm mạnh nhất so với tuần trước:", bc["wow_%"].idxmin().date(), "-", bc["wow_%"].min(), "%")
+print("(Lưu ý: tuần đầu và tuần cuối có thể không đủ 7 ngày — nên nói rõ khi báo cáo)")
+
+plt.figure(figsize=(9, 4))
+plt.bar(tuan.index, tuan.values, width=5)
+plt.title("Nhà Nắng — doanh thu theo tuần (triệu đồng)")
+plt.grid(axis="y", alpha=0.3)
+plt.show()</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Báo cáo tháng tự động</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Viết hàm <code class="inline">bao_cao_thang(df, nam, thang)</code> nhận bảng đơn hàng (đã qua hàm <code class="inline">lam_sach</code> ở D5), trả về: doanh thu tháng, % so với tháng trước, % so với cùng kỳ năm trước (nếu có dữ liệu), ngày bán tốt nhất và ngày tệ nhất trong tháng, và một biểu đồ trung bình trượt 7 ngày. Chạy thử cho 3 tháng liên tiếp.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Đây là <b>sản phẩm đầu tiên có thể đưa cho người khác dùng</b>: chủ quán chỉ cần gọi hàm với tháng mới. Kết hợp với D4 (đọc file) và D5 (làm sạch), bạn đã có một pipeline hoàn chỉnh: file → sạch → báo cáo — đúng cấu trúc của dự án G3 sắp tới.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D8 ========== -->
+<section class="lesson" id="d8">
+  <div class="eyebrow">Bài D8 / Pandas</div>
+  <h2>Đổi hình dạng bảng — melt, pivot, apply và xuất báo cáo</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Chuyển qua lại giữa bảng "rộng" (kiểu Excel, dễ đọc) và bảng "dài" (kiểu dữ liệu, dễ phân tích), áp dụng logic tuỳ ý lên từng dòng bằng <code class="inline">apply</code>, và xuất báo cáo Excel nhiều sheet có định dạng đủ để gửi đi.</div>
+
+  <div class="note">💡 <b>Vì sao bài này quan trọng:</b> dữ liệu bạn <i>nhận</i> (từ kế toán, từ World Bank, từ Tổng cục Thống kê) hầu như luôn ở dạng rộng: mỗi năm một cột. Dữ liệu pandas <i>thích</i> lại là dạng dài: mỗi dòng một quan sát. Không đổi được hình dạng thì không làm được gì với file World Bank ở bài G1. Ngược lại, báo cáo bạn <i>gửi đi</i> phải ở dạng rộng để người đọc hiểu.</div>
+
+  <h3>1. Rộng và dài — hai hình dạng của cùng một dữ liệu</h3>
+  <div class="runner" data-lesson="d8">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">rong_va_dai.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+# Dạng RỘNG — đúng kiểu file World Bank / Excel kế toán: mỗi năm một cột
+rong = pd.DataFrame({
+    "quoc_gia": ["Việt Nam", "Na Uy", "Phần Lan"],
+    "2021": [3694, 89154, 53655],
+    "2022": [4164, 106149, 50537],
+    "2023": [4347, 87962, 52926],
+})
+print("=== RỘNG (GDP/người, USD) ===")
+print(rong, "\n")
+
+# melt: rộng → dài. id_vars = cột giữ nguyên; các cột còn lại "tan chảy" thành 2 cột (tên + giá trị)
+dai = rong.melt(id_vars="quoc_gia", var_name="nam", value_name="gdp_nguoi")
+dai["nam"] = dai["nam"].astype(int)
+print("=== DÀI (mỗi dòng = 1 quốc gia × 1 năm) ===")
+print(dai, "\n")
+
+# Vì sao cần dạng dài? Vì mọi lệnh bạn đã học đều làm việc trên dạng này:
+print("Tăng trưởng GDP/người 2021→2023 theo quốc gia:")
+tt = dai.sort_values(["quoc_gia", "nam"]).groupby("quoc_gia")["gdp_nguoi"].agg(["first", "last"])
+tt["tang_%"] = ((tt["last"] / tt["first"] - 1) * 100).round(1)
+print(tt, "\n")
+
+print("Lọc năm 2022 và sắp xếp — không thể làm gọn thế này trên dạng rộng:")
+print(dai[dai["nam"] == 2022].sort_values("gdp_nguoi", ascending=False))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>2. pivot — dài → rộng, để người đọc hiểu</h3>
+  <p>Ở D3 bạn đã gặp <code class="inline">pivot_table</code> để tổng hợp. <code class="inline">pivot</code> đơn giản hơn: chỉ <b>xoay</b> bảng, không tính toán — dùng khi mỗi ô đã là một giá trị duy nhất.</p>
+  <div class="runner" data-lesson="d8">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">pivot.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+
+dai = pd.DataFrame({
+    "quoc_gia": ["Việt Nam"]*3 + ["Na Uy"]*3 + ["Phần Lan"]*3,
+    "nam":      [2021, 2022, 2023]*3,
+    "gdp_nguoi":[3694, 4164, 4347, 89154, 106149, 87962, 53655, 50537, 52926],
+})
+
+# pivot: index = dòng, columns = cột, values = ô
+rong = dai.pivot(index="quoc_gia", columns="nam", values="gdp_nguoi")
+print("Quốc gia theo năm:\n", rong, "\n")
+
+# Xoay theo chiều ngược lại — cũng một lệnh
+print("Năm theo quốc gia:\n", dai.pivot(index="nam", columns="quoc_gia", values="gdp_nguoi"), "\n")
+
+# pivot_table khi có TRÙNG (nhiều đơn cùng sản phẩm cùng tháng) — phải chỉ định cách gộp
+don = pd.DataFrame({
+    "thang":    [5, 5, 5, 6, 6, 6, 6],
+    "san_pham": ["Cà phê sữa", "Trà đào", "Cà phê sữa", "Cà phê sữa", "Trà đào", "Bánh mì", "Trà đào"],
+    "tien":     [70000, 45000, 35000, 105000, 45000, 25000, 90000],
+})
+bao_cao = don.pivot_table(index="san_pham", columns="thang", values="tien", aggfunc="sum", fill_value=0)
+bao_cao.columns = [f"T{c}" for c in bao_cao.columns]     # đổi tên cột 5, 6 → T5, T6
+bao_cao["tang_%"] = ((bao_cao["T6"] / bao_cao["T5"].replace(0, float("nan")) - 1) * 100).round(1)
+print("Báo cáo sản phẩm theo tháng (dạng gửi sếp):\n", bao_cao)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Quy tắc nhớ melt ↔ pivot — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th></th><th><code>melt</code></th><th><code>pivot</code> / <code>pivot_table</code></th></tr>
+  <tr><td>Hướng</td><td>Rộng → dài</td><td>Dài → rộng</td></tr>
+  <tr><td>Dùng khi</td><td>Vừa <b>nhận</b> file (World Bank, Excel kế toán) và muốn phân tích</td><td>Sắp <b>gửi</b> báo cáo và muốn người đọc hiểu</td></tr>
+  <tr><td>Tham số chính</td><td><code>id_vars</code> (giữ), <code>var_name</code>, <code>value_name</code></td><td><code>index</code>, <code>columns</code>, <code>values</code>; <code>aggfunc</code> nếu có trùng</td></tr>
+  <tr><td>Tương đương</td><td>Power Query "Unpivot columns"</td><td>Excel PivotTable</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> quy trình chuẩn của một phân tích là <b>melt → xử lý (groupby, merge, resample) → pivot</b>. Dạng dài ở giữa, dạng rộng ở hai đầu. Nếu bạn thấy mình viết vòng lặp qua từng cột năm, đó là dấu hiệu quên melt.</p></div></details>
+
+  <h3>3. apply — khi logic không có sẵn trong pandas</h3>
+  <p>Xếp hạng khách hàng theo nhiều điều kiện, tính phí ship theo bậc, gắn nhãn theo quy tắc riêng của quán — những thứ này không có hàm sẵn. <code class="inline">apply</code> cho phép chạy một hàm Python bạn tự viết trên từng dòng. Nhưng có một cái giá: chậm. Bài này dạy cả khi nào <b>không</b> nên dùng.</p>
+  <div class="runner" data-lesson="d8">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">apply.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({
+    "ma_kh":    ["K1", "K2", "K3", "K4", "K5", "K6"],
+    "so_don":   [24, 3, 11, 1, 8, 15],
+    "tong_chi": [2_400_000, 150_000, 990_000, 45_000, 640_000, 1_800_000],
+    "ngay_cuoi":pd.to_datetime(["2026-06-28", "2026-03-02", "2026-06-20", "2026-01-15", "2026-05-30", "2026-06-25"]),
+})
+hom_nay = pd.Timestamp("2026-06-30")
+df["ngay_vang"] = (hom_nay - df["ngay_cuoi"]).dt.days
+
+# --- apply theo DÒNG: hàm nhận cả dòng, trả về 1 giá trị ---
+def xep_hang(dong):
+    if dong["ngay_vang"] > 90:
+        return "Ngủ đông"
+    if dong["so_don"] >= 10 and dong["tong_chi"] >= 1_000_000:
+        return "VIP"
+    if dong["so_don"] >= 5:
+        return "Thân thiết"
+    return "Mới"
+
+df["hang"] = df.apply(xep_hang, axis=1)     # axis=1: đi qua từng dòng
+print(df[["ma_kh", "so_don", "tong_chi", "ngay_vang", "hang"]], "\n")
+
+# --- apply theo CỘT (Series.apply) — cho phép ship theo bậc ---
+def phi_ship(tien):
+    if tien >= 200_000: return 0
+    if tien >= 100_000: return 15_000
+    return 25_000
+print("Phí ship cho các đơn:", [phi_ship(t) for t in [50_000, 120_000, 250_000]], "\n")
+
+# --- KHI NÀO KHÔNG DÙNG apply: phép tính số học làm được "cả cột" thì nhanh hơn 100 lần ---
+df["chi_tb_don"] = df["tong_chi"] / df["so_don"]                            # đúng cách
+# df["chi_tb_don"] = df.apply(lambda r: r["tong_chi"] / r["so_don"], axis=1) # cũng ra, nhưng chậm
+
+# Điều kiện đơn giản nhiều nhánh → np.select nhanh hơn apply và vẫn dễ đọc
+df["nhom_chi"] = np.select(
+    [df["tong_chi"] >= 1_000_000, df["tong_chi"] >= 500_000],
+    ["cao", "vừa"], default="thấp")
+print(df[["ma_kh", "chi_tb_don", "nhom_chi"]].round(0))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">🔑 <b>Thứ tự ưu tiên khi cần tính cột mới:</b> (1) phép tính trực tiếp trên cột <code class="inline">df["a"] / df["b"]</code> → (2) <code class="inline">np.where</code> / <code class="inline">np.select</code> cho điều kiện → (3) <code class="inline">map</code> với từ điển cho ánh xạ → (4) <code class="inline">apply</code> chỉ khi ba cách trên không diễn đạt được. Với 1.000 dòng bạn không thấy khác biệt; với 1 triệu dòng, apply mất vài phút còn cách (1) mất một phần giây.</div>
+
+  <h3>4. Xuất báo cáo — Excel nhiều sheet, có định dạng</h3>
+  <p>Ở D4 bạn đã ghi Excel cơ bản. Báo cáo gửi đi cần thêm: số có dấu phân cách hàng nghìn, cột đủ rộng, tiêu đề in đậm, và một sheet "Ghi chú" nói rõ dữ liệu từ đâu, lọc gì. Người nhận đánh giá bạn qua chính những chi tiết này.</p>
+  <div class="runner" data-lesson="d8">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">xuat_bao_cao_excel.py</span></div>
+    <textarea class="code" rows="36" spellcheck="false">import pandas as pd
+import openpyxl
+from openpyxl.styles import Font
+from openpyxl.utils import get_column_letter
+
+don = pd.DataFrame({
+    "thang":    [5, 5, 5, 6, 6, 6, 6],
+    "san_pham": ["Cà phê sữa", "Trà đào", "Cà phê sữa", "Cà phê sữa", "Trà đào", "Bánh mì", "Trà đào"],
+    "tien":     [70000, 45000, 35000, 105000, 45000, 25000, 90000],
+})
+bao_cao = don.pivot_table(index="san_pham", columns="thang", values="tien", aggfunc="sum", fill_value=0)
+bao_cao.columns = [f"Tháng {c}" for c in bao_cao.columns]
+bao_cao["Tăng trưởng %"] = ((bao_cao["Tháng 6"] / bao_cao["Tháng 5"].replace(0, float("nan")) - 1) * 100).round(1)
+bao_cao = bao_cao.reset_index().rename(columns={"san_pham": "Sản phẩm"})
+
+ghi_chu = pd.DataFrame({"Mục": ["Nguồn", "Kỳ", "Đơn vị", "Lọc"],
+                        "Nội dung": ["Máy POS Nhà Nắng", "Tháng 5–6/2026", "VND", "Đã loại đơn huỷ và trùng"]})
+
+ten_file = "bao_cao_thang_6.xlsx"
+with pd.ExcelWriter(ten_file, engine="openpyxl") as w:
+    bao_cao.to_excel(w, sheet_name="Tổng hợp", index=False)
+    don.to_excel(w, sheet_name="Chi tiết", index=False)
+    ghi_chu.to_excel(w, sheet_name="Ghi chú", index=False)
+
+    # Định dạng sheet Tổng hợp bằng openpyxl
+    ws = w.sheets["Tổng hợp"]
+    for cell in ws[1]:                       # dòng tiêu đề in đậm
+        cell.font = Font(bold=True)
+    for row in ws.iter_rows(min_row=2, min_col=2, max_col=3):   # cột tiền: 1.000 phân cách
+        for cell in row:
+            cell.number_format = "#,##0"
+    for i, col in enumerate(bao_cao.columns, start=1):          # cột đủ rộng
+        ws.column_dimensions[get_column_letter(i)].width = max(12, len(str(col)) + 4)
+    ws.freeze_panes = "A2"                   # đóng băng dòng tiêu đề
+
+print("Đã ghi", ten_file, "với 3 sheet\n")
+print(pd.read_excel(ten_file, sheet_name=None).keys())     # sheet_name=None: đọc tất cả sheet
+print("\nSheet Tổng hợp:\n", pd.read_excel(ten_file, sheet_name="Tổng hợp"))
+
+# Xuất CSV cho hệ thống khác đọc (Power BI, Google Sheets): luôn UTF-8 có BOM để Excel Việt Nam mở đúng dấu
+bao_cao.to_csv("bao_cao_thang_6.csv", index=False, encoding="utf-8-sig")
+print("\nĐã ghi thêm bản CSV.")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D8</span>
+    <p>Bạn nhận file dạng rộng dưới đây từ Tổng cục Thống kê: tỷ lệ thất nghiệp (%) theo vùng, mỗi năm một cột. Hãy: <b>(a)</b> <code class="inline">melt</code> về dạng dài, <b>(b)</b> tính thay đổi 2021→2023 (điểm %) theo vùng bằng <code class="inline">groupby</code>, <b>(c)</b> gắn nhãn bằng <code class="inline">np.select</code>: "Cải thiện" nếu giảm trên 0,3 điểm, "Xấu đi" nếu tăng trên 0,3 điểm, còn lại "Ổn định", <b>(d)</b> <code class="inline">pivot</code> lại thành bảng rộng có thêm cột nhãn và xuất ra Excel.</p>
+    <div class="runner" data-lesson="d8">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d8.py</span></div>
+      <textarea class="code" rows="16" spellcheck="false">import pandas as pd
+import numpy as np
+import openpyxl
+
+rong = pd.DataFrame({
+    "vung": ["Đồng bằng sông Hồng", "Trung du miền núi phía Bắc", "Bắc Trung Bộ & DH miền Trung",
+             "Tây Nguyên", "Đông Nam Bộ", "Đồng bằng sông Cửu Long"],
+    "2021": [2.62, 1.34, 2.65, 1.60, 4.63, 3.49],
+    "2022": [2.24, 1.19, 2.30, 1.14, 3.44, 2.62],
+    "2023": [2.10, 1.15, 2.31, 1.27, 3.27, 2.55],
+})
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">melt với <code class="inline">id_vars="vung"</code> → ép <code class="inline">nam</code> sang int → sort → <code class="inline">groupby("vung")["ty_le"].agg(["first","last"])</code> → hiệu → <code class="inline">np.select</code> → merge nhãn vào bảng rộng (hoặc pivot rồi ghép). Kết quả: Đông Nam Bộ và ĐBSCL cải thiện mạnh nhất; Tây Nguyên và Trung du "Ổn định".</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>dai = rong.melt(id_vars="vung", var_name="nam", value_name="ty_le")
+dai["nam"] = dai["nam"].astype(int)
+
+tt = dai.sort_values(["vung", "nam"]).groupby("vung")["ty_le"].agg(["first", "last"])
+tt["thay_doi"] = (tt["last"] - tt["first"]).round(2)
+tt["nhan"] = np.select([tt["thay_doi"] < -0.3, tt["thay_doi"] > 0.3],
+                       ["Cải thiện", "Xấu đi"], default="Ổn định")
+
+ket_qua = dai.pivot(index="vung", columns="nam", values="ty_le")
+ket_qua = ket_qua.join(tt[["thay_doi", "nhan"]]).sort_values("thay_doi").reset_index()
+print(ket_qua, "\n")
+
+with pd.ExcelWriter("that_nghiep_theo_vung.xlsx") as w:
+    ket_qua.to_excel(w, sheet_name="Theo vùng", index=False)
+    dai.to_excel(w, sheet_name="Dữ liệu dài", index=False)
+print("Đã xuất that_nghiep_theo_vung.xlsx:", list(pd.read_excel("that_nghiep_theo_vung.xlsx", sheet_name=None)))</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Gói báo cáo gửi đi</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Ghép <code class="inline">lam_sach</code> (D5) và <code class="inline">bao_cao_thang</code> (D7) thành hàm <code class="inline">xuat_bao_cao(file_csv, ten_file_excel)</code>: đọc file → làm sạch → tính bảng sản phẩm × tháng (pivot_table) và bảng khách hàng có xếp hạng (apply) → ghi Excel 4 sheet: Tổng hợp, Sản phẩm, Khách hàng, Ghi chú — có in đậm tiêu đề và định dạng số.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> Đây là điểm kết thúc của track Pandas về mặt <b>sản phẩm</b>: một hàm, một file vào, một file Excel ra mà chủ quán mở lên đọc được ngay. Bài D9 bổ sung biểu đồ, và G3 sẽ đóng gói toàn bộ thành một repo GitHub có README.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D9 ========== -->
+<section class="lesson" id="d9">
+  <div class="eyebrow">Bài D9 / Pandas</div>
+  <h2>Matplotlib — biểu đồ nói thay bảng số</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Vẽ được 4 loại biểu đồ nền tảng (đường, cột, phân phối, phân tán), biết chọn loại nào cho câu hỏi nào, thêm chú thích để biểu đồ tự giải thích, và lưu ảnh chất lượng đủ để dán vào báo cáo hoặc README trên GitHub.</div>
+
+  <div class="note">💡 <b>Một nguyên tắc trước khi vẽ:</b> biểu đồ tốt trả lời <b>một</b> câu hỏi. "Doanh thu có tăng không?" → đường. "Sản phẩm nào bán nhất?" → cột. "Đơn hàng thường bao nhiêu tiền?" → phân phối. "Giảm giá có làm tăng số lượng không?" → phân tán. Nếu bạn không nói được câu hỏi, đừng vẽ — hãy in bảng.</div>
+
+  <h3>1. Bộ khung của mọi biểu đồ — figure, axes, và 6 dòng bắt buộc</h3>
+  <p>Mọi biểu đồ matplotlib đều theo cùng một khung. Học thuộc khung này, bạn vẽ được mọi thứ còn lại bằng cách thay một dòng.</p>
+  <div class="runner" data-lesson="d9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bo_khung.py</span></div>
+    <textarea class="code" rows="26" spellcheck="false">import matplotlib.pyplot as plt
+
+thang     = ["T1", "T2", "T3", "T4", "T5", "T6"]
+doanh_thu = [80, 72, 88, 91, 95, 99]      # triệu đồng
+chi_phi   = [60, 58, 61, 63, 66, 68]
+
+fig, ax = plt.subplots(figsize=(8, 4))     # 1. Tạo khung: fig = tờ giấy, ax = vùng vẽ
+
+ax.plot(thang, doanh_thu, marker="o", linewidth=2, label="Doanh thu")   # 2. Vẽ
+ax.plot(thang, chi_phi,   marker="s", linewidth=2, label="Chi phí", linestyle="--")
+
+ax.set_title("Nhà Nắng — doanh thu và chi phí 6 tháng đầu 2026")        # 3. Tiêu đề: nói KẾT LUẬN nếu được
+ax.set_xlabel("Tháng")                                                  # 4. Nhãn trục + đơn vị
+ax.set_ylabel("Triệu đồng")
+ax.legend()                                                             # 5. Chú giải khi có > 1 đường
+ax.grid(alpha=0.3)                                                      # 6. Lưới mờ để đọc số
+
+plt.show()
+
+# Cùng biểu đồ, ít dòng hơn với pandas — dùng khi vẽ nhanh để xem, không phải để gửi
+import pandas as pd
+df = pd.DataFrame({"doanh_thu": doanh_thu, "chi_phi": chi_phi}, index=thang)
+df.plot(marker="o", figsize=(8, 3), title="Bản pandas .plot() — 1 dòng")
+plt.show()</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>2. Biểu đồ cột — so sánh và xếp hạng</h3>
+  <p>Cột đứng khi ít nhóm và tên ngắn; cột ngang khi nhiều nhóm hoặc tên dài (tên sản phẩm, tên tỉnh). Luôn <b>sắp xếp</b> trước khi vẽ — cột lộn xộn không xếp hạng được gì.</p>
+  <div class="runner" data-lesson="d9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bieu_do_cot.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+
+sp = pd.Series({"Cà phê sữa": 4.2, "Trà đào": 2.9, "Bánh mì": 1.8, "Trà sữa": 3.4,
+                "Cà phê đen": 2.1, "Nước cam": 1.2, "Bánh croissant": 0.9})   # triệu đồng/tháng
+sp = sp.sort_values()                                     # sắp xếp: nhỏ → lớn để cột ngang đọc từ trên xuống
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+thanh = ax.barh(sp.index, sp.values, color="#4C78A8")
+thanh[-1].set_color("#E45756")                            # tô nổi cột cao nhất
+ax.set_title("Cà phê sữa chiếm gần 1/4 doanh thu tháng 6")   # tiêu đề = kết luận
+ax.set_xlabel("Triệu đồng")
+for i, v in enumerate(sp.values):                         # ghi số lên đầu cột
+    ax.text(v + 0.05, i, f"{v:.1f}", va="center")
+ax.grid(axis="x", alpha=0.3)
+plt.show()
+
+# Cột nhóm: so sánh 2 kỳ cạnh nhau
+thang5 = [3.8, 2.6, 1.9, 2.9]
+thang6 = [4.2, 2.9, 1.8, 3.4]
+ten = ["Cà phê sữa", "Trà đào", "Bánh mì", "Trà sữa"]
+x = range(len(ten)); w = 0.38
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.bar([i - w/2 for i in x], thang5, width=w, label="Tháng 5")
+ax.bar([i + w/2 for i in x], thang6, width=w, label="Tháng 6")
+ax.set_xticks(list(x)); ax.set_xticklabels(ten)
+ax.set_title("Trà sữa tăng mạnh nhất; bánh mì giảm nhẹ")
+ax.set_ylabel("Triệu đồng"); ax.legend(); ax.grid(axis="y", alpha=0.3)
+plt.show()</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>3. Histogram — "đơn hàng thường bao nhiêu tiền?"</h3>
+  <p>Trung bình 62.000 đ/đơn nói rất ít nếu một nửa đơn là 35.000 và một nhóm nhỏ là 300.000. Histogram cho thấy <b>hình dạng</b> của dữ liệu — thứ mà không con số tổng hợp nào thay được. Đây cũng là biểu đồ đầu tiên bạn vẽ trong mọi bài phân tích thống kê ở E5.</p>
+  <div class="runner" data-lesson="d9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">histogram.py</span></div>
+    <textarea class="code" rows="28" spellcheck="false">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+# 500 đơn: đa số 30–80 nghìn, một nhóm nhỏ đặt cho văn phòng 200–400 nghìn
+don_thuong = rng.normal(55, 15, 460).clip(20, 120)
+don_lon    = rng.normal(300, 50, 40)
+tien = np.concatenate([don_thuong, don_lon])   # nghìn đồng
+
+print(f"Trung bình: {tien.mean():.0f} nghìn | Trung vị: {np.median(tien):.0f} nghìn"
+      f" | Lệch chuẩn: {tien.std():.0f}")
+print("→ Trung bình bị nhóm đơn lớn kéo lên; trung vị mới phản ánh 'đơn điển hình'\n")
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(tien, bins=40, color="#4C78A8", edgecolor="white")
+ax.axvline(tien.mean(),      color="#E45756", linestyle="--", label=f"Trung bình {tien.mean():.0f}")
+ax.axvline(np.median(tien),  color="#54A24B", linestyle="-",  label=f"Trung vị {np.median(tien):.0f}")
+ax.set_title("Phân phối giá trị đơn hàng: 2 nhóm khách rõ rệt")
+ax.set_xlabel("Nghìn đồng / đơn"); ax.set_ylabel("Số đơn")
+ax.legend(); ax.grid(axis="y", alpha=0.3)
+plt.show()
+
+# Boxplot: cùng thông tin, gọn hơn khi so sánh nhiều nhóm
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.boxplot([don_thuong, don_lon], labels=["Khách lẻ", "Đơn văn phòng"], vert=False)
+ax.set_title("Boxplot: hộp = 50% ở giữa, vạch = trung vị, chấm = ngoại lai")
+ax.set_xlabel("Nghìn đồng / đơn"); ax.grid(axis="x", alpha=0.3)
+plt.show()</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. Scatter — hai biến có liên quan không?</h3>
+  <p>"Giảm giá có làm tăng số lượng bán?" "Nhiệt độ có ảnh hưởng đến doanh thu trà đá?" Mỗi điểm là một quan sát, và mắt bạn thấy được mối quan hệ trước khi tính bất kỳ hệ số nào. Bài E5 sẽ đo mối quan hệ này bằng hệ số tương quan; E6 sẽ vẽ đường hồi quy qua nó.</p>
+  <div class="runner" data-lesson="d9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">scatter.py</span></div>
+    <textarea class="code" rows="28" spellcheck="false">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+n = 60
+nhiet_do  = rng.uniform(24, 38, n)                                  # °C
+tra_da    = 40 + 6 * (nhiet_do - 24) + rng.normal(0, 12, n)         # ly/ngày: nóng bán nhiều
+ca_phe    = 120 - 0.4 * (nhiet_do - 24) + rng.normal(0, 15, n)      # ly/ngày: gần như không đổi
+cuoi_tuan = rng.random(n) < 0.3
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))       # 2 biểu đồ cạnh nhau
+
+ax1.scatter(nhiet_do, tra_da, c=np.where(cuoi_tuan, "#E45756", "#4C78A8"), alpha=0.7)
+ax1.set_title("Trà đá: nóng bán nhiều (tương quan dương mạnh)")
+ax1.set_xlabel("Nhiệt độ (°C)"); ax1.set_ylabel("Ly / ngày")
+ax1.scatter([], [], c="#4C78A8", label="Ngày thường"); ax1.scatter([], [], c="#E45756", label="Cuối tuần")
+ax1.legend(); ax1.grid(alpha=0.3)
+
+ax2.scatter(nhiet_do, ca_phe, color="#72B7B2", alpha=0.7)
+ax2.set_title("Cà phê: hầu như không phụ thuộc nhiệt độ")
+ax2.set_xlabel("Nhiệt độ (°C)"); ax2.set_ylabel("Ly / ngày"); ax2.grid(alpha=0.3)
+
+fig.tight_layout()
+plt.show()
+
+print("Hệ số tương quan nhiệt độ–trà đá:", round(np.corrcoef(nhiet_do, tra_da)[0, 1], 2))
+print("Hệ số tương quan nhiệt độ–cà phê:", round(np.corrcoef(nhiet_do, ca_phe)[0, 1], 2))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>5. Chú thích và lưu ảnh — để biểu đồ tự đứng một mình</h3>
+  <p>Biểu đồ trong báo cáo hay README được xem <b>mà không có bạn bên cạnh giải thích</b>. Mũi tên chỉ vào điểm bất thường, một dòng nguồn dữ liệu ở góc, và file ảnh đủ nét — ba thứ đó phân biệt biểu đồ "chạy được" với biểu đồ "dùng được".</p>
+  <div class="runner" data-lesson="d9">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">chu_thich_va_luu.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+
+thang = pd.date_range("2025-01-31", periods=18, freq="ME")
+dt = pd.Series([80, 72, 88, 91, 95, 99, 104, 101, 97, 105, 110, 128,
+                92, 84, 101, 106, 111, 117], index=thang)
+
+fig, ax = plt.subplots(figsize=(9, 4.5))
+ax.plot(dt.index, dt.values, marker="o", linewidth=2, color="#4C78A8")
+ax.fill_between(dt.index, dt.values, alpha=0.1, color="#4C78A8")
+
+# Chú thích có mũi tên: annotate(text, xy=điểm chỉ vào, xytext=vị trí chữ)
+ax.annotate("Đỉnh Tết: 128 triệu", xy=(pd.Timestamp("2025-12-31"), 128),
+            xytext=(pd.Timestamp("2025-08-31"), 125),
+            arrowprops=dict(arrowstyle="->", color="#E45756"), color="#E45756")
+ax.annotate("Sau Tết giảm 28% MoM\nnhưng vẫn +15% YoY", xy=(pd.Timestamp("2026-01-31"), 92),
+            xytext=(pd.Timestamp("2026-02-28"), 72),
+            arrowprops=dict(arrowstyle="->"), fontsize=9)
+
+ax.set_title("Doanh thu Nhà Nắng tăng đều, mùa vụ Tết rõ rệt")
+ax.set_ylabel("Triệu đồng")
+ax.grid(alpha=0.3)
+fig.text(0.99, 0.01, "Nguồn: POS Nhà Nắng, 1/2025–6/2026", ha="right", fontsize=8, color="gray")
+fig.tight_layout()
+
+# Lưu ảnh: PNG cho README/slide, dpi=150 đủ nét; SVG cho in ấn
+fig.savefig("doanh_thu_18_thang.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+import os
+print("Đã lưu:", os.path.getsize("doanh_thu_18_thang.png") // 1024, "KB")
+print("Trên máy thật, file này nằm cạnh script — kéo vào README.md bằng ![mô tả](doanh_thu_18_thang.png)")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Chọn biểu đồ nào? Và 5 lỗi khiến biểu đồ bị loại ở vòng phỏng vấn — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Câu hỏi</th><th>Biểu đồ</th><th>Lệnh</th></tr>
+  <tr><td>Thay đổi theo thời gian?</td><td>Đường</td><td><code>ax.plot()</code></td></tr>
+  <tr><td>So sánh / xếp hạng các nhóm?</td><td>Cột (ngang nếu tên dài)</td><td><code>ax.bar()</code>, <code>ax.barh()</code></td></tr>
+  <tr><td>Phân phối một biến?</td><td>Histogram, boxplot</td><td><code>ax.hist()</code>, <code>ax.boxplot()</code></td></tr>
+  <tr><td>Quan hệ giữa hai biến?</td><td>Phân tán</td><td><code>ax.scatter()</code></td></tr>
+  <tr><td>Tỷ trọng các phần?</td><td>Cột chồng hoặc cột 100% — <b>không</b> dùng bánh (pie) khi &gt; 3 phần</td><td><code>ax.bar(bottom=...)</code></td></tr>
+  </table>
+  <p><b>5 lỗi hay gặp:</b> (1) không có đơn vị trên trục; (2) trục y không bắt đầu từ 0 ở biểu đồ cột, làm chênh lệch nhỏ trông to; (3) quá nhiều đường trong một hình (&gt; 4); (4) dùng màu không có nghĩa — màu chỉ nên dùng để <i>nhấn</i> một thứ; (5) tiêu đề mô tả ("Doanh thu theo tháng") thay vì kết luận ("Doanh thu tăng 18% so với cùng kỳ").</p>
+  <p class="think-key">🔑 <b>Chốt tư duy:</b> biểu đồ là một <b>câu văn bằng hình</b>. Tiêu đề là chủ ngữ và vị ngữ; trục là ngữ pháp; màu nhấn là dấu chấm than. Bỏ bất kỳ cái nào cũng là câu cụt.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập D9</span>
+    <p>Dùng dữ liệu GDP/người ở bài D8 (mở rộng thêm năm và thêm Đan Mạch bên dưới). Hãy vẽ <b>một hình có 2 biểu đồ</b>: bên trái là đường GDP/người của 4 nước 2019–2023 (trục log để thấy được Việt Nam), bên phải là cột ngang <b>% tăng trưởng 2019→2023</b> đã sắp xếp, tô nổi nước tăng mạnh nhất. Tiêu đề phải là kết luận, có nguồn ở góc, và lưu thành PNG.</p>
+    <div class="runner" data-lesson="d9">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_d9.py</span></div>
+      <textarea class="code" rows="16" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+
+rong = pd.DataFrame({
+    "quoc_gia": ["Việt Nam", "Na Uy", "Phần Lan", "Đan Mạch"],
+    "2019": [3398, 75720, 48712, 59593],
+    "2020": [3586, 67390, 49170, 61063],
+    "2021": [3694, 89154, 53655, 68008],
+    "2022": [4164, 106149, 50537, 67790],
+    "2023": [4347, 87962, 52926, 68454],
+})   # GDP/người, USD hiện hành (World Bank, số làm tròn)
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody"><code class="inline">melt</code> rồi <code class="inline">pivot(index="nam", columns="quoc_gia")</code> để có mỗi nước một cột → vòng lặp <code class="inline">for qg in ...: ax1.plot(...)</code> → <code class="inline">ax1.set_yscale("log")</code>. Tăng trưởng = <code class="inline">rong["2023"] / rong["2019"] - 1</code>. Việt Nam tăng ~28%, mạnh nhất; Phần Lan chỉ ~9%.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>dai = rong.melt(id_vars="quoc_gia", var_name="nam", value_name="gdp")
+dai["nam"] = dai["nam"].astype(int)
+bang = dai.pivot(index="nam", columns="quoc_gia", values="gdp")
+
+tt = ((rong["2023"] / rong["2019"] - 1) * 100).round(1)
+tt.index = rong["quoc_gia"]
+tt = tt.sort_values()
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+for qg in bang.columns:
+    ax1.plot(bang.index, bang[qg], marker="o", label=qg)
+ax1.set_yscale("log")
+ax1.set_title("GDP/người: Bắc Âu gấp 15–25 lần Việt Nam (trục log)")
+ax1.set_ylabel("USD (log)"); ax1.set_xticks(bang.index); ax1.legend(); ax1.grid(alpha=0.3, which="both")
+
+thanh = ax2.barh(tt.index, tt.values, color="#4C78A8")
+thanh[-1].set_color("#E45756")
+for i, v in enumerate(tt.values):
+    ax2.text(v + 0.5, i, f"{v:.0f}%", va="center")
+ax2.set_title("…nhưng Việt Nam tăng nhanh nhất 2019→2023")
+ax2.set_xlabel("% tăng GDP/người"); ax2.grid(axis="x", alpha=0.3)
+
+fig.text(0.99, 0.01, "Nguồn: World Bank, USD hiện hành", ha="right", fontsize=8, color="gray")
+fig.tight_layout()
+fig.savefig("gdp_nguoi_4_nuoc.png", dpi=150, bbox_inches="tight")
+plt.show()</pre></div></details>
+  </div>
+
+  <div class="pj">
+    <div class="pj-head">☕ Mở rộng dự án: Nhà Nắng Coffee <span class="pj-step">Trang biểu đồ</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Nhiệm vụ:</b> Thêm vào <code class="inline">xuat_bao_cao()</code> (D8) một hình 2×2: doanh thu ngày + trung bình trượt 7 ngày; cột ngang sản phẩm; histogram giá trị đơn; và cột nhóm tháng này vs tháng trước. Lưu thành <code class="inline">bao_cao_thang.png</code> cạnh file Excel. Tiêu đề mỗi ô phải là một kết luận, không phải mô tả.</p>
+      <div class="pj-impact"><b>📈 Tác động vào dự án:</b> File PNG này chính là thứ bạn dán vào README trên GitHub — người tuyển dụng nhìn biểu đồ trước khi đọc code. Với D4–D9, bạn đã có đủ công cụ cho toàn bộ ba dự án G1–G3 sắp tới.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI D10 ========== -->
+<section class="lesson" id="d10">
+  <div class="eyebrow">Kiểm tra ? / Track Pandas nâng cao (bài D4–D9)</div>
+  <h2>Kiểm tra và luyện tập tổng hợp — từ file bẩn đến biểu đồ</h2>
+  <p>Phần 1: 10 câu trắc nghiệm, "chạy trong đầu" trước khi chọn. Đạt từ 8/10 là ổn. Phần 2: một bài luyện tập đi qua toàn bộ D4–D9 trên một bộ dữ liệu — làm được bài này nghĩa là bạn đã đủ sức cho các dự án G1–G3.</p>
+
+  <h3>Phần 1 — Trắc nghiệm</h3>
+  <div class="quiz" data-lesson="d10">
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">1. Sau khi <code>read_csv</code>, cột <code>so_luong</code> có kiểu <code>float64</code> dù dữ liệu toàn số nguyên. Nguyên nhân hợp lý nhất?</p>
+      <label><input type="radio"> pandas luôn đọc số thành float</label>
+      <label><input type="radio"> Có ít nhất một ô trống (NaN) trong cột, và NaN không tồn tại ở kiểu int</label>
+      <label><input type="radio"> File CSV dùng dấu phẩy thập phân</label>
+      <div class="qz-why">Đây là dấu hiệu D4 dạy bạn đọc từ <code>dtypes</code>: một ô trống đủ để cả cột thành float. Kiểm tra bằng <code>isna().sum()</code>.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">2. File Excel Việt Nam xuất CSV có nội dung <code>01/06/2026;Cà phê;2;35.000</code>. Bộ tham số nào đọc đúng?</p>
+      <label><input type="radio"> <code>sep=",", decimal="."</code></label>
+      <label><input type="radio"> <code>sep=";", parse_dates=[0]</code></label>
+      <label><input type="radio"> <code>sep=";", thousands=".", parse_dates=[0], dayfirst=True</code></label>
+      <div class="qz-why">Thiếu <code>thousands="."</code> thì 35.000 thành 35,0; thiếu <code>dayfirst</code> thì 01/06 thành 6 tháng 1.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">3. Cột giá có vài ô ghi "N/A". <code>pd.to_numeric(col, errors="coerce")</code> sẽ làm gì với chúng?</p>
+      <label><input type="radio"> Biến thành NaN để bạn lọc ra xem, không sập chương trình</label>
+      <label><input type="radio"> Xoá luôn những dòng đó</label>
+      <label><input type="radio"> Thay bằng 0</label>
+      <div class="qz-why"><code>coerce</code> = "ép, không được thì bỏ trống". Xoá hay điền là quyết định của bạn ở bước sau — pandas không tự làm.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">4. Lỗi nào phổ biến nhất khi xử lý ô trống?</p>
+      <label><input type="radio"> Dùng <code>dropna()</code> mà không có <code>subset</code></label>
+      <label><input type="radio"> Quên gán lại kết quả vào biến</label>
+      <label><input type="radio"> <code>fillna(0)</code> cho mọi cột, làm sai trung bình của cột giá/số lượng</label>
+      <div class="qz-why">Cả ba đều là lỗi thật, nhưng <code>fillna(0)</code> bừa là nguy hiểm nhất vì nó không báo lỗi và âm thầm làm sai mọi con số phía sau.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">5. Sau <code>don_hang.merge(bang_gia, on="ma_sp", how="left")</code>, số dòng tăng từ 100 lên 130. Kết luận?</p>
+      <label><input type="radio"> Bình thường, left join luôn thêm dòng</label>
+      <label><input type="radio"> <code>ma_sp</code> bị trùng trong <code>bang_gia</code>, một số đơn bị nhân bản</label>
+      <label><input type="radio"> Cần đổi sang <code>how="inner"</code></label>
+      <div class="qz-why">Với left join, số dòng sau phải bằng bảng trái. Tăng nghĩa là khoá bên phải không duy nhất. Dùng <code>validate="many_to_one"</code> để pandas tự bắt lỗi này.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">6. Muốn tìm sản phẩm trong danh mục mà chưa có đơn nào, dùng cách nào?</p>
+      <label><input type="radio"> <code>san_pham.merge(don_hang, how="left")</code> rồi lọc <code>ma_don.isna()</code></label>
+      <label><input type="radio"> <code>don_hang.merge(san_pham, how="inner")</code></label>
+      <label><input type="radio"> <code>pd.concat([san_pham, don_hang])</code></label>
+      <div class="qz-why">Bảng "đầy đủ" (danh mục) làm bảng trái; dòng nào không khớp sẽ có NaN ở cột của bảng phải. <code>concat</code> là chồng dòng, không phải nối theo khoá.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">7. Dữ liệu theo ngày, sếp muốn tổng theo tháng. Cách gọn và không bỏ sót tháng trống?</p>
+      <label><input type="radio"> Vòng lặp <code>for</code> qua 12 tháng</label>
+      <label><input type="radio"> <code>groupby(df["ngay"].dt.month)</code> — nhưng cột ngày vẫn để dạng chữ</label>
+      <label><input type="radio"> <code>to_datetime</code> → <code>set_index("ngay")</code> → <code>resample("ME").sum()</code></label>
+      <div class="qz-why"><code>resample</code> cần index thời gian thật, và tự tạo đủ các kỳ kể cả kỳ không có dữ liệu. <code>groupby</code> theo tháng bỏ qua tháng trống.</div>
+    </div>
+    <div class="qz-item" data-ans="2">
+      <p class="qz-q">8. Doanh thu tháng 1 giảm 28% so với tháng 12 nhưng tăng 15% so với tháng 1 năm trước. Chỉ số nào nên đưa vào báo cáo cho chủ quán?</p>
+      <label><input type="radio"> Chỉ MoM, vì nó mới nhất</label>
+      <label><input type="radio"> Cả hai, và giải thích MoM giảm do mùa vụ Tết còn YoY phản ánh tăng trưởng thật</label>
+      <label><input type="radio"> Chỉ YoY, vì MoM sai</label>
+      <div class="qz-why">Không con số nào sai. Người phân tích giỏi đưa cả hai và giải thích vì sao chúng khác nhau — đó là giá trị bạn tạo ra, không phải phép chia.</div>
+    </div>
+    <div class="qz-item" data-ans="1">
+      <p class="qz-q">9. Nhận file World Bank mỗi năm một cột và muốn <code>groupby</code> theo quốc gia. Bước đầu tiên?</p>
+      <label><input type="radio"> <code>melt</code> về dạng dài: mỗi dòng = quốc gia × năm</label>
+      <label><input type="radio"> <code>pivot</code> để có mỗi quốc gia một cột</label>
+      <label><input type="radio"> Viết vòng lặp qua từng cột năm</label>
+      <div class="qz-why">Quy trình chuẩn: melt → xử lý → pivot. Nếu bạn đang viết vòng lặp qua các cột năm, đó là dấu hiệu quên melt.</div>
+    </div>
+    <div class="qz-item" data-ans="3">
+      <p class="qz-q">10. Cần tạo cột <code>chi_tb = tong_chi / so_don</code> cho 1 triệu dòng. Cách nào?</p>
+      <label><input type="radio"> <code>df.apply(lambda r: r["tong_chi"]/r["so_don"], axis=1)</code></label>
+      <label><input type="radio"> Vòng lặp <code>for</code> với <code>iterrows()</code></label>
+      <label><input type="radio"> <code>df["tong_chi"] / df["so_don"]</code></label>
+      <div class="qz-why">Phép tính trực tiếp trên cột nhanh gấp hàng trăm lần. <code>apply</code> chỉ dùng khi logic không diễn đạt được bằng phép tính cột, <code>np.where/select</code> hay <code>map</code>.</div>
+    </div>
+
+    <div class="qz-actions">
+      <button class="btn btn-run qz-grade">✔ Chấm điểm</button>
+      <button class="btn btn-reset qz-retry" style="color:var(--muted);border-color:var(--line)">↺ Làm lại</button>
+      <span class="qz-score"></span>
+    </div>
+  </div>
+
+  <h3>Phần 2 — Luyện tập tổng hợp: từ 3 file bẩn đến báo cáo có biểu đồ</h3>
+  <p>Nhà Nắng mở chi nhánh thứ hai từ tháng 4/2026. Bạn nhận ba file: đơn hàng (bẩn), danh mục sản phẩm, và danh sách chi nhánh. Hãy hoàn thành 7 bước dưới đây <b>trong một script</b>. Mỗi bước tương ứng một bài đã học — nếu kẹt ở bước nào, quay lại bài đó.</p>
+  <div class="note">📋 <b>7 bước:</b> (1) D4 — đọc đúng cả ba file và chạy 6 lệnh chào hỏi cho <code class="inline">don</code>. (2) D5 — làm sạch: chuẩn hoá tên sản phẩm, ép kiểu tiền và số lượng, bỏ trùng, tách dòng nghi ngờ (số lượng &gt; 50 hoặc thiếu dữ liệu), in nhật ký. (3) D6 — nối với danh mục và chi nhánh bằng <code class="inline">left</code> + <code class="inline">validate</code>, tìm mã sản phẩm sai. (4) D7 — doanh thu theo tuần của mỗi chi nhánh bằng <code class="inline">resample</code>; % thay đổi tuần. (5) D8 — bảng <code class="inline">pivot_table</code> sản phẩm × chi nhánh; xếp hạng khách bằng <code class="inline">np.select</code>. (6) D9 — hình 1×2: đường doanh thu tuần hai chi nhánh, cột ngang top sản phẩm. (7) D8 — xuất Excel 3 sheet.</div>
+  <div class="runner" data-lesson="d10">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">luyen_tap_tong_hop_pandas.py</span></div>
+    <textarea class="code" rows="40" spellcheck="false">import pandas as pd
+import numpy as np
+import io
+import matplotlib.pyplot as plt
+
+# ===== File 1: đơn hàng — xuất từ 2 máy POS, ngăn bằng ";", ngày kiểu VN, tiền có "đ" =====
+don_csv = """ma_don;ngay;ma_cn;ma_sp;so_luong;don_gia;ma_kh
+1001;01/04/2026;CN1;CF01;2;35.000 đ;K1
+1002;01/04/2026;CN1;TR02;1;45.000 đ;K2
+1003;02/04/2026;CN2;BM01;3;25.000 đ;K3
+1003;02/04/2026;CN2;BM01;3;25.000 đ;K3
+1004;03/04/2026;CN1;CF01;1;35.000 đ;K1
+1005;05/04/2026;CN2;TS03;2;50.000 đ;K4
+1006;08/04/2026;CN1;CF01;120;35.000 đ;K5
+1007;09/04/2026;CN2;XX99;1;30.000 đ;K2
+1008;12/04/2026;CN1;TR02;2;45.000 đ;K1
+1009;15/04/2026;CN2;CF01;;35.000 đ;K3
+1010;16/04/2026;CN1;BM01;2;25.000 đ;K6
+1011;19/04/2026;CN2;TS03;3;50.000 đ;K4
+1012;22/04/2026;CN1;CF01;4;35.000 đ;K1
+1013;23/04/2026;CN2;TR02;2;45.000 đ;K7
+1014;26/04/2026;CN1;TS03;1;50.000 đ;K2
+1015;28/04/2026;CN2;CF01;3;35.000 đ;K3
+1016;30/04/2026;CN1;BM01;2;25.000 đ;K1
+1017;03/05/2026;CN2;CF01;2;35.000 đ;K4
+1018;05/05/2026;CN1;TR02;3;45.000 đ;K1
+1019;07/05/2026;CN2;BM01;1;25.000 đ;K8
+"""
+# ===== File 2: danh mục sản phẩm =====
+sp_csv = """ma_sp,ten,danh_muc
+CF01,Cà phê sữa,đồ uống
+TR02,Trà đào,đồ uống
+BM01,Bánh mì,đồ ăn
+TS03,Trà sữa,đồ uống
+"""
+# ===== File 3: chi nhánh =====
+cn_csv = """ma_cn,ten_cn
+CN1,Quận 1
+CN2,Thủ Đức
+"""
+
+# Viết code của bạn ở đây — theo 7 bước trong ghi chú phía trên
+</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <details><summary>Gợi ý theo từng bước</summary><div class="dbody">
+  <p>(1) <code class="inline">sep=";"</code>, <code class="inline">parse_dates=["ngay"]</code>, <code class="inline">dayfirst=True</code> — không dùng <code class="inline">thousands</code> vì cột tiền có chữ "đ", sẽ xử lý ở bước 2. (2) <code class="inline">str.replace</code> bỏ "." và "đ" rồi <code class="inline">to_numeric(errors="coerce")</code>; <code class="inline">drop_duplicates</code> trước khi tách nghi ngờ. (3) hai lần <code class="inline">merge(how="left", validate="many_to_one")</code>; mã sai = <code class="inline">ten.isna()</code>. (4) <code class="inline">groupby("ten_cn").resample("W", on="ngay")["thanh_tien"].sum()</code> hoặc <code class="inline">pivot_table</code> với index tuần. (5) <code class="inline">pivot_table(index="ten", columns="ten_cn", values="thanh_tien", aggfunc="sum", fill_value=0)</code>. (6) hai <code class="inline">ax</code>, mỗi chi nhánh một đường. (7) <code class="inline">ExcelWriter</code> với 3 sheet: Tuần, Sản phẩm, Nghi ngờ.</p>
+  <p>Kết quả đúng: sau làm sạch còn <b>16 đơn hợp lệ</b>, 3 dòng nghi ngờ (1006 số lượng 120, 1009 thiếu số lượng, 1007 mã sai) và 1 dòng trùng bị bỏ. Tổng doanh thu hợp lệ: <b>1.280.000 đ</b>.</p>
+  </div></details>
+  <details><summary>Lời giải đầy đủ</summary><div class="dbody"><pre># ---- 1. Đọc (D4) ----
+don = pd.read_csv(io.StringIO(don_csv), sep=";", parse_dates=["ngay"], dayfirst=True)
+sp  = pd.read_csv(io.StringIO(sp_csv))
+cn  = pd.read_csv(io.StringIO(cn_csv))
+print("Đơn:", don.shape, "| kiểu:", dict(don.dtypes.astype(str)), "\n")
+
+# ---- 2. Làm sạch (D5) ----
+vao = len(don)
+don["don_gia"]  = pd.to_numeric(don["don_gia"].str.replace(".", "", regex=False)
+                                              .str.replace("đ", "", regex=False), errors="coerce")
+don["so_luong"] = pd.to_numeric(don["so_luong"], errors="coerce")
+don = don.drop_duplicates()
+bo_trung = vao - len(don)
+
+# ---- 3. Nối (D6) ----
+df = don.merge(sp, on="ma_sp", how="left", validate="many_to_one")
+df = df.merge(cn, on="ma_cn", how="left", validate="many_to_one")
+assert len(df) == len(don), "merge làm tăng số dòng!"
+
+nghi_ngo = df[df["so_luong"].isna() | (df["so_luong"] > 50) | df["ten"].isna()].copy()
+nghi_ngo["ly_do"] = np.select(
+    [nghi_ngo["ten"].isna(), nghi_ngo["so_luong"].isna()],
+    ["mã sản phẩm không tồn tại", "thiếu số lượng"], default="số lượng bất thường")
+sach = df.drop(nghi_ngo.index).copy()
+sach["thanh_tien"] = sach["so_luong"] * sach["don_gia"]
+print(f"Nhật ký: vào {vao} — bỏ {bo_trung} trùng — tách {len(nghi_ngo)} nghi ngờ — ra {len(sach)} dòng")
+print("Tổng doanh thu hợp lệ:", int(sach["thanh_tien"].sum()), "đ\n")
+print("Nghi ngờ:\n", nghi_ngo[["ma_don", "ma_sp", "so_luong", "ly_do"]], "\n")
+
+# ---- 4. Theo tuần từng chi nhánh (D7) ----
+tuan = (sach.set_index("ngay").groupby("ten_cn")["thanh_tien"]
+             .resample("W").sum().unstack(0).fillna(0) / 1000)      # nghìn đồng
+tuan_pct = (tuan.pct_change() * 100).round(1)
+print("Doanh thu tuần (nghìn đ):\n", tuan, "\n")
+
+# ---- 5. Sản phẩm × chi nhánh, xếp hạng khách (D8) ----
+sp_cn = sach.pivot_table(index="ten", columns="ten_cn", values="thanh_tien", aggfunc="sum", fill_value=0)
+sp_cn["Tổng"] = sp_cn.sum(axis=1)
+sp_cn = sp_cn.sort_values("Tổng", ascending=False)
+print("Sản phẩm × chi nhánh:\n", sp_cn, "\n")
+
+kh = sach.groupby("ma_kh").agg(so_don=("ma_don", "count"), tong_chi=("thanh_tien", "sum"))
+kh["hang"] = np.select([kh["tong_chi"] >= 300000, kh["so_don"] >= 2], ["VIP", "Thân thiết"], default="Mới")
+print("Khách hàng:\n", kh.sort_values("tong_chi", ascending=False), "\n")
+
+# ---- 6. Biểu đồ (D9) ----
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+for c in tuan.columns:
+    ax1.plot(tuan.index, tuan[c], marker="o", label=c)
+ax1.set_title("Hai chi nhánh thay phiên dẫn đầu theo tuần"); ax1.set_ylabel("Nghìn đồng / tuần")
+ax1.legend(); ax1.grid(alpha=0.3)
+top = sp_cn["Tổng"].sort_values() / 1000
+thanh = ax2.barh(top.index, top.values); thanh[-1].set_color("#E45756")
+ax2.set_title("Cà phê sữa dẫn đầu tổng; Trà đào mạnh nhất ở Quận 1"); ax2.set_xlabel("Nghìn đồng"); ax2.grid(axis="x", alpha=0.3)
+fig.tight_layout(); plt.show()
+
+# ---- 7. Xuất Excel (D8) ----
+import openpyxl
+with pd.ExcelWriter("bao_cao_2_chi_nhanh.xlsx") as w:
+    tuan.to_excel(w, sheet_name="Tuần")
+    sp_cn.to_excel(w, sheet_name="Sản phẩm")
+    nghi_ngo.to_excel(w, sheet_name="Nghi ngờ", index=False)
+print("Đã xuất bao_cao_2_chi_nhanh.xlsx")</pre></div></details>
+
+  <div class="pj">
+    <div class="pj-head">☕ Cột mốc dự án Nhà Nắng <span class="pj-step">Track Pandas hoàn tất</span></div>
+    <div class="pj-body">
+      <p class="pj-task"><b>🎯 Cột mốc:</b> Nếu bài luyện tập trên chạy đúng và ra đúng con số, bạn đã có toàn bộ kỹ năng pandas mà một vị trí Data/Business Analyst cấp đầu yêu cầu. Bước tiếp theo là dùng chúng trên <b>dữ liệu thật, công khai, có thể kiểm chứng</b> — đó là ba dự án G1 (World Bank), G2 (SSB Na Uy) và G3 (Nhà Nắng đóng gói GitHub).</p>
+      <div class="pj-impact"><b>📈 Tự đánh giá:</b> hãy tự trả lời: bạn có giải thích được <i>vì sao</i> chọn <code class="inline">left</code> ở bước 3, <i>vì sao</i> không xoá dòng 1006 mà tách riêng, và <i>vì sao</i> tiêu đề biểu đồ là một kết luận? Ba câu đó chính là ba câu phỏng vấn.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BÀI G0 ========== -->
+<section class="lesson" id="g0">
+  <div class="eyebrow">Bài G0 / Dự án dữ liệu thật</div>
+  <h2>Nạp dữ liệu thật — World Bank và SSB Na Uy bằng thư viện pk_data</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Lấy được dữ liệu kinh tế thật, công khai, có thể kiểm chứng từ API của World Bank và Cục Thống kê Na Uy (SSB) ngay trong trình duyệt — và biết cách làm y hệt trên máy thật để đưa vào dự án GitHub.</div>
+
+  <div class="note">💡 <b>Vì sao dữ liệu thật quan trọng:</b> nhà tuyển dụng phân biệt rất nhanh giữa "làm bài tập với dữ liệu bịa" và "phân tích dữ liệu công khai mà họ có thể tự tải về kiểm tra". Ba dự án G1–G3 đều dùng dữ liệu thật vì lý do đó. Trang này có sẵn thư viện nhỏ <code class="inline">pk_data</code> để việc lấy dữ liệu chỉ mất một dòng; phần khó (làm sạch, melt, resample, vẽ) là của bạn.</div>
+
+  <h3>1. Kiểm tra kết nối và lấy chỉ số đầu tiên từ World Bank</h3>
+  <p>World Bank cung cấp hơn 1.400 chỉ số cho mọi quốc gia qua API mở, không cần đăng ký. Mỗi chỉ số có một mã, ví dụ <code class="inline">NY.GDP.PCAP.CD</code> là GDP/người (USD hiện hành). Nếu trình duyệt không gọi được API (mạng công ty chặn, API bảo trì), <code class="inline">pk_data</code> tự chuyển sang bộ dữ liệu dự phòng xấp xỉ để bạn vẫn học tiếp — và sẽ in một dòng báo cho bạn biết.</p>
+  <div class="runner" data-lesson="g0">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">world_bank_dau_tien.py</span></div>
+    <textarea class="code" rows="22" spellcheck="false">import pandas as pd
+import pk_data
+
+pk_data.kiem_tra()          # có gọi được API không?
+print()
+
+# Các mã chỉ số hay dùng có sẵn trong pk_data.INDICATORS
+for ma, ten in pk_data.INDICATORS.items():
+    print(f"{ma:20s} {ten}")
+print()
+
+# Lấy GDP/người của 5 nước, 2010–2023 → DataFrame DÀI (đúng dạng bạn học ở D8)
+df = pk_data.world_bank("NY.GDP.PCAP.CD", countries=("VNM", "NOR", "DNK", "FIN", "SWE"), start=2010, end=2023)
+print("Nguồn dữ liệu lần này:", pk_data.nguon())
+print(df.shape)
+print(df.head(), "\n")
+
+# Từ đây là pandas quen thuộc: pivot để xem như bảng Excel
+print(df.pivot(index="year", columns="country", values="value").round(0).tail())</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>2. SSB Na Uy — API của Cục Thống kê quốc gia</h3>
+  <p>SSB (Statistisk sentralbyrå) mở toàn bộ số liệu qua PxWeb API: mỗi bảng có một mã số (ví dụ 03013 là CPI). Khác World Bank, SSB nhận truy vấn bằng <b>POST</b> nên hàm này là <code class="inline">async</code> — bạn gọi bằng <code class="inline">await</code>. Trên trang này <code class="inline">await</code> dùng được trực tiếp; trên máy thật xem mục 3.</p>
+  <div class="runner" data-lesson="g0">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">ssb_dau_tien.py</span></div>
+    <textarea class="code" rows="26" spellcheck="false">import pandas as pd
+import pk_data
+
+# Truy vấn PxWeb: chọn biến và giá trị. Bảng 03013 = CPI theo tháng/năm, chọn tổng chỉ số, tần suất năm.
+# ("*" = lấy tất cả). Cấu trúc truy vấn xem tại data.ssb.no/api → bảng → "API query".
+query = [
+    {"code": "Konsumgrp", "selection": {"filter": "vs:CoiCop2016niva1", "values": ["TOTAL"]}},
+    {"code": "ContentsCode", "selection": {"filter": "item", "values": ["KpiIndMnd"]}},
+    {"code": "Tid", "selection": {"filter": "all", "values": ["*"]}},
+]
+
+cpi = await pk_data.ssb("03013", query)      # await: hàm bất đồng bộ
+print("Nguồn dữ liệu lần này:", pk_data.nguon())
+print(cpi.head(), "\n")
+print("Cột:", list(cpi.columns))
+
+# Dữ liệu API thật sẽ có tên cột tiếng Anh dài và kỳ dạng "2023M06" — đó là việc làm sạch của bạn (D5, D7).
+# Dữ liệu dự phòng đã ở dạng năm × chỉ số để bạn học tiếp nếu API bị chặn.
+if "cpi_2015_100" in cpi.columns:
+    cpi["lam_phat_%"] = (cpi["cpi_2015_100"].pct_change() * 100).round(1)
+    print("\nLạm phát Na Uy theo năm (tính từ CPI):\n", cpi.tail(5))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">⚠️ <b>Nếu bạn thấy dòng "[pk_data] Không truy cập được API":</b> đó không phải lỗi code. Trình duyệt chặn gọi chéo tên miền (CORS) hoặc mạng chặn. Bạn vẫn học được toàn bộ G1–G3 bằng dữ liệu dự phòng, nhưng <b>khi làm dự án đưa lên GitHub, hãy chạy trên máy thật</b> (mục 3) để có dữ liệu chính thức và đầy đủ.</div>
+
+  <h3>3. Làm y hệt trên máy thật (VS Code) — để đưa lên GitHub</h3>
+  <p>Thư viện <code class="inline">pk_data</code> chỉ tồn tại trên trang này. Trên máy thật bạn dùng <code class="inline">requests</code> — 10 dòng, và đây là đoạn code sẽ nằm trong repo của bạn:</p>
+  <div class="runner" data-lesson="g0">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">tren_may_that_lay_du_lieu.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false"># pip install requests pandas    ← chạy trong terminal trước (bài V2 về venv)
+import json
+import pandas as pd
+
+def world_bank(indicator, countries, start, end):
+    """Tải chỉ số World Bank → DataFrame dài. Đây là hàm bạn sẽ đặt trong src/data.py của dự án."""
+    url = (f"https://api.worldbank.org/v2/country/{';'.join(countries)}/indicator/{indicator}"
+           f"?format=json&date={start}:{end}&per_page=2000")
+    # Trên máy thật:
+    #   import requests
+    #   rows = requests.get(url, timeout=30).json()[1]
+    # Trên trang này, để minh hoạ, ta dùng pk_data:
+    import pk_data
+    return pk_data.world_bank(indicator, countries, start, end)
+
+df = world_bank("SL.UEM.TOTL.ZS", ["VNM", "NOR", "FIN"], 2015, 2023)
+print(df.pivot(index="year", columns="country", values="value"))
+
+# Lưu bản thô để dự án chạy lại được mà không cần mạng — thói quen chuẩn của dự án dữ liệu
+df.to_csv("data_raw_unemployment.csv", index=False)
+print("\nĐã lưu data_raw_unemployment.csv — commit file này cùng code (nếu nhỏ hơn vài MB).")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Quy tắc dữ liệu thật trong dự án — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Quy tắc</th><th>Vì sao</th><th>Cách làm</th></tr>
+  <tr><td>Tách "tải" khỏi "phân tích"</td><td>API có thể đổi, mạng có thể chết; phân tích phải chạy lại được</td><td><code>src/data.py</code> tải và lưu <code>data/raw/*.csv</code>; notebook/script phân tích chỉ đọc CSV</td></tr>
+  <tr><td>Ghi rõ nguồn, mã chỉ số, ngày tải</td><td>Người đọc kiểm chứng được</td><td>Một file <code>data/README.md</code> hoặc dòng đầu của README chính</td></tr>
+  <tr><td>Không sửa tay file thô</td><td>Mọi thay đổi phải tái tạo được bằng code</td><td>Làm sạch trong code (D5), lưu ra <code>data/processed/</code></td></tr>
+  <tr><td>Giữ dữ liệu nhỏ trong repo, lớn thì bỏ vào <code>.gitignore</code></td><td>GitHub giới hạn file 100 MB, và repo nặng gây khó chịu</td><td>Dưới 5 MB: commit. Trên: <code>.gitignore</code> + hướng dẫn tải lại trong README</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> một dự án dữ liệu tốt là dự án mà người lạ <b>clone về, chạy một lệnh, ra đúng biểu đồ trong README</b>. Mọi quy tắc trên chỉ phục vụ câu đó.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập G0</span>
+    <p>Lấy chỉ số <b>tăng trưởng GDP</b> (<code class="inline">NY.GDP.MKTP.KD.ZG</code>) của Việt Nam và 4 nước Bắc Âu 2010–2023. In ra: tăng trưởng trung bình mỗi nước trong cả giai đoạn (sắp xếp giảm dần), năm tăng trưởng thấp nhất của mỗi nước, và một biểu đồ đường 5 nước có đường kẻ ngang ở 0.</p>
+    <div class="runner" data-lesson="g0">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_g0.py</span></div>
+      <textarea class="code" rows="10" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+import pk_data
+
+# Viết code của bạn ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody"><code class="inline">groupby("country")["value"].mean()</code> cho trung bình; <code class="inline">df.loc[df.groupby("country")["value"].idxmin()]</code> cho năm thấp nhất; <code class="inline">ax.axhline(0, color="gray")</code> cho đường 0. Với dữ liệu dự phòng: Việt Nam trung bình ~6%, cả 5 nước đều âm năm 2020 trừ Việt Nam.</div></details>
+    <details><summary>Lời giải</summary><div class="dbody"><pre>df = pk_data.world_bank("NY.GDP.MKTP.KD.ZG", ("VNM", "NOR", "DNK", "FIN", "SWE"), 2010, 2023)
+print("Nguồn:", pk_data.nguon(), "\n")
+
+tb = df.groupby("country")["value"].mean().round(2).sort_values(ascending=False)
+print("Tăng trưởng trung bình 2010–2023 (%):\n", tb, "\n")
+
+thap_nhat = df.loc[df.groupby("country")["value"].idxmin(), ["country", "year", "value"]]
+print("Năm tăng trưởng thấp nhất:\n", thap_nhat.to_string(index=False), "\n")
+
+bang = df.pivot(index="year", columns="country", values="value")
+fig, ax = plt.subplots(figsize=(9, 4.5))
+for c in bang.columns:
+    ax.plot(bang.index, bang[c], marker="o", linewidth=2 if c == "Viet Nam" else 1.2, label=c)
+ax.axhline(0, color="gray", linewidth=1)
+ax.set_title("Việt Nam là nước duy nhất không suy giảm năm 2020")
+ax.set_ylabel("Tăng trưởng GDP thực (%)"); ax.legend(ncol=3, fontsize=8); ax.grid(alpha=0.3)
+fig.text(0.99, 0.01, "Nguồn: World Bank WDI, NY.GDP.MKTP.KD.ZG", ha="right", fontsize=8, color="gray")
+plt.show()</pre></div></details>
+  </div>
+</section>
+
+<!-- ========== BÀI G1 ========== -->
+<section class="lesson" id="g1">
+  <div class="eyebrow">Bài G1 / Dự án dữ liệu thật</div>
+  <h2>Dự án 1 — Việt Nam và Bắc Âu qua số liệu World Bank</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Hoàn thành một dự án phân tích hoàn chỉnh trên dữ liệu công khai: câu hỏi nghiên cứu → tải → gộp nhiều chỉ số → tính chỉ số phái sinh → biểu đồ → kết luận → README sẵn sàng đưa lên GitHub. Đây là dự án đầu tiên bạn có thể đưa vào CV.</div>
+
+  <div class="note">💡 <b>Dự án khác bài tập ở chỗ:</b> bài tập cho sẵn câu hỏi, dự án bắt bạn <b>đặt</b> câu hỏi. Người tuyển dụng đọc README của bạn trong 60 giây và tìm ba thứ: câu hỏi có đáng hỏi không, cách làm có tin được không, kết luận có nói được điều gì không hiển nhiên không. Bài này đi đúng ba bước đó.</div>
+
+  <h3>1. Câu hỏi nghiên cứu — và vì sao chọn nó</h3>
+  <p>Câu hỏi của dự án: <b>"Trong 2010–2023, Việt Nam đã thu hẹp khoảng cách với Bắc Âu nhanh đến đâu, và cái giá của tăng trưởng nhanh có phải là bất ổn cao hơn không?"</b></p>
+  <p>Câu hỏi tốt có ba đặc điểm: (1) trả lời được bằng dữ liệu có sẵn, (2) có so sánh (nước này với nước kia, thời kỳ này với thời kỳ kia), (3) kết luận có thể gây bất ngờ. Ba chỉ số sẽ dùng: GDP/người (mức sống), tăng trưởng GDP (tốc độ), thất nghiệp (chi phí xã hội). Tất cả từ cùng một nguồn nên so sánh được.</p>
+
+  <h3>2. Tải và gộp ba chỉ số thành một bảng</h3>
+  <div class="runner" data-lesson="g1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g1_buoc1_tai_va_gop.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+import pk_data
+
+NUOC  = ("VNM", "NOR", "DNK", "FIN", "SWE")
+CHI_SO = {
+    "NY.GDP.PCAP.CD":    "gdp_nguoi",      # USD hiện hành
+    "NY.GDP.MKTP.KD.ZG": "tang_truong",    # % năm
+    "SL.UEM.TOTL.ZS":    "that_nghiep",    # % lực lượng lao động
+}
+
+# Tải từng chỉ số (dạng dài), đổi tên cột value theo chỉ số, rồi MERGE theo (iso3, year)
+bang = None
+for ma, ten in CHI_SO.items():
+    df = pk_data.world_bank(ma, NUOC, 2010, 2023)[["country", "iso3", "year", "value"]].rename(columns={"value": ten})
+    bang = df if bang is None else bang.merge(df, on=["country", "iso3", "year"], how="outer", validate="one_to_one")
+print("Nguồn:", pk_data.nguon())
+print("Kích thước sau gộp:", bang.shape, "— kỳ vọng 5 nước × 14 năm = 70 dòng\n")
+
+# 6 lệnh chào hỏi (D4) — rút gọn
+print(bang.dtypes, "\n")
+print("Ô trống mỗi cột:\n", bang.isna().sum(), "\n")
+print(bang.describe().round(1), "\n")
+
+# Lưu bản thô: dự án chạy lại được không cần mạng
+bang.to_csv("g1_raw.csv", index=False)
+print(bang.head(8))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">🔑 <b>Vì sao <code class="inline">how="outer"</code> ở đây</b> mà ở D6 khuyên dùng <code class="inline">left</code>? Vì ba chỉ số này ngang hàng nhau — không có bảng "chính". Nếu một chỉ số thiếu một năm, ta muốn <b>thấy</b> ô trống đó chứ không muốn mất cả dòng. <code class="inline">validate="one_to_one"</code> đảm bảo mỗi (nước, năm) chỉ có một dòng.</div>
+
+  <h3>3. Chỉ số phái sinh — nơi phân tích thật sự bắt đầu</h3>
+  <p>Số thô chỉ mô tả. Để trả lời câu hỏi, cần ba con số bạn tự tính: <b>khoảng cách</b> (GDP/người Bắc Âu gấp Việt Nam bao nhiêu lần), <b>tốc độ thu hẹp</b> (tăng trưởng bình quân), và <b>bất ổn</b> (độ lệch chuẩn của tăng trưởng — tăng trưởng lên xuống càng mạnh, rủi ro càng cao).</p>
+  <div class="runner" data-lesson="g1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g1_buoc2_phan_tich.py</span></div>
+    <textarea class="code" rows="38" spellcheck="false">import pandas as pd
+import numpy as np
+import pk_data
+
+bang = pd.read_csv("g1_raw.csv")          # đọc từ bản thô đã lưu ở bước 1
+
+# --- (a) Khoảng cách: GDP/người của từng nước so với Việt Nam, cùng năm ---
+vn = bang[bang["iso3"] == "VNM"][["year", "gdp_nguoi"]].rename(columns={"gdp_nguoi": "gdp_vn"})
+bang = bang.merge(vn, on="year", how="left", validate="many_to_one")
+bang["gap_lan_vn"] = (bang["gdp_nguoi"] / bang["gdp_vn"]).round(1)
+
+khoang_cach = bang.pivot(index="year", columns="country", values="gap_lan_vn").drop(columns="Viet Nam")
+print("Bắc Âu gấp Việt Nam bao nhiêu lần (GDP/người):")
+print(khoang_cach.loc[[2010, 2015, 2020, 2023]], "\n")
+
+# --- (b) Tốc độ và (c) bất ổn: tổng hợp theo nước ---
+tong_hop = bang.groupby("country").agg(
+    gdp_2010   = ("gdp_nguoi",  "first"),
+    gdp_2023   = ("gdp_nguoi",  "last"),
+    tt_binh_quan = ("tang_truong", "mean"),
+    tt_bien_dong = ("tang_truong", "std"),      # độ lệch chuẩn = thước đo bất ổn
+    tn_binh_quan = ("that_nghiep", "mean"),
+    tn_cao_nhat  = ("that_nghiep", "max"),
+).round(2)
+tong_hop["gdp_tang_%"] = ((tong_hop["gdp_2023"] / tong_hop["gdp_2010"] - 1) * 100).round(0)
+tong_hop = tong_hop.sort_values("tt_binh_quan", ascending=False)
+print("Tổng hợp 2010–2023:\n", tong_hop, "\n")
+
+# --- Đọc kết quả như một nhà phân tích ---
+vn_row = tong_hop.loc["Viet Nam"]
+bac_au = tong_hop.drop("Viet Nam")
+print(f"• Việt Nam tăng trưởng bình quân {vn_row['tt_binh_quan']}%/năm — gấp "
+      f"{(vn_row['tt_binh_quan'] / bac_au['tt_binh_quan'].mean()):.1f} lần trung bình Bắc Âu.")
+print(f"• Nhưng biến động tăng trưởng của Việt Nam ({vn_row['tt_bien_dong']}) "
+      f"{'THẤP hơn' if vn_row['tt_bien_dong'] < bac_au['tt_bien_dong'].mean() else 'CAO hơn'} "
+      f"trung bình Bắc Âu ({bac_au['tt_bien_dong'].mean():.2f}) → tăng nhanh không đồng nghĩa bất ổn hơn.")
+print(f"• Khoảng cách với Na Uy thu hẹp từ {khoang_cach.loc[2010, 'Norway']} lần (2010) "
+      f"xuống {khoang_cach.loc[2023, 'Norway']} lần (2023).")
+print(f"• Thất nghiệp Việt Nam bình quân {vn_row['tn_binh_quan']}% — thấp nhất nhóm, nhưng chỉ số ILO "
+      f"không phản ánh việc làm phi chính thức (hạn chế cần ghi trong README).")
+
+tong_hop.to_csv("g1_tong_hop.csv")
+bang.to_csv("g1_processed.csv", index=False)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. Bốn biểu đồ, một câu chuyện</h3>
+  <p>Một hình 2×2 để README chỉ cần đúng một ảnh. Mỗi ô trả lời một ý của câu hỏi nghiên cứu; tiêu đề mỗi ô là kết luận (D9).</p>
+  <div class="runner" data-lesson="g1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g1_buoc3_bieu_do.py</span></div>
+    <textarea class="code" rows="40" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+
+bang     = pd.read_csv("g1_processed.csv")
+tong_hop = pd.read_csv("g1_tong_hop.csv", index_col=0)
+mau = {"Viet Nam": "#E45756", "Norway": "#4C78A8", "Denmark": "#72B7B2", "Finland": "#54A24B", "Sweden": "#B279A2"}
+
+fig, axs = plt.subplots(2, 2, figsize=(12, 8))
+
+# (1) Mức sống: trục log để 5 nước cùng hiện rõ
+ax = axs[0, 0]
+for c, g in bang.groupby("country"):
+    ax.plot(g["year"], g["gdp_nguoi"], marker="o", ms=3, color=mau[c], label=c, linewidth=2.2 if c == "Viet Nam" else 1.2)
+g23 = bang[(bang["year"] == bang["year"].max()) & (bang["country"] != "Viet Nam")]["gap_lan_vn"]
+g10 = bang[(bang["year"] == bang["year"].min()) & (bang["country"] != "Viet Nam")]["gap_lan_vn"]
+ax.set_yscale("log"); ax.set_title(f"Mức sống: Bắc Âu gấp Việt Nam {g23.min():.0f}–{g23.max():.0f} lần năm {bang['year'].max()} (trục log)")
+ax.set_ylabel("GDP/người, USD"); ax.legend(fontsize=8); ax.grid(alpha=0.3, which="both")
+
+# (2) Khoảng cách thu hẹp
+ax = axs[0, 1]
+for c, g in bang[bang["country"] != "Viet Nam"].groupby("country"):
+    ax.plot(g["year"], g["gap_lan_vn"], marker="o", ms=3, color=mau[c], label=c)
+ax.set_title(f"Khoảng cách thu hẹp đều: từ {g10.min():.0f}–{g10.max():.0f} lần xuống {g23.min():.0f}–{g23.max():.0f} lần")
+ax.set_ylabel("GDP/người so với Việt Nam (lần)"); ax.legend(fontsize=8); ax.grid(alpha=0.3)
+
+# (3) Tăng trưởng: Việt Nam luôn dương, kể cả 2020
+ax = axs[1, 0]
+for c, g in bang.groupby("country"):
+    ax.plot(g["year"], g["tang_truong"], color=mau[c], label=c, linewidth=2.2 if c == "Viet Nam" else 1.0, alpha=0.9)
+ax.axhline(0, color="gray", linewidth=1)
+ax.set_title("Tăng trưởng: Việt Nam là nước duy nhất không âm năm 2020")
+ax.set_ylabel("% năm"); ax.grid(alpha=0.3)
+
+# (4) Tốc độ vs bất ổn: scatter, mỗi nước một điểm
+ax = axs[1, 1]
+for c, r in tong_hop.iterrows():
+    ax.scatter(r["tt_bien_dong"], r["tt_binh_quan"], s=120, color=mau[c])
+    ax.annotate(c, (r["tt_bien_dong"], r["tt_binh_quan"]), xytext=(6, 4), textcoords="offset points", fontsize=9)
+ax.set_title("Tăng nhanh hơn nhưng KHÔNG bất ổn hơn")
+ax.set_xlabel("Biến động tăng trưởng (độ lệch chuẩn, %)"); ax.set_ylabel("Tăng trưởng bình quân (%)"); ax.grid(alpha=0.3)
+
+fig.suptitle("Việt Nam và Bắc Âu 2010–2023 — Nguồn: World Bank WDI", fontsize=13)
+fig.tight_layout()
+fig.savefig("g1_bieu_do.png", dpi=150, bbox_inches="tight")
+plt.show()
+print("Đã lưu g1_bieu_do.png — ảnh này sẽ nằm ở đầu README")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>5. README — thứ người tuyển dụng đọc thay vì code</h3>
+  <p>Chạy ô dưới để sinh README từ chính kết quả phân tích (con số trong README luôn khớp với code). Copy nội dung in ra vào file <code class="inline">README.md</code> của repo.</p>
+  <div class="runner" data-lesson="g1">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g1_buoc4_readme.py</span></div>
+    <textarea class="code" rows="34" spellcheck="false">import pandas as pd
+import pk_data
+
+th = pd.read_csv("g1_tong_hop.csv", index_col=0)
+vn = th.loc["Viet Nam"]; ba = th.drop("Viet Nam")
+nguon = pk_data.nguon() or "API"
+
+readme = f"""# Việt Nam và Bắc Âu 2010–2023: thu hẹp khoảng cách có đi kèm bất ổn?
+
+![Tổng quan](g1_bieu_do.png)
+
+## Câu hỏi
+Trong 2010–2023, Việt Nam thu hẹp khoảng cách thu nhập với Bắc Âu nhanh đến đâu, và tăng trưởng nhanh
+có đi kèm biến động (rủi ro) cao hơn không?
+
+## Kết luận chính
+1. **Tăng trưởng gấp {vn['tt_binh_quan'] / ba['tt_binh_quan'].mean():.1f} lần Bắc Âu**: bình quân {vn['tt_binh_quan']}%/năm so với {ba['tt_binh_quan'].mean():.1f}%.
+2. **Không bất ổn hơn**: độ lệch chuẩn tăng trưởng của Việt Nam là {vn['tt_bien_dong']}, so với {ba['tt_bien_dong'].mean():.2f} của Bắc Âu.
+3. **GDP/người tăng {vn['gdp_tang_%']:.0f}%** trong 14 năm, so với {ba['gdp_tang_%'].mean():.0f}% trung bình Bắc Âu.
+4. Việt Nam là nước duy nhất trong nhóm **không suy giảm năm 2020**.
+
+## Dữ liệu
+- Nguồn: World Bank World Development Indicators (API v2), truy cập {pd.Timestamp.today():%Y-%m-%d}. Nguồn lần chạy này: {nguon}.
+- Chỉ số: `NY.GDP.PCAP.CD`, `NY.GDP.MKTP.KD.ZG`, `SL.UEM.TOTL.ZS`; 5 nước: VNM, NOR, DNK, FIN, SWE.
+- Bản thô: `data/raw/g1_raw.csv`; bản đã xử lý: `data/processed/g1_processed.csv`.
+
+## Phương pháp
+1. Tải 3 chỉ số dạng dài, gộp bằng `merge(how="outer", validate="one_to_one")` theo (nước, năm).
+2. Tính khoảng cách = GDP/người nước X ÷ GDP/người Việt Nam cùng năm; tốc độ = trung bình tăng trưởng; bất ổn = độ lệch chuẩn tăng trưởng.
+3. Biểu đồ 2×2 bằng matplotlib; toàn bộ tái tạo bằng `python src/run.py`.
+
+## Hạn chế
+- GDP/người theo USD hiện hành chịu ảnh hưởng tỷ giá (Na Uy 2014–2016 giảm vì giá dầu và NOK yếu, không phải vì kinh tế co lại). Bản mở rộng nên dùng PPP (`NY.GDP.PCAP.PP.CD`).
+- Thất nghiệp theo ILO không phản ánh việc làm phi chính thức, vốn rất lớn ở Việt Nam.
+- 14 quan sát/nước là ít để kết luận về bất ổn; kết luận 2 chỉ mang tính mô tả.
+
+## Cấu trúc repo
+```
+vietnam-nordics-wdi/
+├── README.md
+├── requirements.txt        # pandas, matplotlib, requests
+├── src/
+│   ├── data.py             # tải World Bank → data/raw
+│   ├── analysis.py         # chỉ số phái sinh → data/processed
+│   └── run.py              # chạy toàn bộ, xuất biểu đồ
+├── data/raw/  data/processed/
+└── g1_bieu_do.png
+```
+"""
+print(readme)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Checklist trước khi bấm "public" trên GitHub — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Kiểm tra</th><th>Vì sao người đọc để ý</th></tr>
+  <tr><td>README có ảnh ở ngay đầu, câu hỏi ở dòng 3</td><td>60 giây đầu quyết định họ đọc tiếp hay đóng tab</td></tr>
+  <tr><td>Mọi con số trong README sinh ra từ code, không gõ tay</td><td>Số gõ tay lệch với biểu đồ là dấu hiệu thiếu cẩn thận</td></tr>
+  <tr><td>Có mục "Hạn chế"</td><td>Người biết hạn chế của dữ liệu là người đã hiểu dữ liệu</td></tr>
+  <tr><td><code>python src/run.py</code> chạy được từ đầu trên máy sạch</td><td>Họ có thể thử thật; và bạn sẽ được hỏi về venv, requirements (track Máy ảo)</td></tr>
+  <tr><td>Commit message có nghĩa, không phải "update", "fix"</td><td>Lịch sử commit là bằng chứng về cách bạn làm việc</td></tr>
+  <tr><td>Không có file dữ liệu &gt; 5 MB, không có API key</td><td>Repo nặng gây khó chịu; lộ key là lỗi loại ngay</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> dự án này nhỏ nhưng có <b>đủ hình dạng</b> của một phân tích chuyên nghiệp. Trong phỏng vấn, bạn sẽ được hỏi "vì sao dùng USD hiện hành mà không PPP?" — và mục Hạn chế cho thấy bạn đã nghĩ đến trước khi họ hỏi.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập G1 — mở rộng dự án theo cách của bạn</span>
+    <p>Chọn <b>một</b> trong ba hướng, làm trên máy thật để có dữ liệu đầy đủ: <b>(a)</b> thay GDP/người danh nghĩa bằng PPP (<code class="inline">NY.GDP.PCAP.PP.CD</code>) và xem kết luận 1 có đổi không; <b>(b)</b> thêm Thái Lan, Indonesia, Malaysia để hỏi "Việt Nam có nhanh nhất ASEAN không?"; <b>(c)</b> thêm lạm phát (<code class="inline">FP.CPI.TOTL.ZG</code>) và hỏi tăng trưởng nhanh có đi kèm lạm phát cao không. Trên trang này, dữ liệu dự phòng chỉ có 3 chỉ số và 5 nước — hướng (b) và (c) cần API thật.</p>
+    <div class="runner" data-lesson="g1">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_g1.py</span></div>
+      <textarea class="code" rows="10" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+import pk_data
+
+# Viết code của bạn ở đây — bắt đầu bằng việc viết CÂU HỎI thành một dòng comment
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý cho hướng (c)</summary><div class="dbody">Tải thêm lạm phát, gộp vào bảng bằng <code class="inline">merge</code> theo (iso3, year), tính tương quan <code class="inline">bang.groupby("country")[["tang_truong", "lam_phat"]].corr()</code> rồi vẽ scatter tăng trưởng × lạm phát, mỗi nước một màu. Câu hỏi hay hơn: tương quan đó khác nhau thế nào giữa Việt Nam và Bắc Âu?</div></details>
+  </div>
+</section>
+
+<!-- ========== BÀI G2 ========== -->
+<section class="lesson" id="g2">
+  <div class="eyebrow">Bài G2 / Dự án dữ liệu thật</div>
+  <h2>Dự án 2 — Lạm phát và chi phí sống ở Na Uy qua số liệu SSB</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Làm việc với dữ liệu của một cơ quan thống kê quốc gia (định dạng "khó" hơn World Bank), viết code chịu được hai hình dạng dữ liệu khác nhau, và trả lời một câu hỏi có ý nghĩa cá nhân: <i>chi phí sống ở Na Uy đã tăng bao nhiêu, và điều đó nghĩa là gì với một người sắp chuyển đến?</i></div>
+
+  <div class="note">💡 <b>Vì sao dự án này đáng có trong CV nếu bạn nhắm đến Bắc Âu:</b> nhà tuyển dụng Na Uy nhìn thấy bạn đã dùng SSB — nguồn số liệu mà chính họ dùng hằng ngày. Đó là tín hiệu "người này đã chuẩn bị cho thị trường của chúng tôi" mạnh hơn bất kỳ dòng nào trong thư xin việc.</div>
+
+  <h3>1. Câu hỏi và dữ liệu</h3>
+  <p><b>Câu hỏi:</b> "Giai đoạn 2021–2023 ở Na Uy lạm phát cao đến mức nào so với thập kỷ trước, và một khoản chi cố định — ví dụ mức tài chính UDI yêu cầu cho sinh viên — đã mất bao nhiêu sức mua?"</p>
+  <p><b>Dữ liệu:</b> bảng SSB 03013 — chỉ số giá tiêu dùng (CPI, 2015 = 100). Qua API, bảng trả về <b>theo tháng</b> với kỳ dạng <code class="inline">2023M06</code> và tên cột tiếng Anh dài; bản dự phòng đã là <b>theo năm</b>. Code của bạn phải chạy đúng với cả hai — đây là kỹ năng thật: dữ liệu đến tay bạn không bao giờ đúng hình dạng bạn mong.</p>
+  <div class="runner" data-lesson="g2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g2_buoc1_tai_va_chuan_hoa.py</span></div>
+    <textarea class="code" rows="44" spellcheck="false">import pandas as pd
+import re
+import pk_data
+
+query = [
+    {"code": "Konsumgrp",    "selection": {"filter": "vs:CoiCop2016niva1", "values": ["TOTAL"]}},
+    {"code": "ContentsCode", "selection": {"filter": "item", "values": ["KpiIndMnd"]}},
+    {"code": "Tid",          "selection": {"filter": "all", "values": ["*"]}},
+]
+tho = await pk_data.ssb("03013", query)
+print("Nguồn:", pk_data.nguon(), "| kích thước thô:", tho.shape)
+print("Cột nhận được:", list(tho.columns), "\n")
+
+def chuan_hoa_cpi(df):
+    """Nhận bảng CPI ở BẤT KỲ hình dạng nào (tháng từ API hoặc năm từ dự phòng),
+    trả về DataFrame: year, cpi (trung bình năm, 2015 = 100)."""
+    df = df.copy()
+    # 1) Tìm cột thời gian: giá trị dạng 2023M06 hoặc 2023
+    cot_thoi_gian = None
+    for c in df.columns:
+        mau = df[c].astype(str).str.match(r"^\d{4}(M\d{2})?$")
+        if mau.mean() > 0.9:
+            cot_thoi_gian = c; break
+    if cot_thoi_gian is None:
+        raise ValueError("Không tìm thấy cột thời gian")
+    # 2) Tìm cột chỉ số: cột số KHÔNG phải thời gian
+    cot_gia_tri = [c for c in df.columns if c != cot_thoi_gian and pd.to_numeric(df[c], errors="coerce").notna().mean() > 0.9]
+    if not cot_gia_tri:
+        raise ValueError("Không tìm thấy cột giá trị")
+    df = df[[cot_thoi_gian, cot_gia_tri[-1]]].rename(columns={cot_thoi_gian: "ky", cot_gia_tri[-1]: "cpi"})
+    df["cpi"]  = pd.to_numeric(df["cpi"], errors="coerce")
+    df["year"] = df["ky"].astype(str).str[:4].astype(int)
+    # 3) Tháng → năm: lấy trung bình 12 tháng; chỉ giữ năm đủ 12 tháng nếu là dữ liệu tháng
+    theo_thang = df["ky"].astype(str).str.contains("M").any()
+    kq = df.groupby("year")["cpi"].agg(["mean", "count"]).reset_index()
+    if theo_thang:
+        kq = kq[kq["count"] == 12]
+    return kq[["year", "mean"]].rename(columns={"mean": "cpi"}).round(2).reset_index(drop=True)
+
+cpi = chuan_hoa_cpi(tho)
+cpi = cpi[(cpi["year"] >= 2010) & (cpi["year"] <= 2023)].reset_index(drop=True)
+print("Sau chuẩn hoá:", cpi.shape); print(cpi.tail(6), "\n")
+assert abs(cpi.loc[cpi["year"] == 2015, "cpi"].iloc[0] - 100) < 1, "2015 phải ≈ 100 — kiểm tra lại cột chỉ số"
+cpi.to_csv("g2_cpi.csv", index=False)
+print("Kiểm tra gốc 2015 = 100: ✔ — đã lưu g2_cpi.csv")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+  <div class="note">🔑 <b>Hàm <code class="inline">chuan_hoa_cpi</code> là phần đáng giá nhất của bài.</b> Nó không giả định tên cột — nó <i>dò</i> cột theo nội dung, và có <code class="inline">assert</code> kiểm tra gốc 2015 = 100 để bắt lỗi chọn nhầm cột. Khi bạn làm trên máy thật với API và thấy tên cột khác, hàm vẫn chạy. Đó là kiểu code "phòng thủ" mà người có kinh nghiệm viết.</div>
+
+  <h3>2. Phân tích — lạm phát, tích luỹ, và sức mua</h3>
+  <div class="runner" data-lesson="g2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g2_buoc2_phan_tich.py</span></div>
+    <textarea class="code" rows="36" spellcheck="false">import pandas as pd
+
+cpi = pd.read_csv("g2_cpi.csv")
+cpi["lam_phat_%"] = (cpi["cpi"].pct_change() * 100).round(1)
+cpi["tich_luy_tu_2015_%"] = ((cpi["cpi"] / cpi.loc[cpi["year"] == 2015, "cpi"].iloc[0] - 1) * 100).round(1)
+print(cpi, "\n")
+
+# So sánh hai giai đoạn
+gd1 = cpi[(cpi["year"] >= 2011) & (cpi["year"] <= 2020)]["lam_phat_%"]
+gd2 = cpi[(cpi["year"] >= 2021) & (cpi["year"] <= 2023)]["lam_phat_%"]
+print(f"Lạm phát bình quân 2011–2020: {gd1.mean():.1f}%/năm (mục tiêu Norges Bank: 2%)")
+print(f"Lạm phát bình quân 2021–2023: {gd2.mean():.1f}%/năm — gấp {gd2.mean()/gd1.mean():.1f} lần\n")
+
+# Sức mua: một khoản NOK cố định "mua được" bao nhiêu so với năm gốc
+# Ví dụ: mức tài chính UDI yêu cầu sinh viên chứng minh (làm tròn để minh hoạ; con số thật thay đổi hằng năm)
+muc_2015 = 100_000    # NOK, giả định năm 2015
+cpi_2015 = cpi.loc[cpi["year"] == 2015, "cpi"].iloc[0]
+cpi_2023 = cpi.loc[cpi["year"] == 2023, "cpi"].iloc[0]
+tuong_duong_2023 = muc_2015 * cpi_2023 / cpi_2015
+print(f"{muc_2015:,} NOK năm 2015 tương đương {tuong_duong_2023:,.0f} NOK năm 2023 về sức mua.")
+print(f"Nếu khoản này không được điều chỉnh, người nhận mất {(1 - cpi_2015/cpi_2023)*100:.0f}% sức mua.\n")
+
+# Chi phí sinh hoạt ước tính cho 2 người ở thành phố vừa: 22.000 NOK/tháng theo giá 2023
+# → nếu lạm phát 2024–2028 quay về mức bình quân thập kỷ trước, con số 2028 là bao nhiêu?
+lp_gia_dinh = gd1.mean() / 100
+chi_2028 = 22_000 * (1 + lp_gia_dinh) ** 5
+print(f"22.000 NOK/tháng (giá 2023) → khoảng {chi_2028:,.0f} NOK/tháng năm 2028 nếu lạm phát {gd1.mean():.1f}%/năm")
+print(f"                              → khoảng {22_000 * (1 + gd2.mean()/100) ** 5:,.0f} NOK/tháng nếu lạm phát giữ mức {gd2.mean():.1f}%/năm")
+
+cpi.to_csv("g2_processed.csv", index=False)</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>3. Biểu đồ và bức tranh dân số theo vùng</h3>
+  <p>Hai ô về giá, một ô về dân số theo fylke (bảng 07459) — vì câu hỏi "sống ở đâu" là bước tiếp theo tự nhiên của câu hỏi "sống tốn bao nhiêu".</p>
+  <div class="runner" data-lesson="g2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g2_buoc3_bieu_do.py</span></div>
+    <textarea class="code" rows="40" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+import pk_data
+
+cpi = pd.read_csv("g2_processed.csv")
+
+# Dân số theo fylke: bản dự phòng đã sạch; API thật cần truy vấn riêng (xem gợi ý bài tập)
+dan_so = await pk_data.ssb("07459")
+if "population_2023" in dan_so.columns:
+    dan_so = dan_so.sort_values("population_2023")
+
+fig = plt.figure(figsize=(13, 8))
+ax1 = fig.add_subplot(2, 2, 1); ax2 = fig.add_subplot(2, 2, 2); ax3 = fig.add_subplot(2, 1, 2)
+
+# (1) Mức giá
+ax1.plot(cpi["year"], cpi["cpi"], marker="o", color="#4C78A8", linewidth=2)
+ax1.fill_between(cpi["year"], cpi["cpi"], 85, alpha=0.08, color="#4C78A8")
+ax1.axvspan(2020.5, 2023.5, color="#E45756", alpha=0.1)
+tl = cpi["tich_luy_tu_2015_%"]
+phan_3_nam = (tl.iloc[-1] - tl[cpi["year"] == 2020].iloc[0]) / tl.iloc[-1] * 100
+ax1.set_title(f"Mức giá tăng {tl.iloc[-1]:.0f}% so với 2015 — {phan_3_nam:.0f}% mức tăng đó rơi vào 2021–2023")
+ax1.set_ylabel("CPI (2015 = 100)"); ax1.grid(alpha=0.3)
+
+# (2) Lạm phát năm so với mục tiêu 2%
+lp = cpi.dropna(subset=["lam_phat_%"])
+mau = ["#E45756" if v > 3 else "#4C78A8" for v in lp["lam_phat_%"]]
+ax2.bar(lp["year"], lp["lam_phat_%"], color=mau)
+ax2.axhline(2, color="gray", linestyle="--", linewidth=1); ax2.text(lp["year"].min() - 0.4, 2.15, "mục tiêu 2%", fontsize=8, color="gray")
+so_nam_truoc = int((lp[lp["year"] <= 2020]["lam_phat_%"] > 3).sum())
+ax2.set_title(f"Lạm phát vượt 3% cả ba năm 2021–2023; cả thập kỷ trước chỉ {so_nam_truoc} năm như vậy")
+ax2.set_ylabel("% năm"); ax2.grid(axis="y", alpha=0.3)
+
+# (3) Dân số theo fylke
+if "population_2023" in dan_so.columns:
+    thanh = ax3.barh(dan_so["fylke"], dan_so["population_2023"] / 1000, color="#72B7B2")
+    for t, f in zip(thanh, dan_so["fylke"]):
+        if f == "Trøndelag": t.set_color("#E45756")
+    ax3.set_title("Trøndelag (Trondheim) là vùng đông thứ 4, chỉ sau Viken, Oslo và Vestland")
+    ax3.set_xlabel("Nghìn người (2023, phân vùng trước cải cách 2024)"); ax3.grid(axis="x", alpha=0.3)
+else:
+    ax3.text(0.5, 0.5, "Dữ liệu API có cấu trúc khác — xem bài tập để chuẩn hoá", ha="center")
+
+fig.suptitle("Na Uy: giá cả và dân số — Nguồn: SSB bảng 03013, 07459", fontsize=13)
+fig.tight_layout()
+fig.savefig("g2_bieu_do.png", dpi=150, bbox_inches="tight")
+plt.show()</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. README</h3>
+  <div class="runner" data-lesson="g2">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g2_buoc4_readme.py</span></div>
+    <textarea class="code" rows="30" spellcheck="false">import pandas as pd
+import pk_data
+
+cpi = pd.read_csv("g2_processed.csv")
+gd1 = cpi[(cpi["year"] >= 2011) & (cpi["year"] <= 2020)]["lam_phat_%"].mean()
+gd2 = cpi[(cpi["year"] >= 2021) & (cpi["year"] <= 2023)]["lam_phat_%"].mean()
+tl = cpi["tich_luy_tu_2015_%"].iloc[-1]
+
+print(f"""# Lạm phát và chi phí sống ở Na Uy 2010–2023 (dữ liệu SSB)
+
+![Tổng quan](g2_bieu_do.png)
+
+## Câu hỏi
+Giai đoạn 2021–2023 lạm phát ở Na Uy cao đến mức nào so với thập kỷ trước, và một khoản chi cố định
+mất bao nhiêu sức mua nếu không được điều chỉnh?
+
+## Kết luận chính
+1. Lạm phát bình quân **{gd2:.1f}%/năm** trong 2021–2023, gấp **{gd2/gd1:.1f} lần** giai đoạn 2011–2020 ({gd1:.1f}%).
+2. Mức giá 2023 cao hơn 2015 **{tl:.0f}%**; gần một nửa mức tăng đó xảy ra trong 3 năm cuối.
+3. Một khoản 100.000 NOK cố định từ 2015 mất khoảng **{(1 - 100/(100+tl))*100:.0f}% sức mua** đến 2023.
+4. Trøndelag là vùng đông dân thứ 4, phù hợp cho người tìm thành phố cỡ vừa có thị trường lao động đủ lớn.
+
+## Dữ liệu
+- SSB (Statistics Norway) PxWeb API: bảng 03013 (CPI, 2015=100, tổng chỉ số, theo tháng → trung bình năm),
+  bảng 07459 (dân số theo fylke). Nguồn lần chạy này: {pk_data.nguon()}.
+- Bản thô và bản đã xử lý trong `data/`.
+
+## Phương pháp
+- Hàm `chuan_hoa_cpi()` dò cột thời gian/giá trị theo nội dung, gộp tháng → năm, kiểm tra gốc 2015 = 100 bằng `assert`.
+- Lạm phát = `pct_change()` của CPI năm; sức mua = tỷ lệ CPI giữa hai năm.
+
+## Hạn chế
+- CPI toàn quốc; chi phí thuê nhà ở Oslo/Bergen/Trondheim tăng khác nhau — bản mở rộng nên dùng chỉ số giá thuê theo vùng.
+- Trung bình năm làm mượt đỉnh lạm phát theo tháng (đỉnh 2022 cao hơn con số năm).
+- Phân vùng fylke thay đổi từ 2024; số liệu 2023 dùng phân vùng cũ.
+""")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <details class="think"><summary>🧭 Làm việc với API của cơ quan thống kê — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Việc</th><th>Cách làm với SSB (và hầu hết PxWeb: Thụy Điển SCB, Phần Lan Tilastokeskus)</th></tr>
+  <tr><td>Tìm bảng</td><td>Vào data.ssb.no → tìm chủ đề → mở bảng → nút "API" cho sẵn URL và JSON truy vấn mẫu</td></tr>
+  <tr><td>Xem biến và giá trị hợp lệ</td><td>GET vào URL bảng (không body) trả về metadata: mã biến, danh sách giá trị. Copy đúng mã vào <code>values</code></td></tr>
+  <tr><td>Giới hạn</td><td>Tối đa ~800.000 ô mỗi truy vấn; lọc <code>Tid</code> theo khoảng thay vì <code>"*"</code> nếu bảng lớn</td></tr>
+  <tr><td>Định dạng</td><td><code>"format": "csv3"</code> hoặc <code>"json-stat2"</code>; CSV dễ cho pandas, json-stat2 chuẩn hơn nhưng cần thư viện pyjstat</td></tr>
+  <tr><td>Trích dẫn</td><td>"Statistics Norway, table 03013, accessed YYYY-MM-DD" — đủ để người khác tái tạo</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> World Bank là API "đã dọn sẵn"; SSB là API "nguyên bản". Người phân tích làm được với loại thứ hai có giá trị hơn nhiều, vì 90% dữ liệu trong công việc thật ở dạng nguyên bản.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập G2 — trên máy thật</span>
+    <p>Lấy bảng <b>dân số theo fylke</b> bằng API thật (07459 hoặc bảng thay thế nếu 07459 đã ngừng) và viết hàm <code class="inline">chuan_hoa_dan_so(df)</code> theo tinh thần của <code class="inline">chuan_hoa_cpi</code>: dò cột tên vùng (chuỗi) và cột số, lọc năm mới nhất, trả về <code class="inline">fylke, population</code>. Sau đó tính <b>tỷ trọng dân số</b> của 3 vùng đông nhất và vẽ lại ô (3). Nếu API trả về nhiều năm, thêm cột tăng trưởng dân số 5 năm — vùng nào đang thu hút người đến?</p>
+    <div class="runner" data-lesson="g2">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_g2.py</span></div>
+      <textarea class="code" rows="12" spellcheck="false">import pandas as pd
+import matplotlib.pyplot as plt
+import pk_data
+
+dan_so = await pk_data.ssb("07459")   # thêm query khi dùng API thật
+print(dan_so.head())
+
+# Viết hàm chuan_hoa_dan_so(df) ở đây
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý</summary><div class="dbody">Cột tên vùng = cột có <code class="inline">dtype == object</code> và nhiều giá trị khác nhau nhất; cột số = cột còn lại lớn nhất về giá trị. Tỷ trọng = <code class="inline">population / population.sum()</code>. Với bản dự phòng: Viken + Oslo + Vestland ≈ 49% dân số.</div></details>
+  </div>
+</section>
+
+<!-- ========== BÀI G3 ========== -->
+<section class="lesson" id="g3">
+  <div class="eyebrow">Bài G3 / Dự án dữ liệu thật</div>
+  <h2>Dự án 3 — Nhà Nắng end-to-end: SQL → pandas → báo cáo → repo GitHub</h2>
+  <div class="goal"><b>🎯 Sau bài này bạn sẽ</b> Đóng gói toàn bộ những gì đã học thành một repo hoàn chỉnh: dữ liệu thô → SQL tổng hợp → pandas làm sạch và phân tích → Excel + biểu đồ → README, chạy lại được bằng <b>một lệnh</b>. Đây là repo bạn gửi kèm CV.</div>
+
+  <div class="note">💡 <b>Khác gì G1, G2?</b> Hai dự án trước là <i>phân tích</i>. Dự án này là <i>phần mềm nhỏ</i>: code tách thành module, có hàm, có kiểm thử, có lệnh chạy. Nhà tuyển dụng analyst không đòi bạn là lập trình viên, nhưng repo có cấu trúc là cách nhanh nhất để họ tin rằng bạn làm việc có hệ thống — và đó là thứ được hỏi ở vòng kỹ thuật.</div>
+
+  <h3>1. Cấu trúc repo — quyết định trước khi viết dòng code nào</h3>
+  <pre style="font-size:13px">nha-nang-analytics/
+├── README.md                ← câu hỏi, biểu đồ, cách chạy, kết luận
+├── requirements.txt         ← pandas, matplotlib, openpyxl
+├── run.py                   ← MỘT lệnh chạy tất cả: python run.py
+├── src/
+│   ├── clean.py             ← lam_sach(df) → (sạch, nghi_ngờ)   [D5]
+│   ├── analysis.py          ← SQL trên SQLite + chỉ số kinh doanh  [S4–S9, D6–D8]
+│   └── report.py            ← Excel + biểu đồ + README             [D8, D9]
+├── tests/
+│   └── test_clean.py        ← kiểm thử hàm làm sạch                 [M3]
+├── data/
+│   ├── raw/don_hang.csv     ← dữ liệu gốc, KHÔNG sửa tay
+│   └── processed/           ← sinh ra bởi code, có thể xoá và tạo lại
+└── output/                  ← bao_cao.xlsx, bieu_do.png (trong .gitignore)</pre>
+  <p>Trên trang này, ta tạo đúng cấu trúc đó trong hệ thống file ảo của Python, chạy được thật. Trên máy, bạn tạo thư mục y hệt (bài M5).</p>
+
+  <h3>2. Dữ liệu thô — 90 ngày, hai chi nhánh, đủ loại bẩn</h3>
+  <div class="runner" data-lesson="g3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g3_buoc1_du_lieu_tho.py</span></div>
+    <textarea class="code" rows="36" spellcheck="false">import pandas as pd
+import numpy as np
+import os
+
+os.makedirs("nha-nang-analytics/data/raw", exist_ok=True)
+os.makedirs("nha-nang-analytics/data/processed", exist_ok=True)
+os.makedirs("nha-nang-analytics/output", exist_ok=True)
+os.makedirs("nha-nang-analytics/src", exist_ok=True)
+os.makedirs("nha-nang-analytics/tests", exist_ok=True)
+
+rng = np.random.default_rng(2026)
+san_pham = pd.DataFrame({
+    "ma_sp":   ["CF01", "CF02", "TR01", "TR02", "TS01", "BM01", "BC01"],
+    "ten":     ["Cà phê sữa", "Cà phê đen", "Trà đào", "Trà đá", "Trà sữa", "Bánh mì", "Bánh croissant"],
+    "danh_muc":["đồ uống", "đồ uống", "đồ uống", "đồ uống", "đồ uống", "đồ ăn", "đồ ăn"],
+    "don_gia": [35000, 29000, 45000, 15000, 50000, 25000, 30000],
+})
+trong_so = [0.30, 0.12, 0.15, 0.10, 0.13, 0.13, 0.07]     # cà phê sữa bán chạy nhất
+
+rows, ma = [], 1000
+for ngay in pd.date_range("2026-04-01", periods=90, freq="D"):
+    for cn in ["CN1", "CN2"]:
+        n = rng.integers(14, 24) + (7 if ngay.dayofweek >= 5 else 0) + (4 if cn == "CN1" else 0)
+        if cn == "CN2" and ngay < pd.Timestamp("2026-04-10"): n = n // 2      # CN2 mới mở, tuần đầu vắng
+        for _ in range(n):
+            ma += 1; sp = san_pham.sample(1, weights=trong_so, random_state=int(rng.integers(1e9))).iloc[0]
+            gio = int(rng.choice([7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 19, 20], p=[.06,.12,.12,.09,.07,.09,.08,.09,.09,.07,.06,.06]))
+            rows.append({"ma_don": ma, "thoi_gian": f"{ngay:%d/%m/%Y} {gio:02d}:{int(rng.integers(0,60)):02d}",
+                         "ma_cn": cn, "ma_sp": sp["ma_sp"], "so_luong": int(rng.choice([1,1,1,2,2,3])),
+                         "don_gia": f"{sp['don_gia']:,}".replace(",", ".") + " đ",
+                         "kenh": rng.choice(["tại quán", "Tại quán", "giao hàng", "GRAB"], p=[.5,.1,.25,.15])})
+don = pd.DataFrame(rows)
+
+# Thêm "bẩn" có chủ đích để hàm làm sạch có việc làm
+don = pd.concat([don, don.sample(25, random_state=1)])                     # 25 dòng trùng
+don.loc[don.sample(6, random_state=2).index, "so_luong"] = [80, 150, 99, 120, 200, 75]   # số lượng bất thường
+don.loc[don.sample(10, random_state=3).index, "don_gia"] = "N/A"          # giá thiếu
+don.loc[don.sample(5, random_state=4).index, "ma_sp"] = "XX99"            # mã sai
+don = don.sample(frac=1, random_state=5)                                   # xáo trộn thứ tự
+
+don.to_csv("nha-nang-analytics/data/raw/don_hang.csv", index=False, sep=";", encoding="utf-8-sig")
+san_pham.to_csv("nha-nang-analytics/data/raw/san_pham.csv", index=False)
+print("Đã tạo data/raw/don_hang.csv:", don.shape, "và san_pham.csv:", san_pham.shape)
+print(don.head(3).to_string(index=False))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>3. Ba module trong src/ — mỗi file một việc</h3>
+  <p>Ô dưới ghi ba file vào <code class="inline">src/</code>. Đọc kỹ từng file: đây là code bạn sẽ copy nguyên vào repo thật. Chú ý mỗi hàm chỉ làm một việc và <b>không in gì</b> ngoài nhật ký — để <code class="inline">run.py</code> và <code class="inline">tests/</code> gọi lại được.</p>
+  <div class="runner" data-lesson="g3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g3_buoc2_viet_module.py</span></div>
+    <textarea class="code" rows="48" spellcheck="false">CLEAN = '''"""src/clean.py — làm sạch đơn hàng Nhà Nắng (bài D5)."""
+import pandas as pd
+
+KENH_MAP = {"tại quán": "tại quán", "giao hàng": "giao hàng", "grab": "giao hàng"}
+
+def doc_don_hang(path):
+    return pd.read_csv(path, sep=";", encoding="utf-8-sig")
+
+def lam_sach(df, nguong_so_luong=50):
+    """Trả về (sach, nghi_ngo, nhat_ky). Không sửa df gốc."""
+    df = df.copy(); vao = len(df)
+    df["thoi_gian"] = pd.to_datetime(df["thoi_gian"], format="%d/%m/%Y %H:%M", errors="coerce")
+    df["don_gia"]   = pd.to_numeric(df["don_gia"].astype(str).str.replace(".", "", regex=False)
+                                                   .str.replace("đ", "", regex=False).str.strip(), errors="coerce")
+    df["so_luong"]  = pd.to_numeric(df["so_luong"], errors="coerce")
+    df["kenh"]      = df["kenh"].str.strip().str.lower().map(KENH_MAP)
+    df = df.drop_duplicates(subset=["ma_don"])
+    bo_trung = vao - len(df)
+    mask = df["don_gia"].isna() | df["so_luong"].isna() | df["thoi_gian"].isna() | (df["so_luong"] > nguong_so_luong)
+    nghi_ngo = df[mask].copy()
+    nghi_ngo["ly_do"] = "thiếu/sai dữ liệu"
+    nghi_ngo.loc[nghi_ngo["so_luong"] > nguong_so_luong, "ly_do"] = "số lượng bất thường"
+    sach = df[~mask].copy()
+    sach["thanh_tien"] = sach["so_luong"] * sach["don_gia"]
+    sach["ngay"] = sach["thoi_gian"].dt.normalize()
+    nhat_ky = f"vào {vao} — bỏ {bo_trung} trùng — tách {len(nghi_ngo)} nghi ngờ — ra {len(sach)}"
+    return sach, nghi_ngo, nhat_ky
+'''
+
+ANALYSIS = '''"""src/analysis.py — tổng hợp bằng SQL (SQLite) rồi tính chỉ số bằng pandas (track SQL + D6–D8)."""
+import sqlite3
+import pandas as pd
+
+def nap_sqlite(sach, san_pham):
+    con = sqlite3.connect(":memory:")
+    sach.assign(ngay=sach["ngay"].dt.strftime("%Y-%m-%d")).to_sql("don_hang", con, index=False)
+    san_pham.to_sql("san_pham", con, index=False)
+    return con
+
+SQL_SAN_PHAM = """
+SELECT sp.ten, sp.danh_muc, SUM(dh.so_luong) AS so_luong, SUM(dh.thanh_tien) AS doanh_thu,
+       ROUND(100.0 * SUM(dh.thanh_tien) / (SELECT SUM(thanh_tien) FROM don_hang), 1) AS ty_trong_pct
+FROM don_hang dh JOIN san_pham sp ON dh.ma_sp = sp.ma_sp
+GROUP BY sp.ten, sp.danh_muc ORDER BY doanh_thu DESC"""
+
+SQL_NGAY_CN = """
+SELECT ngay, ma_cn, SUM(thanh_tien) AS doanh_thu, COUNT(*) AS so_don
+FROM don_hang GROUP BY ngay, ma_cn ORDER BY ngay"""
+
+SQL_GIO = """
+SELECT CAST(strftime('%H', thoi_gian) AS INTEGER) AS gio, SUM(thanh_tien) AS doanh_thu
+FROM don_hang GROUP BY gio ORDER BY gio"""
+
+def phan_tich(sach, san_pham):
+    con = nap_sqlite(sach, san_pham)
+    sp   = pd.read_sql(SQL_SAN_PHAM, con)
+    ngay = pd.read_sql(SQL_NGAY_CN, con, parse_dates=["ngay"])
+    gio  = pd.read_sql(SQL_GIO, con)
+    con.close()
+    # Time series bằng pandas (D7): tuần theo chi nhánh, trung bình trượt 7 ngày
+    tuan = ngay.pivot(index="ngay", columns="ma_cn", values="doanh_thu").fillna(0).resample("W").sum()
+    tuan_pct = (tuan.pct_change() * 100).round(1)
+    tong_ngay = ngay.groupby("ngay")["doanh_thu"].sum()
+    truot7 = tong_ngay.rolling(7).mean()
+    kpi = {
+        "tong_doanh_thu": float(sach["thanh_tien"].sum()),
+        "so_don": int(len(sach)),
+        "gia_tri_don_tb": float(sach["thanh_tien"].mean()),
+        "ty_trong_giao_hang_pct": float((sach["kenh"] == "giao hàng").mean() * 100),
+        "gio_cao_diem": int(gio.loc[gio["doanh_thu"].idxmax(), "gio"]),
+        "sp_dan_dau": sp.iloc[0]["ten"],
+    }
+    return {"san_pham": sp, "ngay": ngay, "gio": gio, "tuan": tuan, "tuan_pct": tuan_pct,
+            "tong_ngay": tong_ngay, "truot7": truot7, "kpi": kpi}
+'''
+
+REPORT = '''"""src/report.py — xuất Excel, biểu đồ, README (bài D8, D9)."""
+import pandas as pd
+import matplotlib
+import matplotlib.pyplot as plt
+
+def xuat_excel(kq, nghi_ngo, path):
+    with pd.ExcelWriter(path) as w:
+        pd.DataFrame([kq["kpi"]]).T.rename(columns={0: "gia_tri"}).to_excel(w, sheet_name="KPI")
+        kq["san_pham"].to_excel(w, sheet_name="Sản phẩm", index=False)
+        kq["tuan"].to_excel(w, sheet_name="Tuần theo CN")
+        nghi_ngo.to_excel(w, sheet_name="Nghi ngờ", index=False)
+
+def ve_bieu_do(kq, path):
+    fig, axs = plt.subplots(2, 2, figsize=(12, 8))
+    ax = axs[0, 0]; ax.plot(kq["tong_ngay"].index, kq["tong_ngay"] / 1e6, alpha=0.35, label="Theo ngày")
+    ax.plot(kq["truot7"].index, kq["truot7"] / 1e6, linewidth=2, label="Trung bình 7 ngày")
+    ax.set_title("Doanh thu tăng đều sau khi chi nhánh 2 ổn định"); ax.set_ylabel("Triệu đồng"); ax.legend(); ax.grid(alpha=0.3)
+    ax = axs[0, 1]; sp = kq["san_pham"].sort_values("doanh_thu")
+    thanh = ax.barh(sp["ten"], sp["doanh_thu"] / 1e6); thanh[-1].set_color("#E45756")
+    ax.set_title(f"{kq['kpi']['sp_dan_dau']} chiếm {sp.iloc[-1]['ty_trong_pct']:.0f}% doanh thu"); ax.set_xlabel("Triệu đồng"); ax.grid(axis="x", alpha=0.3)
+    ax = axs[1, 0]
+    for c in kq["tuan"].columns: ax.plot(kq["tuan"].index, kq["tuan"][c] / 1e6, marker="o", label=c)
+    ax.set_title("Tuần theo chi nhánh"); ax.set_ylabel("Triệu đồng"); ax.legend(); ax.grid(alpha=0.3)
+    ax = axs[1, 1]; ax.bar(kq["gio"]["gio"], kq["gio"]["doanh_thu"] / 1e6, color="#72B7B2")
+    ax.set_title(f"Cao điểm {kq['kpi']['gio_cao_diem']}h — ca sáng quyết định doanh thu"); ax.set_xlabel("Giờ"); ax.set_ylabel("Triệu đồng"); ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout(); fig.savefig(path, dpi=150, bbox_inches="tight")
+    return fig
+
+def viet_readme(kq, nhat_ky, path):
+    k = kq["kpi"]
+    md = f"""# Nhà Nắng Coffee — phân tích 90 ngày, 2 chi nhánh
+
+![Tổng quan](output/bieu_do.png)
+
+## Câu hỏi
+Chi nhánh 2 (mở tháng 4/2026) đã bắt kịp chi nhánh 1 chưa, sản phẩm nào gánh doanh thu, và giờ nào cần thêm nhân viên?
+
+## Kết luận
+1. Tổng doanh thu **{k['tong_doanh_thu']/1e6:.1f} triệu** từ {k['so_don']:,} đơn hợp lệ; giá trị đơn trung bình {k['gia_tri_don_tb']:,.0f} đ.
+2. **{k['sp_dan_dau']}** dẫn đầu; giao hàng chiếm {k['ty_trong_giao_hang_pct']:.0f}% số đơn.
+3. Cao điểm **{k['gio_cao_diem']}h** — nên bố trí thêm nhân viên ca sáng.
+
+## Chất lượng dữ liệu
+Nhật ký làm sạch: {nhat_ky}. Dòng bị tách được lưu ở sheet "Nghi ngờ" để đối chiếu với POS.
+
+## Cách chạy
+```
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\\\\Scripts\\\\activate
+pip install -r requirements.txt
+python run.py          # → output/bao_cao.xlsx, output/bieu_do.png, README.md
+pytest                 # kiểm thử hàm làm sạch
+```
+"""
+    with open(path, "w", encoding="utf-8") as f: f.write(md)
+    return md
+'''
+
+RUN = '''"""run.py — chạy toàn bộ pipeline bằng một lệnh."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pandas as pd
+from src.clean import doc_don_hang, lam_sach
+from src.analysis import phan_tich
+from src.report import xuat_excel, ve_bieu_do, viet_readme
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+def p(*a): return os.path.join(BASE, *a)
+
+def main():
+    don = doc_don_hang(p("data", "raw", "don_hang.csv"))
+    san_pham = pd.read_csv(p("data", "raw", "san_pham.csv"))
+    sach, nghi_ngo, nhat_ky = lam_sach(don)
+    print("Làm sạch:", nhat_ky)
+    sach.to_csv(p("data", "processed", "don_hang_sach.csv"), index=False)
+    kq = phan_tich(sach, san_pham)
+    xuat_excel(kq, nghi_ngo, p("output", "bao_cao.xlsx"))
+    ve_bieu_do(kq, p("output", "bieu_do.png"))
+    viet_readme(kq, nhat_ky, p("README.md"))
+    print("Xong: output/bao_cao.xlsx, output/bieu_do.png, README.md")
+    return kq
+
+if __name__ == "__main__":
+    main()
+'''
+
+TEST = '''"""tests/test_clean.py — chạy bằng: pytest"""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import pandas as pd
+from src.clean import lam_sach
+
+def _mau():
+    return pd.DataFrame({
+        "ma_don": [1, 1, 2, 3, 4], "thoi_gian": ["01/04/2026 08:00"] * 5, "ma_cn": ["CN1"] * 5,
+        "ma_sp": ["CF01"] * 5, "so_luong": [1, 1, 2, 999, 1],
+        "don_gia": ["35.000 đ", "35.000 đ", "N/A", "35.000 đ", "35.000 đ"], "kenh": ["GRAB", "GRAB", "tại quán", "Tại quán", "giao hàng"],
+    })
+
+def test_bo_trung():
+    sach, nghi_ngo, _ = lam_sach(_mau())
+    assert len(sach) + len(nghi_ngo) == 4          # 5 dòng, 1 trùng
+
+def test_tach_nghi_ngo():
+    sach, nghi_ngo, _ = lam_sach(_mau())
+    assert set(nghi_ngo["ma_don"]) == {2, 3}       # giá N/A và số lượng 999
+    assert (sach["so_luong"] <= 50).all()
+
+def test_kenh_chuan_hoa():
+    sach, _, _ = lam_sach(_mau())
+    assert set(sach["kenh"]) <= {"tại quán", "giao hàng"}
+
+def test_khong_sua_df_goc():
+    df = _mau(); lam_sach(df)
+    assert not pd.api.types.is_numeric_dtype(df["don_gia"])   # df gốc vẫn là chuỗi
+'''
+
+files = {"src/__init__.py": "", "src/clean.py": CLEAN, "src/analysis.py": ANALYSIS, "src/report.py": REPORT,
+         "run.py": RUN, "tests/test_clean.py": TEST,
+         "requirements.txt": "pandas>=2.0\nmatplotlib>=3.5\nopenpyxl>=3.1\npytest>=7\n",
+         ".gitignore": "output/\ndata/processed/\n.venv/\n__pycache__/\n*.xlsx\n.pytest_cache/\n"}
+for ten, noi_dung in files.items():
+    with open(f"nha-nang-analytics/{ten}", "w", encoding="utf-8") as f:
+        f.write(noi_dung)
+    print(f"✔ {ten:22s} {len(noi_dung.splitlines()):3d} dòng")</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>4. Một lệnh chạy tất cả — và chạy kiểm thử</h3>
+  <div class="runner" data-lesson="g3">
+    <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">g3_buoc3_run_va_test.py</span></div>
+    <textarea class="code" rows="26" spellcheck="false">import sys, os, importlib
+import pandas as pd
+import matplotlib.pyplot as plt
+import openpyxl
+
+# Trên máy thật: python run.py. Ở đây ta nạp run.py như module và gọi main()
+sys.path.insert(0, "nha-nang-analytics")
+for m in ["src.clean", "src.analysis", "src.report", "run"]:
+    if m in sys.modules: importlib.reload(sys.modules[m])
+import run
+kq = run.main()
+print()
+print("KPI:"); [print(f"  {k:24s} {v}") for k, v in kq["kpi"].items()]
+print()
+print("Top sản phẩm (SQL):"); print(kq["san_pham"].head(4).to_string(index=False))
+plt.show()                                   # hiện lại hình đã lưu
+
+# Chạy kiểm thử thủ công (trên máy: pytest)
+print("\nKiểm thử:")
+import tests.test_clean as t
+for ten in [f for f in dir(t) if f.startswith("test_")]:
+    try: getattr(t, ten)(); print("  ✔", ten)
+    except AssertionError as e: print("  ✘", ten, e)
+
+print("\nREADME.md 12 dòng đầu:")
+print("\n".join(open("nha-nang-analytics/README.md", encoding="utf-8").read().splitlines()[:12]))</textarea>
+    <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+    <pre class="out" aria-live="polite"></pre>
+  </div>
+
+  <h3>5. Đưa lên GitHub — đúng 8 lệnh (bài M4)</h3>
+  <pre style="font-size:13px">cd nha-nang-analytics
+git init
+git add .
+git commit -m "Pipeline phân tích Nhà Nắng: làm sạch, SQL, báo cáo, kiểm thử"
+# Tạo repo trống trên github.com (KHÔNG tick "Add README"), rồi:
+git remote add origin https://github.com/&lt;tên-bạn&gt;/nha-nang-analytics.git
+git branch -M main
+git push -u origin main
+# Sau đó: chạy python run.py, commit thêm output/bieu_do.png (bỏ dòng "output/" khỏi .gitignore
+# HOẶC copy ảnh lên thư mục gốc) để README hiện biểu đồ.</pre>
+
+  <details class="think"><summary>🧭 Câu hỏi phỏng vấn mà repo này trả lời sẵn — bấm để xem</summary><div class="dbody"><table class="cmp">
+  <tr><th>Câu hỏi họ hay hỏi</th><th>Bằng chứng trong repo</th></tr>
+  <tr><td>"Bạn đảm bảo dữ liệu đúng bằng cách nào?"</td><td><code>clean.py</code> với nhật ký + sheet Nghi ngờ + <code>tests/test_clean.py</code></td></tr>
+  <tr><td>"Vì sao dùng SQL ở đây mà không pandas?"</td><td><code>analysis.py</code>: tổng hợp bằng SQL (giống cách làm với database thật), time series bằng pandas — mỗi công cụ đúng chỗ mạnh</td></tr>
+  <tr><td>"Người khác chạy lại được không?"</td><td><code>requirements.txt</code>, <code>run.py</code>, mục "Cách chạy" trong README, <code>.gitignore</code> đúng</td></tr>
+  <tr><td>"Kết luận nào có thể hành động?"</td><td>README: giờ cao điểm → xếp ca; tỷ trọng giao hàng → chính sách ship</td></tr>
+  <tr><td>"Nếu dữ liệu tăng 100 lần?"</td><td>SQL trên SQLite thay bằng PostgreSQL chỉ đổi <code>connect()</code>; pandas phần sau không đổi</td></tr>
+  </table><p class="think-key">🔑 <b>Chốt tư duy:</b> ba repo G1 + G2 + G3 trên GitHub, mỗi cái có ảnh ở đầu README, là <b>portfolio đủ</b> cho vị trí Data/Business Analyst cấp đầu. Không cần 10 dự án; cần 3 dự án mà bạn kể được từng quyết định.</p></div></details>
+
+  <div class="exercise">
+    <span class="ex-label">Bài tập G3</span>
+    <p>Thêm vào pipeline một phân tích <b>khách hàng</b>: dữ liệu thô hiện chưa có mã khách — hãy thêm cột <code class="inline">ma_kh</code> vào bước tạo dữ liệu (khoảng 200 khách, một số quay lại nhiều lần), rồi viết <code class="inline">SQL_KHACH</code> trong <code class="inline">analysis.py</code> dùng <b>window function</b> (bài S9) để xếp hạng khách theo doanh thu trong từng chi nhánh, thêm sheet "Khách hàng" vào Excel và một test mới. Sau đó chạy lại <code class="inline">run.main()</code>.</p>
+    <div class="runner" data-lesson="g3">
+      <div class="runner-bar"><div class="dots"><span></span><span></span><span></span></div><span class="runner-title">bai_tap_g3.py</span></div>
+      <textarea class="code" rows="10" spellcheck="false">import sys, importlib
+import pandas as pd
+sys.path.insert(0, "nha-nang-analytics")
+
+# 1) Sửa file src/analysis.py: đọc, thêm SQL_KHACH, ghi lại (dùng open(...).read() / write())
+# 2) importlib.reload(sys.modules["src.analysis"]) rồi chạy lại
+</textarea>
+      <div class="runner-actions"><button class="btn btn-run">▶ Chạy</button><button class="btn btn-reset">↺ Làm lại</button><span class="kbd-hint">Ctrl + Enter</span></div>
+      <pre class="out" aria-live="polite"></pre>
+    </div>
+    <details><summary>Gợi ý SQL</summary><div class="dbody"><pre>SELECT ma_cn, ma_kh, SUM(thanh_tien) AS doanh_thu, COUNT(*) AS so_don,
+       RANK() OVER (PARTITION BY ma_cn ORDER BY SUM(thanh_tien) DESC) AS hang
+FROM don_hang GROUP BY ma_cn, ma_kh
+ORDER BY ma_cn, hang</pre></div></details>
+  </div>
+</section>
+
+
+
+
+
+
 <div class="lesson-nav" id="lessonNav">
   <button class="btn-nav" id="btnPrev">← Bài trước</button>
   <button class="btn-nav primary" id="btnNext">Bài tiếp theo →</button>
@@ -6784,7 +9436,7 @@ print("\nTổng doanh thu toàn quán:", bc["doanh_thu"].sum(), "đ")</pre></div
 
 <script>
 /* ================= Điều hướng bài học ================= */
-const LESSONS = ["l0","dx0","l1","l2","l3","l4","l5","p1","q1","l6","l7","l8","l9","p2","q2","l10","l11","l12","l13","l14","l15","p3","q3","l16","l17","l18","l19","l20","l21","p4","q4","l22","e1","e2","e3","e4","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","ps","qs","m1","m2","m3","m4","m5","qm","d1","d2","d3","qd"];
+const LESSONS = ["l0","dx0","l1","l2","l3","l4","l5","p1","q1","l6","l7","l8","l9","p2","q2","l10","l11","l12","l13","l14","l15","p3","q3","l16","l17","l18","l19","l20","l21","p4","q4","l22","e1","e2","e3","e4","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","ps","qs","m1","m2","m3","m4","m5","qm","d1","d2","d3","qd","d4","d5","d6","d7","d8","d9","d10","g0","g1","g2","g3"];
 let current = "l0";
 
 const store = (() => {           // localStorage an toàn (fallback bộ nhớ tạm)
@@ -6874,6 +9526,8 @@ def _input(prompt=""):
     return "" if r is None else str(r)
 builtins.input = _input
 `);
+        // Thư viện pk_data (World Bank / SSB) — ghi vào hệ thống file của Pyodide để user code có thể import
+        try{ pyodide.FS.writeFile("/home/pyodide/pk_data.py", PK_DATA_PY); }catch(e){ console.warn("pk_data:", e); }
         statusEl.classList.add("ready");
         statusText.textContent = "Python đã sẵn sàng";
         setTimeout(()=>statusEl.classList.remove("show"), 2500);
@@ -6884,6 +9538,221 @@ builtins.input = _input
     document.head.appendChild(s);
   });
   return pyodideLoading;
+}
+
+/* ===== pk_data: thư viện nạp dữ liệu thật (World Bank, SSB) cho các bài G0–G3 ===== */
+const PK_DATA_PY = `"""
+pk_data — thư viện nạp dữ liệu thật cho PyKhởiĐầu (World Bank, SSB Na Uy).
+Chạy được cả trên trình duyệt (Pyodide) lẫn máy thật (cần pip install requests).
+Mọi hàm trả về DataFrame dạng DÀI và có dữ liệu dự phòng khi API không truy cập được.
+"""
+import json, io
+
+_FALLBACK_WB = {
+    "NY.GDP.PCAP.CD": {   # GDP/người, USD hiện hành (xấp xỉ)
+        "VNM": [1684,1953,2190,2370,2560,2582,2720,2958,3202,3398,3586,3694,4164,4347],
+        "NOR": [87694,100600,101524,102913,97019,74356,70461,75497,82268,75720,67390,89154,106149,87962],
+        "DNK": [58041,61754,58507,61191,62549,53255,54664,57610,61597,59593,61063,68008,67790,68454],
+        "FIN": [46460,51082,47710,49878,50327,42802,43814,46412,50013,48712,49170,53655,50537,52926],
+        "SWE": [52869,60755,58038,61127,60020,51545,51965,53792,54589,51939,52838,61029,56424,55521],
+    },
+    "NY.GDP.MKTP.KD.ZG": {   # tăng trưởng GDP thực, % (xấp xỉ)
+        "VNM": [6.4,6.4,5.5,5.6,6.4,7.0,6.7,6.9,7.5,7.4,2.9,2.6,8.0,5.0],
+        "NOR": [0.7,1.0,2.7,1.0,2.0,1.9,1.1,2.5,0.8,1.1,-1.3,3.9,3.0,0.5],
+        "DNK": [1.9,1.3,0.2,0.9,1.6,2.3,3.2,2.8,2.0,1.5,-2.4,6.8,2.7,1.9],
+        "FIN": [3.2,2.5,-1.4,-0.9,-0.4,0.5,2.8,3.2,1.1,1.2,-2.4,2.8,1.3,-1.0],
+        "SWE": [6.0,3.2,-0.6,1.2,2.7,4.5,2.1,2.6,2.0,2.0,-2.2,6.1,2.7,-0.2],
+    },
+    "SL.UEM.TOTL.ZS": {   # thất nghiệp, % lực lượng lao động (ILO, xấp xỉ)
+        "VNM": [1.1,1.0,1.0,1.3,1.3,1.9,1.9,1.9,1.2,2.0,2.4,2.2,1.5,1.6],
+        "NOR": [3.6,3.3,3.2,3.5,3.5,4.4,4.7,4.2,3.8,3.7,4.6,4.4,3.2,3.6],
+        "DNK": [7.5,7.6,7.5,7.0,6.6,6.2,6.2,5.8,5.1,5.0,5.6,5.1,4.5,5.1],
+        "FIN": [8.4,7.8,7.7,8.2,8.7,9.4,8.8,8.6,7.4,6.7,7.8,7.7,6.8,7.2],
+        "SWE": [8.6,7.8,8.0,8.0,7.9,7.4,7.0,6.7,6.4,6.8,8.3,8.8,7.5,7.7],
+    },
+}
+_FALLBACK_YEARS = list(range(2010, 2024))
+_TEN_NUOC = {"VNM": "Viet Nam", "NOR": "Norway", "DNK": "Denmark", "FIN": "Finland", "SWE": "Sweden",
+             "ISL": "Iceland", "THA": "Thailand", "IDN": "Indonesia", "CHN": "China", "USA": "United States"}
+INDICATORS = {
+    "NY.GDP.PCAP.CD": "GDP per capita (current US$)",
+    "NY.GDP.MKTP.KD.ZG": "GDP growth (annual %)",
+    "SL.UEM.TOTL.ZS": "Unemployment, total (% of labor force)",
+    "FP.CPI.TOTL.ZG": "Inflation, consumer prices (annual %)",
+    "SP.POP.TOTL": "Population, total",
+    "NE.EXP.GNFS.ZS": "Exports of goods and services (% of GDP)",
+    "SE.XPD.TOTL.GD.ZS": "Government expenditure on education (% of GDP)",
+}
+
+_FALLBACK_SSB = {
+    "03013": """year;cpi_2015_100
+2010;92.1
+2011;93.3
+2012;93.9
+2013;95.9
+2014;97.9
+2015;100.0
+2016;103.6
+2017;105.5
+2018;108.4
+2019;110.8
+2020;112.2
+2021;116.1
+2022;122.8
+2023;129.5
+""",
+    "07459": """fylke;population_2023
+Oslo;709037
+Viken;1310215
+Innlandet;375036
+Vestfold og Telemark;428092
+Agder;316500
+Rogaland;497103
+Vestland;649540
+Møre og Romsdal;270139
+Trøndelag;482470
+Nordland;243005
+Troms og Finnmark;244000
+""",
+}
+
+_last_source = None
+
+def _in_browser():
+    try:
+        import pyodide  # noqa
+        return True
+    except Exception:
+        return False
+
+def _get_text(url):
+    if _in_browser():
+        from pyodide.http import open_url
+        return open_url(url).read()
+    import requests
+    r = requests.get(url, timeout=30); r.raise_for_status()
+    return r.text
+
+def nguon():
+    """Cho biết lần gọi gần nhất lấy dữ liệu từ đâu: 'API' hay 'dự phòng'."""
+    return _last_source
+
+def world_bank(indicator="NY.GDP.PCAP.CD", countries=("VNM", "NOR", "DNK", "FIN", "SWE"),
+               start=2010, end=2023, fallback=True):
+    """Tải chỉ số World Bank → DataFrame dài: country, iso3, year, value.
+    indicator: mã chỉ số (xem pk_data.INDICATORS). countries: mã ISO3."""
+    import pandas as pd
+    global _last_source
+    codes = ";".join(countries)
+    url = (f"https://api.worldbank.org/v2/country/{codes}/indicator/{indicator}"
+           f"?format=json&date={start}:{end}&per_page=2000")
+    try:
+        data = json.loads(_get_text(url))
+        rows = data[1] or []
+        df = pd.DataFrame({
+            "country": [r["country"]["value"] for r in rows],
+            "iso3":    [r["countryiso3code"] for r in rows],
+            "year":    [int(r["date"]) for r in rows],
+            "value":   [r["value"] for r in rows],
+        })
+        _last_source = "API"
+    except Exception as e:
+        if not fallback or indicator not in _FALLBACK_WB:
+            raise RuntimeError(f"Không tải được World Bank API ({e}) và không có dữ liệu dự phòng cho {indicator}")
+        rows = []
+        for iso in countries:
+            vals = _FALLBACK_WB[indicator].get(iso)
+            if vals is None:
+                continue
+            for y, v in zip(_FALLBACK_YEARS, vals):
+                if start <= y <= end:
+                    rows.append({"country": _TEN_NUOC.get(iso, iso), "iso3": iso, "year": y, "value": v})
+        df = pd.DataFrame(rows)
+        _last_source = "dự phòng (xấp xỉ, 2010–2023)"
+        print(f"[pk_data] Không truy cập được API World Bank → dùng dữ liệu dự phòng xấp xỉ. Lý do: {type(e).__name__}")
+    df = df.dropna(subset=["value"]).sort_values(["iso3", "year"]).reset_index(drop=True)
+    df["indicator"] = indicator
+    return df
+
+async def ssb(table_id, query=None, fallback=True):
+    """Tải bảng từ SSB (Statistisk sentralbyrå, Na Uy) → DataFrame.
+    Trên trình duyệt phải gọi bằng:  df = await pk_data.ssb("03013", query)
+    query: dict theo chuẩn PxWeb API; None = lấy toàn bộ bảng (có thể rất lớn)."""
+    import pandas as pd
+    global _last_source
+    url = f"https://data.ssb.no/api/v0/en/table/{table_id}"
+    body = {"query": query or [], "response": {"format": "csv3"}}
+    try:
+        if _in_browser():
+            from pyodide.http import pyfetch
+            resp = await pyfetch(url, method="POST", body=json.dumps(body),
+                                 headers={"Content-Type": "application/json"})
+            if resp.status != 200:
+                raise RuntimeError(f"HTTP {resp.status}")
+            text = await resp.string()
+        else:
+            import requests
+            r = requests.post(url, json=body, timeout=60); r.raise_for_status()
+            text = r.text
+        df = pd.read_csv(io.StringIO(text), sep=";")
+        _last_source = "API"
+        return df
+    except Exception as e:
+        if not fallback or table_id not in _FALLBACK_SSB:
+            raise RuntimeError(f"Không tải được SSB API ({e}) và không có dữ liệu dự phòng cho bảng {table_id}")
+        _last_source = "dự phòng (xấp xỉ)"
+        print(f"[pk_data] Không truy cập được API SSB → dùng dữ liệu dự phòng xấp xỉ. Lý do: {type(e).__name__}")
+        return pd.read_csv(io.StringIO(_FALLBACK_SSB[table_id]), sep=";")
+
+def kiem_tra():
+    """Kiểm tra nhanh có gọi được API World Bank không."""
+    try:
+        t = _get_text("https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.TOTL?format=json&date=2023&per_page=1")
+        print("World Bank API: OK —", json.loads(t)[1][0]["value"], "dân số Việt Nam 2023")
+    except Exception as e:
+        print("World Bank API: KHÔNG truy cập được —", type(e).__name__, "→ các hàm sẽ dùng dữ liệu dự phòng")
+`;
+
+/* ===== Biểu đồ matplotlib: hiển thị dưới ô kết quả ===== */
+let pkCurrentOut = null;
+window._pkEmitFig = function(b64){
+  if(!pkCurrentOut) return;
+  const img = document.createElement("img");
+  img.className = "pkfig"; img.alt = "Biểu đồ"; img.src = "data:image/png;base64," + b64;
+  pkCurrentOut.append(img);
+};
+const PK_MPL_SETUP = `
+import matplotlib
+matplotlib.use("AGG")
+import matplotlib.pyplot as _plt, io as _io, base64 as _b64
+from js import window as _win
+def _pk_flush_figs():
+    for _n in _plt.get_fignums():
+        _f = _plt.figure(_n)
+        _buf = _io.BytesIO()
+        _f.savefig(_buf, format="png", dpi=110, bbox_inches="tight")
+        _buf.seek(0)
+        _win._pkEmitFig(_b64.b64encode(_buf.read()).decode())
+    _plt.close("all")
+def _pk_show(*a, **k):
+    _pk_flush_figs()
+_plt.show = _pk_show
+`;
+async function pkPrepareMatplotlib(py, code){
+  if(!/matplotlib|\bplt\b|\.plot\(/.test(code)) return false;
+  try{ await py.loadPackage(["matplotlib"]); }catch(e){}
+  try{ await py.runPythonAsync(PK_MPL_SETUP); return true; }catch(e){ return false; }
+}
+async function pkPreload(btn){
+  const st = btn.parentElement.querySelector(".pl-status");
+  btn.disabled = true;
+  try{
+    const py = await loadPyodideOnce();
+    st.textContent = "Đang tải pandas + matplotlib… (10–30 giây, chỉ lần đầu)";
+    await py.loadPackage(["pandas","matplotlib"]);
+    st.textContent = "✅ Đã tải xong — các bài Pandas và biểu đồ sẽ chạy ngay lập tức.";
+    btn.textContent = "✓ Đã sẵn sàng";
+  }catch(e){ st.textContent = "Không tải được thư viện — kiểm tra mạng rồi thử lại."; btn.disabled = false; }
 }
 
 async function runCode(runner){
@@ -6899,13 +9768,17 @@ async function runCode(runner){
       out.innerHTML = '<span class="sysmsg">Đang tải thư viện (lần đầu có thể mất 10-20 giây)...</span>';
       try{ await py.loadPackagesFromImports(ta.value); }catch(e){}
     }
+    if(/\bpk_data\b/.test(ta.value)){ try{ await py.loadPackage(["pandas"]); }catch(e){} }   // pk_data cần pandas
+    const usesMpl = await pkPrepareMatplotlib(py, ta.value);
     out.textContent = "";
+    pkCurrentOut = out;
     py.setStdout({batched: t => { out.append(t + "\n"); }});
     py.setStderr({batched: t => {
       const s = document.createElement("span"); s.className="err"; s.textContent = t + "\n"; out.append(s);
     }});
     await py.runPythonAsync(ta.value);
-    if(out.textContent.trim()==="") out.innerHTML = '<span class="sysmsg">(Chạy xong — chương trình không in gì ra)</span>';
+    if(usesMpl){ try{ await py.runPythonAsync("_pk_flush_figs()"); }catch(e){} }   // vẽ nốt hình chưa gọi plt.show()
+    if(out.textContent.trim()==="" && !out.querySelector("img")) out.innerHTML = '<span class="sysmsg">(Chạy xong — chương trình không in gì ra)</span>';
     markDone(runner.dataset.lesson);
   }catch(err){
     // Rút gọn traceback cho dễ đọc
@@ -7027,15 +9900,51 @@ async function runSqlCode(runner){
   }
 }
 
+/* ===== Tự lưu code người học (localStorage) ===== */
+const pkSaveTimers = new Map();
+function pkRunnerKey(runner, idx){
+  const title = (runner.querySelector(".runner-title")?.textContent || "").trim().replace(/\s+/g,"_");
+  return "code_" + (runner.dataset.lesson || "x") + "_" + idx + "_" + title;
+}
+function pkMarkSaved(runner, state){          // state: "saved" | "restored" | ""
+  let tag = runner.querySelector(".savetag");
+  if(!tag){ tag = document.createElement("span"); tag.className = "savetag"; runner.querySelector(".runner-actions").append(tag); }
+  tag.textContent = state==="saved" ? "💾 đã lưu" : state==="restored" ? "💾 đã khôi phục bài bạn gõ" : "";
+}
+function pkClearAllSaved(){
+  if(!confirm("Xoá toàn bộ code bạn đã gõ ở mọi bài và trả về mặc định?")) return;
+  const keys = [];
+  try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.startsWith("code_")) keys.push(k); } }catch(e){}
+  keys.forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
+  document.querySelectorAll(".runner").forEach(r => { const ta = r.querySelector("textarea.code"); ta.value = ta.dataset.initial; pkMarkSaved(r,""); });
+  alert("Đã xoá " + keys.length + " bài đã lưu.");
+}
+
 /* Gắn sự kiện cho mọi runner */
+const pkIdxByLesson = {};
 document.querySelectorAll(".runner").forEach(runner => {
   const ta = runner.querySelector("textarea.code");
   ta.dataset.initial = ta.value;                      // lưu code gốc để "Làm lại"
+  const lid = runner.dataset.lesson || "x";
+  pkIdxByLesson[lid] = (pkIdxByLesson[lid] || 0) + 1;
+  const key = pkRunnerKey(runner, pkIdxByLesson[lid]);
+  ta.dataset.savekey = key;
+  const saved = store.get(key);                        // khôi phục code đã gõ lần trước
+  if(saved !== null && saved !== ta.dataset.initial){ ta.value = saved; pkMarkSaved(runner, "restored"); }
   ta.rows = Math.max(ta.rows, ta.value.split("\n").length);
+  ta.addEventListener("input", () => {
+    clearTimeout(pkSaveTimers.get(key));
+    pkSaveTimers.set(key, setTimeout(() => {
+      if(ta.value === ta.dataset.initial){ try{ localStorage.removeItem(key); }catch(e){} pkMarkSaved(runner,""); }
+      else { store.set(key, ta.value); pkMarkSaved(runner, "saved"); }
+    }, 600));
+  });
   const go = runner.classList.contains("sqlrun") ? runSqlCode : runCode;
   runner.querySelector(".btn-run").addEventListener("click", ()=>go(runner));
   runner.querySelector(".btn-reset").addEventListener("click", ()=>{
     ta.value = ta.dataset.initial;
+    try{ localStorage.removeItem(key); }catch(e){}
+    pkMarkSaved(runner, "");
     runner.querySelector(".out").textContent = "";
   });
   ta.addEventListener("keydown", e => {
