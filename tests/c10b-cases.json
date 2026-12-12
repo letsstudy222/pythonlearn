@@ -1,0 +1,18 @@
+{
+  "code_api3_c10b_retry_plan.py": {
+    "code": "statuses = [429, 503, 200]\nfor attempt, status in enumerate(statuses, 1):\n    print(\"attempt\", attempt, \"status\", status)\n    if status == 200:\n        print(\"done\")\n        break\n    if status not in (429, 502, 503, 504) or attempt == 3:\n        print(\"stop\")\n        break\n    print(\"wait\", 0.5 * 2 ** (attempt - 1))",
+    "expected": "attempt 1 status 429\nwait 0.5\nattempt 2 status 503\nwait 1.0\nattempt 3 status 200\ndone\n"
+  },
+  "code_api3_c10b_retry_budget.py": {
+    "code": "def delay(attempt, retry_after, jitter=0):\n    planned = 0.5 * 2 ** (attempt - 1) + jitter\n    wait = max(planned, retry_after)\n    return wait if wait <= 8 else None\n\nfor header in [0, 2, 9]:\n    print(header, delay(1, header))",
+    "expected": "0 0.5\n2 2\n9 None\n"
+  },
+  "code_api4_c10b_dedupe.py": {
+    "code": "state = {}\nfor id, price in [(\"001\", 40000), (\"002\", 30000), (\"001\", 40000), (\"001\", 50000)]:\n    if id not in state:\n        state[id] = price\n        print(id, \"insert\")\n    elif state[id] == price:\n        print(id, \"duplicate\")\n    else:\n        print(id, \"conflict\")\nprint(sum(state.values()))",
+    "expected": "001 insert\n002 insert\n001 duplicate\n001 conflict\n70000\n"
+  },
+  "code_api4_c10b_transaction.py": {
+    "code": "import sqlite3\nfrom contextlib import closing\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    db.execute(\"CREATE TABLE orders (id TEXT PRIMARY KEY)\")\n    with db:\n        db.execute(\"INSERT INTO orders VALUES (?)\", (\"001\",))\n    try:\n        with db:\n            db.execute(\"INSERT INTO orders VALUES (?)\", (\"002\",))\n            db.execute(\"INSERT INTO orders VALUES (?)\", (\"001\",))\n    except sqlite3.IntegrityError:\n        print(\"rollback\")\n    print(db.execute(\"SELECT id FROM orders ORDER BY id\").fetchall())",
+    "expected": "rollback\n[('001',)]\n"
+  }
+}

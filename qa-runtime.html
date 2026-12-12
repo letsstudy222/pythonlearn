@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PythonLearn — Kiểm tra A04</title><style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.6}body{max-width:760px;margin:auto;padding:24px 16px 80px}h1{font-size:1.5rem}button{font:inherit;padding:.65rem 1rem;cursor:pointer;margin:4px 4px 4px 0}button:disabled{cursor:not-allowed}li{padding:8px;border-bottom:1px solid #8886;overflow-wrap:anywhere}small{display:block;opacity:.85}.state{font-weight:650}a{color:inherit}iframe{width:100%;height:430px;border:1px solid #888;border-radius:8px;box-sizing:border-box}details{margin:16px 0}summary{cursor:pointer}progress{width:100%;height:12px}
+</style></head><body>
+<a href="index.html">← Về trang học</a><h1>Kiểm tra môi trường Python thật — A04</h1>
+<p>Phiên bản 2.0-alpha.26. Trang kiểm tra tự mở bản học trong khung riêng, dùng chính controller, Worker, pk_data và ô thực hành của website. Khung kiểm tra chỉ lưu trong RAM, không đọc/ghi tiến độ thật. Không cần API key.</p>
+<p>Cần HTTPS hoặc localhost và mạng để tải Python. Có bài cố ý chạy vô hạn để kiểm tra timeout 30 giây. Giữ tab hoạt động, không đóng trang trong khi chạy. Có thể dừng toàn bộ kiểm tra bằng nút bên dưới.</p>
+<button id="start">Bắt đầu kiểm tra</button><button id="abort" disabled>Dừng kiểm tra</button><button id="download" disabled>Tải báo cáo JSON</button><progress id="meter" value="0" max="1"></progress><p id="summary" role="status" aria-live="polite">Chưa chạy. Không có kết quả nghiệm thu.</p><ol id="results"></ol>
+<details><summary>Khung trang học thử nghiệm (không lưu tiến độ)</summary><div id="frame-slot"></div></details>
+<p><small>Phạm vi A04: Python, thư viện, input/output, lỗi, biến/file, xuất ảnh/file, dừng/timeout/restart và tích hợp ô thực hành. Không kiểm SQL wasm, tiến độ qua reload, tự chấm hoặc API bên ngoài. Báo cáo ghi loại trình duyệt, kích thước cửa sổ và dữ liệu chẩn đoán mẫu khi lỗi; không chứa code người học, không tự gửi đi. Một báo cáo trên một thiết bị không chứng minh mọi trình duyệt đều tương thích.</small></p>
+<script>
+'use strict';
+const VERSION='2.0-alpha.26';
+const $=id=>document.getElementById(id),start=$('start'),abort=$('abort'),download=$('download'),summary=$('summary'),list=$('results'),meter=$('meter');
+let report=null,frame=null,bridge=null,aborted=false,loadingCancel=null;
+const marker='QA_LOOP_STARTED';
+const loopCode='print("'+marker+'" + "x" * 2200, flush=True)\nwhile True: pass';
+const cases=[
+ {id:'core',name:'Python + Unicode',code:'print("Tiếng Việt", 2 + 3)',stdout:'Tiếng Việt 5\n'},
+ {id:'streams',name:'stdout / stderr và print(end=...)',code:'import sys\nprint("Xin", end=" ", flush=True)\nprint("chào")\nprint("lỗi mẫu", file=sys.stderr)',stdout:'Xin chào\n',stderr:'lỗi mẫu\n'},
+ {id:'input',name:'Input nhiều dòng, Unicode và dòng rỗng',code:'print(repr(input()), repr(input()), int(input()) * 2)',lines:['Lân','','3'],stdout:"'Lân' '' 6\n"},
+ {id:'eof',name:'Hết input — EOFError',code:'input()',error:'python',contains:'EOFError'},
+ {id:'error',name:'Lỗi Python giữ được output trước lỗi',code:'print("trước lỗi")\nraise ValueError("qa_expected")',stdout:'trước lỗi\n',error:'python',contains:'qa_expected'},
+ {id:'namespace-write',name:'Tạo biến và file tạm',code:'qa_local=42\nwith open("qa-state.txt", "w", encoding="utf-8") as f:\n    f.write("Tiếng Việt")\nprint(qa_local)',stdout:'42\n'},
+ {id:'namespace-read',name:'Biến riêng từng lượt; file còn trong Worker',code:'assert "qa_local" not in globals()\nwith open("qa-state.txt", encoding="utf-8") as f:\n    print(f.read())',stdout:'Tiếng Việt\n'},
+ {id:'read-file',name:'Đọc lại file qua lệnh read',op:'read',path:'qa-state.txt',file:'qa-state.txt',fileText:'Tiếng Việt'},
+ {id:'numpy',name:'NumPy',code:'import numpy as np\nprint(np.array([1,2,3]).sum())',stdout:'6\n'},
+ {id:'pandas',name:'Pandas',code:'import pandas as pd\nprint(pd.Series([2,3]).sum())',stdout:'5\n'},
+ {id:'sqlite',name:'SQLite trong Python',code:'import sqlite3\nc=sqlite3.connect(":memory:")\nprint(c.execute("SELECT 42").fetchone()[0])\nc.close()',stdout:'42\n'},
+ {id:'pk-data',name:'pk_data thật — import, dữ liệu dự phòng và xuất file (không mạng ngoài CDN)',code:'import pk_data\nassert "NY.GDP.PCAP.CD" in pk_data.INDICATORS\nassert pk_data._FALLBACK_WB["NY.GDP.PCAP.CD"]["VNM"][0] == 1684\npk_data.tai_xuong("qa-state.txt")',stdout:'[pk_data] File đã tạo: qa-state.txt. Bấm liên kết tải file trong kết quả.\n',file:'qa-state.txt',fileText:'Tiếng Việt'},
+ {id:'plot',name:'Matplotlib — ảnh PNG',code:'import matplotlib.pyplot as plt\nplt.plot([1,2],[3,4])\nplt.show()\nprint("plot")',stdout:'plot\n',png:true},
+ {id:'xlsx',name:'openpyxl — ghi, đọc lại ô và xuất XLSX',code:'from openpyxl import Workbook, load_workbook\nfrom js import pkWorkerDownload\nw=Workbook()\nw.active["A1"]=42\nw.save("qa.xlsx")\nassert load_workbook("qa.xlsx").active["A1"].value == 42\npkWorkerDownload("qa.xlsx")\nprint("file")',stdout:'file\n',file:'qa.xlsx',zip:true},
+ {id:'output-cap',name:'Giới hạn output',code:'print("A" * 80000)',stdoutLength:65536,stderrIncludes:'65.536'},
+ {id:'stop',name:'Dừng chủ động sau khi code thực sự chạy',code:loopCode,error:'stopped',loop:true},
+ {id:'after-stop',name:'Khởi động lại và mất file tạm sau dừng',code:'from pathlib import Path\nassert not Path("qa-state.txt").exists()\nprint(42)',stdout:'42\n'},
+ {id:'timeout',name:'Timeout thật sau khi code thực sự chạy',code:loopCode,error:'timeout',loop:true},
+ {id:'after-timeout',name:'Chạy lại sau timeout',code:'print(43)',stdout:'43\n'},
+ {id:'editor',name:'Ô thực hành thật — input, output, nút trở về trạng thái sẵn sàng',editor:true,code:'print("QA", input(), int(input()) * 2)',stdin:'Lan\n3',uiIncludes:'QA Lan 6'},
+ {id:'editor-error',name:'Ô thực hành thật — EOFError và hướng dẫn sửa',editor:true,code:'input()',stdin:'',uiIncludes:'EOFError',uiError:true},
+ {id:'editor-recover',name:'Ô thực hành thật — chạy lại sau lỗi',editor:true,code:'print("QA ok")',stdin:'',uiIncludes:'QA ok'}
+];
+function row(r){const li=document.createElement('li'),b=document.createElement('span'),s=document.createElement('small');b.className='state';b.textContent=r.name+' — '+({pass:'Đạt',fail:'Không đạt',skip:'Chưa chạy'})[r.status];s.textContent=r.detail;li.append(b,s);list.append(li);}
+function closeFrame(){if(frame){frame.remove();frame=null;}bridge=null;}
+function openFrame(){return new Promise((resolve,reject)=>{frame=document.createElement('iframe');frame.title='Trang học thử nghiệm A04';let timer;const finish=(err)=>{clearTimeout(timer);loadingCancel=null;frame.onload=null;frame.onerror=null;err?reject(err):resolve(bridge);};loadingCancel=()=>finish(Error('Đã dừng trước khi trang học tải xong.'));frame.onload=()=>{try{bridge=frame.contentWindow.pkA04Test;if(!bridge||!bridge.memoryOnly||bridge.version!==VERSION)throw Error('Không nhận được cầu kiểm tra đúng phiên bản và chế độ RAM. Kiểm tra các file đã tải lên.');finish();}catch(e){finish(e);}};frame.onerror=()=>finish(Error('Không tải được trang học.'));timer=setTimeout(()=>finish(Error('Trang học tải quá 60 giây.')),60000);frame.src='index.html?qa-a04=1';$('frame-slot').append(frame);});}
+function isPNG(b64){try{const bytes=atob(b64);if(bytes.length<33||bytes.slice(0,8)!=='\x89PNG\r\n\x1a\n'||bytes.slice(12,16)!=='IHDR')return false;const n=i=>((bytes.charCodeAt(i)*256+bytes.charCodeAt(i+1))*256+bytes.charCodeAt(i+2))*256+bytes.charCodeAt(i+3);return n(16)>0&&n(20)>0;}catch(_){return false;}}
+async function execute(c){const t=performance.now();let events=[],cancelTimer=null,error=null,runningAt=null,loopSeen=false,cancelIssued=false,ui=null;try{
+ if(c.editor)ui=await bridge.editor(c.code,c.stdin);
+ else await bridge.request(c.op||'run',{code:c.code,lines:c.lines||[],path:c.path},m=>{
+  if(m.type==='phase'){if(m.phase==='running')runningAt=performance.now();return;}
+  events.push(m);
+  if(c.loop&&m.type==='output'&&m.stream==='stdout'&&m.text.includes(marker)){loopSeen=true;if(c.error==='stopped'&&cancelTimer===null)cancelTimer=setTimeout(()=>{cancelIssued=true;bridge.cancel();},150);}
+ });
+ }catch(e){error=e;}finally{if(cancelTimer!==null)clearTimeout(cancelTimer);}
+ const stdout=events.filter(m=>m.type==='output'&&m.stream==='stdout').map(m=>m.text).join(''),stderr=events.filter(m=>m.type==='output'&&m.stream==='stderr').map(m=>m.text).join('');
+ const checks=[];const check=(name,ok)=>checks.push({name,ok:!!ok});
+ check('Không bị người kiểm tra hủy',!aborted);
+ if(c.editor){check('Editor hoàn tất',!error&&ui?.ready);check('Kết quả editor',ui?.text.includes(c.uiIncludes));if(c.uiError)check('Gợi ý nhập liệu và giải thích lỗi',ui?.errorHelp&&ui?.inputOpen&&ui?.text.includes('Chương trình đã đọc hết dữ liệu'));}
+ else {check('Trạng thái',c.error?error?.kind===c.error:!error);if(c.contains)check('Loại lỗi',String(error?.message).includes(c.contains));if(c.stdout!==undefined)check('stdout khớp chính xác',stdout===c.stdout);if(c.stderr!==undefined)check('stderr khớp chính xác',stderr===c.stderr);if(c.stdoutLength!==undefined)check('Giới hạn stdout',stdout.length===c.stdoutLength);if(c.stderrIncludes)check('Cảnh báo giới hạn',stderr.includes(c.stderrIncludes));
+ if(c.file){const f=events.find(m=>m.type==='file'&&m.name===c.file);check('File đúng tên, có dữ liệu',f?.bytes?.length>0);if(c.fileText!==undefined)check('Nội dung file',f&&new TextDecoder().decode(f.bytes)===c.fileText);if(c.zip)check('Chữ ký ZIP/XLSX',f?.bytes?.[0]===80&&f?.bytes?.[1]===75&&f?.bytes?.[2]===3&&f?.bytes?.[3]===4);}
+ if(c.png)check('PNG có header và kích thước hợp lệ',events.some(m=>m.type==='figure'&&isPNG(m.b64)));
+ if(c.loop){check('Code đã chạy',runningAt!==null&&loopSeen);if(c.error==='stopped')check('Dừng bởi ca tự kiểm tra',cancelIssued);else check('Đủ thời gian timeout',runningAt!==null&&performance.now()-runningAt>=29000);}}
+ const pass=checks.every(x=>x.ok);const result={id:c.id,name:c.name,status:pass?'pass':'fail',ms:Math.round(performance.now()-t),checks,detail:pass?'Kết quả khớp kỳ vọng.':checks.filter(x=>!x.ok).map(x=>x.name).join('; ')+(error?' — '+String(error.message).slice(0,500):'')};if(!pass)result.observed={errorKind:error?.kind||null,stdoutLength:stdout.length,stdoutSample:stdout.slice(0,300),stderrSample:stderr.slice(0,300),enteredRunning:runningAt!==null,loopMarker:loopSeen,files:events.filter(m=>m.type==='file').map(m=>({name:m.name,bytes:m.bytes?.length||0})),figureCount:events.filter(m=>m.type==='figure').length,editorSample:ui?.text.slice(0,300)||null};return result;
+}
+abort.addEventListener('click',()=>{aborted=true;abort.disabled=true;if(loadingCancel)loadingCancel();else bridge?.cancel();summary.textContent='Đang kết thúc kiểm tra theo yêu cầu…';});
+start.addEventListener('click',async()=>{start.disabled=true;abort.disabled=false;download.disabled=true;aborted=false;list.replaceChildren();closeFrame();meter.max=cases.length;meter.value=0;report={version:VERSION,scope:'A04 real app worker + editor, memory-only QA iframe',time:new Date().toISOString(),environment:{browser:navigator.userAgent,viewport:{width:innerWidth,height:innerHeight},secureContext:isSecureContext,workerSupported:typeof Worker==='function',webAssemblySupported:typeof WebAssembly==='object',fetchSupported:typeof fetch==='function',onlineHint:navigator.onLine},cases:[]};let coreFailed=false;try{summary.textContent='Đang tải trang học thử nghiệm…';await openFrame();for(let i=0;i<cases.length;i++){const c=cases[i];summary.textContent=`Đang kiểm tra ${i+1}/${cases.length}: ${c.name}`;const r=coreFailed||aborted?{id:c.id,name:c.name,status:'skip',detail:aborted?'Đã dừng theo yêu cầu.':'Bỏ qua vì Python cơ bản chưa chạy được.'}:await execute(c);if(i===0&&r.status!=='pass')coreFailed=true;report.cases.push(r);row(r);meter.value=i+1;}}catch(e){report.error=String(e.message||e).slice(0,500);}finally{const n=report.cases.filter(x=>x.status==='pass').length;report.passed=n;report.total=cases.length;report.aborted=aborted;report.allPassed=n===cases.length&&!report.error&&!aborted;summary.textContent=`${n}/${cases.length} đạt. ${report.allPassed?'Đã đạt phạm vi chẩn đoán trên thiết bị này. Tải báo cáo để đối chiếu gate A04.':'Chưa đạt cổng A04; tải báo cáo để kiểm tra.'}${report.error?' '+report.error:''}`;closeFrame();start.disabled=false;abort.disabled=true;download.disabled=false;}});
+download.addEventListener('click',()=>{if(!report)return;const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='pythonlearn-a04-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+</script></body></html>

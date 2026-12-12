@@ -1,0 +1,132 @@
+{
+  "code_s1_c09c_chon_cot.sql": {
+    "code": "SELECT ma_sp, ten AS mon, gia\nFROM san_pham\nORDER BY ma_sp LIMIT 2;",
+    "expected": [
+      [
+        1,
+        "Cà phê sữa",
+        35000
+      ],
+      [
+        2,
+        "Trà đào",
+        45000
+      ]
+    ],
+    "sql": true
+  },
+  "code_s2_c09c_loc_sat_nguong.sql": {
+    "code": "SELECT ma_sp, gia FROM san_pham\nWHERE gia BETWEEN 25000 AND 35000\nORDER BY ma_sp;",
+    "expected": [
+      [
+        1,
+        35000
+      ],
+      [
+        4,
+        25000
+      ],
+      [
+        5,
+        30000
+      ],
+      [
+        7,
+        28000
+      ]
+    ],
+    "sql": true
+  },
+  "code_s2_c09c_null_khac_zero.sql": {
+    "code": "WITH mau(gia) AS (VALUES (0), (NULL), (20000))\nSELECT gia FROM mau WHERE gia IS NOT NULL ORDER BY gia;",
+    "expected": [
+      [
+        0
+      ],
+      [
+        20000
+      ]
+    ],
+    "sql": true
+  },
+  "code_s3_c09c_top_co_thu_tu.sql": {
+    "code": "SELECT ma_sp, ten, gia FROM san_pham\nORDER BY gia DESC, ma_sp ASC LIMIT 3;",
+    "expected": [
+      [
+        6,
+        "Trà sữa",
+        50000
+      ],
+      [
+        2,
+        "Trà đào",
+        45000
+      ],
+      [
+        3,
+        "Bạc xỉu",
+        39000
+      ]
+    ],
+    "sql": true
+  },
+  "code_s4_c09c_dem_va_tong.sql": {
+    "code": "WITH mau(gia) AS (VALUES (0), (NULL), (20000))\nSELECT COUNT(*) AS dong, COUNT(gia) AS co_gia, SUM(gia) AS tong, AVG(gia) AS tb FROM mau;",
+    "expected": [
+      [
+        3,
+        2,
+        20000,
+        10000.0
+      ]
+    ],
+    "sql": true
+  },
+  "code_s4_c09c_loc_nhom.sql": {
+    "code": "SELECT ma_sp, SUM(so_luong) AS so_phan\nFROM don_hang\nGROUP BY ma_sp HAVING SUM(so_luong) >= 4\nORDER BY so_phan DESC, ma_sp;",
+    "expected": [
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "sql": true
+  },
+  "code_s5_c09c_doi_soat_join.sql": {
+    "code": "SELECT COUNT(*) AS dong_sau, COUNT(DISTINCT d.ma_don) AS ma_don\nFROM don_hang d JOIN san_pham s ON d.ma_sp = s.ma_sp;",
+    "expected": [
+      [
+        16,
+        16
+      ]
+    ],
+    "sql": true
+  },
+  "code_s5_c09c_nhan_dong.sql": {
+    "code": "WITH don(ma, tien) AS (VALUES ('001',40000)),\nnhan(ma, ten) AS (VALUES ('001','A'), ('001','B'))\nSELECT COUNT(*) AS dong, SUM(tien) AS tong\nFROM don JOIN nhan ON don.ma = nhan.ma;",
+    "expected": [
+      [
+        2,
+        80000
+      ]
+    ],
+    "sql": true
+  },
+  "code_s6_c09c_sqlite_tham_so.py": {
+    "code": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    db.execute(\"CREATE TABLE mon (ma TEXT PRIMARY KEY, ten TEXT)\")\n    with db:\n        db.executemany(\"INSERT INTO mon VALUES (?, ?)\",\n                       [(\"001\", \"Trà\"), (\"002\", \"Cà phê\")])\n    print(db.execute(\"SELECT ma FROM mon WHERE ten = ?\", (\"Trà\",)).fetchall())\n    print(db.execute(\"SELECT ma FROM mon WHERE ten = ?\", (\"Trà' OR 1=1 --\",)).fetchall())",
+    "expected": "[('001',)]\n[]\n",
+    "sql": false
+  }
+}

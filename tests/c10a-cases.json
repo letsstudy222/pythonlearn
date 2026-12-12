@@ -1,0 +1,18 @@
+{
+  "code_api1_c10a_url_query.py": {
+    "code": "from urllib.parse import urlencode\nquery = urlencode({\"mon\": \"Trà đá\", \"sl\": 2})\nprint(\"/menu/item?\" + query)",
+    "expected": "/menu/item?mon=Tr%C3%A0+%C4%91%C3%A1&sl=2\n"
+  },
+  "code_api1_c10a_phan_loai_status.py": {
+    "code": "def classify(status):\n    if status is None:\n        return \"transport\"\n    if 200 <= status < 300:\n        return \"success\"\n    if status == 429:\n        return \"rate_limit\"\n    if 400 <= status < 500:\n        return \"client_error\"\n    if 500 <= status < 600:\n        return \"server_error\"\n    return \"other\"\n\nfor s in [200, 400, 429, 503, None, 302]:\n    print(s, classify(s))",
+    "expected": "200 success\n400 client_error\n429 rate_limit\n503 server_error\nNone transport\n302 other\n"
+  },
+  "code_api2_c10a_kiem_tra_json.py": {
+    "code": "import json\n\ndef valid(text):\n    try:\n        data = json.loads(text)\n    except ValueError:\n        return False\n    return (type(data) is dict and set(data) == {\"mon\", \"gia\"}\n            and type(data[\"mon\"]) is str and bool(data[\"mon\"])\n            and type(data[\"gia\"]) is int and data[\"gia\"] >= 0)\n\nfor text in ['{\"mon\":\"banh\",\"gia\":0}', '{\"mon\":\"tra\",\"gia\":\"20000\"}',\n             '{\"mon\":\"tra\",\"gia\":true}', '{\"mon\":\"tra\"}', 'bad']:\n    print(valid(text))",
+    "expected": "True\nFalse\nFalse\nFalse\nFalse\n"
+  },
+  "code_api2_c10a_kiem_tra_cau_hinh.py": {
+    "code": "# Dữ liệu mẫu: không đọc hoặc in bí mật thật.\ndef configured(config):\n    value = config.get(\"API_TOKEN\")\n    return type(value) is str and bool(value.strip())\n\nfor config in [{}, {\"API_TOKEN\": \"\"}, {\"API_TOKEN\": \"demo-placeholder\"}]:\n    print(configured(config))",
+    "expected": "False\nFalse\nTrue\n"
+  }
+}

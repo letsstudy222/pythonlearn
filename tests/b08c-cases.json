@@ -1,0 +1,27 @@
+{
+  "code_l15_b08c_objects.py": {
+    "code": "class DonHang:\n    def __init__(self, gia, sl):\n        self.gia = gia\n        self.sl = sl\n\n    def thanh_tien(self):\n        return self.gia * self.sl\n\na = DonHang(20000, 2)\nb = DonHang(30000, 1)\nprint(a.thanh_tien(), b.thanh_tien())\na.sl = 3\nprint(a.thanh_tien(), b.thanh_tien())",
+    "out": "40000 30000\n60000 30000\n",
+    "err": null
+  },
+  "code_l15_b08c_shared.py": {
+    "code": "class GioHang:\n    mon = []  # List ở cấp class: dùng chung nếu không bị che khuất\n\nx = GioHang()\ny = GioHang()\nx.mon.append(\"tra\")\nprint(y.mon)\n\nclass GioRieng:\n    def __init__(self):\n        self.mon = []  # Mỗi lần khởi tạo tạo list mới\n\np = GioRieng()\nq = GioRieng()\np.mon.append(\"tra\")\nprint(q.mon)",
+    "out": "['tra']\n[]\n",
+    "err": null
+  },
+  "code_l15_b08c_hints.py": {
+    "code": "def thanh_tien(gia: int, sl: int) -> int:\n    return gia * sl\n\nprint(thanh_tien(20000, 2))\nprint(thanh_tien(\"20\", 2))  # Cố ý truyền sai kiểu",
+    "out": "40000\n2020\n",
+    "err": null
+  },
+  "code_l15_b08c_validation.py": {
+    "code": "def thanh_tien(gia: int, sl: int) -> int:\n    if type(gia) is not int or type(sl) is not int:\n        raise TypeError(\"Can so nguyen\")\n    if gia < 0 or sl < 1:\n        raise ValueError(\"Gia khong am, so luong duong\")\n    return gia * sl\n\nprint(thanh_tien(20000, 2))\ntry:\n    thanh_tien(\"20\", 2)\nexcept TypeError as loi:\n    print(loi)",
+    "out": "40000\nCan so nguyen\n",
+    "err": null
+  },
+  "code_l15_b08c_practice.py": {
+    "code": "class SanPham:\n    def __init__(self, ten: str, gia: int):\n        # TODO: kiểm tra giá, lưu thuộc tính\n        pass\n\n    def thanh_tien(self, sl: int) -> int:\n        # TODO: kiểm tra số lượng, trả về thành tiền\n        pass\n\ntra = SanPham(\"tra\", 20000)\nprint(tra.thanh_tien(2))",
+    "out": "None\n",
+    "err": null
+  }
+}

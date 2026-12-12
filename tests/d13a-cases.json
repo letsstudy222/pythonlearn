@@ -1,0 +1,18 @@
+{
+  "code_ai8_d13a_chunk_demo.py": {
+    "code": "words = \"a b c d e f\".split()\nsize, overlap = 3, 1\nstart = 0\nwhile start < len(words):\n    end = min(start + size, len(words))\n    print(start, end, \" \".join(words[start:end]))\n    if end == len(words):\n        break\n    start = end - overlap\n",
+    "expected": "0 3 a b c\n2 5 c d e\n4 6 e f\n"
+  },
+  "code_ai8_d13a_keyword_demo.py": {
+    "code": "import re\nimport unicodedata\ndef tokens(s):\n    return set(re.findall(r\"[^\\W_]+\", unicodedata.normalize(\"NFC\", s).casefold()))\ndoc = \"Đổi món khi giao nhầm\"\nfor q in [\"đổi món\", \"thay thức uống sai\", \"wifi\"]:\n    print(len(tokens(q) & tokens(doc)))\n",
+    "expected": "2\n0\n0\n"
+  },
+  "code_ai9_d13a_cosine_demo.py": {
+    "code": "from math import sqrt\ndef cosine(a, b):\n    if len(a) != len(b):\n        raise ValueError(\"different dimensions\")\n    na = sqrt(sum(x*x for x in a))\n    nb = sqrt(sum(x*x for x in b))\n    return sum(x*y for x,y in zip(a,b))/(na*nb) if na and nb else 0\nfor b in [[2,0], [1,1], [0,1], [0,0]]:\n    print(f\"{cosine([1,0],b):.3f}\")\n",
+    "expected": "1.000\n0.707\n0.000\n0.000\n"
+  },
+  "code_ai9_d13a_recall_demo.py": {
+    "code": "def recall(hits, relevant):\n    relevant = set(relevant)\n    return len(set(hits) & relevant) / len(relevant) if relevant else None\nprint(recall([\"M1\", \"M1\"], [\"M1\", \"M2\"]))\nprint(recall([\"M1\", \"M2\", \"P1\"], [\"M1\", \"M2\"]))\nprint(recall([], []))\n",
+    "expected": "0.5\n1.0\nNone\n"
+  }
+}

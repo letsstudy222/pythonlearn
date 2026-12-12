@@ -1,0 +1,208 @@
+[
+  {
+    "id": "l1",
+    "example_input": "",
+    "example_out": "Cà phê 25000\n5\n2 + 3\n",
+    "example_error": null,
+    "cases": [
+      {
+        "label": "Cơ bản",
+        "display": "Không có",
+        "out": "Phiếu bán hàng\nCà phê 25000\n",
+        "stdin": "",
+        "error": null,
+        "replace": {}
+      }
+    ]
+  },
+  {
+    "id": "l3",
+    "example_input": "",
+    "example_out": "14\n20\n3 2\n-4 3\n",
+    "example_error": null,
+    "cases": [
+      {
+        "label": "Thường",
+        "display": "125",
+        "out": "2 5\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "tong_phut = 125": "tong_phut = 125"
+        }
+      },
+      {
+        "label": "Biên",
+        "display": "0",
+        "out": "0 0\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "tong_phut = 125": "tong_phut = 0"
+        }
+      },
+      {
+        "label": "Biên tròn giờ",
+        "display": "60",
+        "out": "1 0\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "tong_phut = 125": "tong_phut = 60"
+        }
+      },
+      {
+        "label": "Dư tối đa",
+        "display": "119",
+        "out": "1 59\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "tong_phut = 125": "tong_phut = 119"
+        }
+      }
+    ]
+  },
+  {
+    "id": "l4",
+    "example_input": "",
+    "example_out": "[  CAFE  ]\n[cafe] 4\nca\n",
+    "example_error": null,
+    "cases": [
+      {
+        "label": "Thường",
+        "display": "\"  TRA DAO  \"",
+        "out": "[tra dao] 7\n",
+        "stdin": "",
+        "error": null,
+        "replace": {}
+      },
+      {
+        "label": "Rỗng",
+        "display": "\"   \"",
+        "out": "[] 0\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "ten = \"  TRA DAO  \"": "ten = \"   \""
+        }
+      },
+      {
+        "label": "Một ký tự",
+        "display": "\" A \"",
+        "out": "[a] 1\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "ten = \"  TRA DAO  \"": "ten = \" A \""
+        }
+      }
+    ]
+  },
+  {
+    "id": "l5",
+    "example_input": "25000\n3\n",
+    "example_out": "75000\n",
+    "example_error": null,
+    "cases": [
+      {
+        "label": "Thường",
+        "display": "2 rồi 15",
+        "out": "135\n",
+        "stdin": "2\n15\n",
+        "error": null,
+        "replace": {}
+      },
+      {
+        "label": "Biên",
+        "display": "0 rồi 0",
+        "out": "0\n",
+        "stdin": "0\n0\n",
+        "error": null,
+        "replace": {}
+      },
+      {
+        "label": "Thiếu dòng",
+        "display": "2",
+        "out": "",
+        "stdin": "2\n",
+        "error": "EOFError",
+        "replace": {}
+      },
+      {
+        "label": "Sai kiểu",
+        "display": "abc rồi 15",
+        "out": "",
+        "stdin": "abc\n15\n",
+        "error": "ValueError",
+        "replace": {}
+      }
+    ]
+  },
+  {
+    "id": "l6",
+    "example_input": "",
+    "example_out": "Giảm 10%\nXong\n",
+    "example_error": null,
+    "cases": [
+      {
+        "label": "Sai miền",
+        "display": "-1",
+        "out": "Không hợp lệ\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "so_luong = 4": "so_luong = -1"
+        }
+      },
+      {
+        "label": "Biên",
+        "display": "0",
+        "out": "Hết hàng\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "so_luong = 4": "so_luong = 0"
+        }
+      },
+      {
+        "label": "Thường",
+        "display": "1",
+        "out": "Cần nhập\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "so_luong = 4": "so_luong = 1"
+        }
+      },
+      {
+        "label": "Sát ngưỡng",
+        "display": "4",
+        "out": "Cần nhập\n",
+        "stdin": "",
+        "error": null,
+        "replace": {}
+      },
+      {
+        "label": "Ngưỡng",
+        "display": "5",
+        "out": "Đủ hàng\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "so_luong = 4": "so_luong = 5"
+        }
+      },
+      {
+        "label": "Trên ngưỡng",
+        "display": "6",
+        "out": "Đủ hàng\n",
+        "stdin": "",
+        "error": null,
+        "replace": {
+          "so_luong = 4": "so_luong = 6"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "code_ai10_d13b_context_demo.py": {
+    "code": "chunks = [(\"M1\", \"Trà giá 20000\"), (\"P1\", \"Đổi món nếu giao nhầm\"), (\"M2\", \"Cà phê giá 30000\")]\nbudget = 30\nkept = []\nused = 0\nfor source, text in chunks:\n    if used + len(text) <= budget:\n        kept.append(source)\n        used += len(text)\nprint(kept)\nprint(used <= budget)\n",
+    "expected": "['M1', 'M2']\nTrue\n"
+  },
+  "code_ai10_d13b_citation_demo.py": {
+    "code": "context = {\"P1:0-11\": \"Đổi món trong vòng 10 phút nếu nhân viên giao nhầm.\"}\nreviewed = context[\"P1:0-11\"]\ndef valid(cid, quote):\n    return cid in context and quote in context[cid] and quote == reviewed\nprint(valid(\"P1:0-11\", reviewed))\nprint(valid(\"P1:0-11\", \"Đổi món trong vòng 10 phút\"))\nprint(valid(\"P9:0-11\", reviewed))\n",
+    "expected": "True\nFalse\nFalse\n"
+  },
+  "code_ai11_d13b_conflict_demo.py": {
+    "code": "def decision(reviewed_values, found):\n    if len(set(reviewed_values)) > 1:\n        return \"conflict\"\n    if not found or not reviewed_values:\n        return \"unknown\"\n    return \"answered\"\nprint(decision([10, 30], True))\nprint(decision([10], False))\nprint(decision([0], True))\n",
+    "expected": "conflict\nunknown\nanswered\n"
+  },
+  "code_ai11_d13b_eval_demo.py": {
+    "code": "cases = [(1.0, True), (1.0, False), (0.0, False), (None, True)]\nrecalls = [r for r, ok in cases if r is not None]\nprint(round(sum(recalls) / len(recalls), 3))\nprint(sum(ok for r, ok in cases), \"/\", len(cases))\n",
+    "expected": "0.667\n2 / 4\n"
+  }
+}

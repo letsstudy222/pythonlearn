@@ -1,0 +1,38 @@
+{
+  "code_d1_c09b_bang_va_cot.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\n\ncsv_text = \"\"\"ma_don,mon,sl,gia\n001,Trà,2,20000\n002,Cà phê,1,30000\n003,Bánh,1,0\n\"\"\"\ndf = pd.read_csv(StringIO(csv_text), dtype={\"ma_don\": \"string\"})\nprint(df.shape)\nprint(type(df[\"mon\"]).__name__)\nprint(type(df[[\"mon\"]]).__name__)\nprint(df[\"ma_don\"].tolist())\n",
+    "out": "(3, 4)\nSeries\nDataFrame\n['001', '002', '003']\n"
+  },
+  "code_d1_c09b_nhan_va_vi_tri.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\n\ncsv_text = \"\"\"ma_don,mon,sl,gia\n001,Trà,2,20000\n002,Cà phê,1,30000\n003,Bánh,1,0\n\"\"\"\ndf = pd.read_csv(StringIO(csv_text), dtype={\"ma_don\": \"string\"})\ndf = df.set_index(\"ma_don\")\nprint(df.loc[\"002\", \"mon\"])\nprint(df.iloc[2][\"mon\"])\nprint(df.loc[\"001\":\"002\", \"mon\"].tolist())\nprint(df.iloc[0:2][\"mon\"].tolist())\n",
+    "out": "Cà phê\nBánh\n['Trà', 'Cà phê']\n['Trà', 'Cà phê']\n"
+  },
+  "code_d4_c09b_doc_csv_schema.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\ntext = \"ma_don,gia\\n001,0\\n002,\\n003,NA\\n\"\na = pd.read_csv(StringIO(text))\nb = pd.read_csv(StringIO(text), dtype=\"string\",\n                keep_default_na=False, na_values=[\"\"])\nprint(a[\"ma_don\"].tolist())\nprint(b[\"ma_don\"].tolist())\nprint(b[\"gia\"].isna().tolist())\nprint(b.loc[2, \"gia\"])\n",
+    "out": "[1, 2, 3]\n['001', '002', '003']\n[False, True, False]\nNA\n"
+  },
+  "code_d4_c09b_kiem_tra_kieu.py": {
+    "code": "import pandas as pd\nraw = pd.Series([\"0\", \"20000\", None, \"sai\"], dtype=\"string\")\nnumber = pd.to_numeric(raw, errors=\"coerce\")\nprint(raw.isna().tolist())\nprint((raw.notna() & number.isna()).tolist())\nprint(number.fillna(-1).tolist())  # chỉ minh họa, không ghi vào dữ liệu\n",
+    "out": "[False, False, True, False]\n[False, False, False, True]\n[0, 20000, -1, -1]\n"
+  },
+  "code_d2_c09b_loc_don.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\n\ncsv_text = \"\"\"ma_don,mon,sl,gia\n001,Trà,2,20000\n002,Cà phê,1,30000\n003,Bánh,1,0\n\"\"\"\ndf = pd.read_csv(StringIO(csv_text), dtype={\"ma_don\": \"string\"})\ndf[\"tien\"] = df[\"sl\"] * df[\"gia\"]\nmask = (df[\"tien\"] >= 30000) & (df[\"sl\"] >= 1)\nprint(mask.tolist())\nprint(df.loc[mask, \"ma_don\"].tolist())\n",
+    "out": "[True, True, False]\n['001', '002']\n"
+  },
+  "code_d2_c09b_sap_xep_copy.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\n\ncsv_text = \"\"\"ma_don,mon,sl,gia\n001,Trà,2,20000\n002,Cà phê,1,30000\n003,Bánh,1,0\n\"\"\"\ndf = pd.read_csv(StringIO(csv_text), dtype={\"ma_don\": \"string\"})\ndf[\"tien\"] = df[\"sl\"] * df[\"gia\"]\npart = df.loc[df[\"gia\"] > 0].copy()\npart.loc[:, \"gia\"] = 1\nprint(df[\"gia\"].tolist())\nprint(df.sort_values(\"tien\", ascending=False)[\"ma_don\"].tolist())\n",
+    "out": "[20000, 30000, 0]\n['001', '002', '003']\n"
+  },
+  "code_d3_c09b_bao_cao_nhom.py": {
+    "code": "import pandas as pd\nfrom io import StringIO\n\ncsv_text = \"\"\"ma_don,mon,sl,gia\n001,Trà,2,20000\n002,Cà phê,1,30000\n003,Bánh,1,0\n\"\"\"\ndf = pd.read_csv(StringIO(csv_text), dtype={\"ma_don\": \"string\"})\ndf[\"tien\"] = df[\"sl\"] * df[\"gia\"]\nreport = df.groupby(\"mon\", dropna=False).agg(\n    so_don=(\"ma_don\", \"size\"), so_phan=(\"sl\", \"sum\"),\n    tong=(\"tien\", \"sum\"))\nprint(report.loc[\"Trà\", \"tong\"])\nprint(report[\"tong\"].sum())\nprint(report[\"so_don\"].sum())\n",
+    "out": "40000\n70000\n3\n"
+  },
+  "code_d3_c09b_nhom_thieu.py": {
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"mon\": [\"Trà\", \"Trà\", None],\n                   \"gia\": pd.Series([0, None, None], dtype=\"Int64\")})\ng = df.groupby(\"mon\", dropna=False)[\"gia\"]\nprint(int(g.size().sum()), int(g.count().sum()))\nprint(int(g.sum(min_count=1).isna().sum()))\nprint(int(df.groupby(\"mon\").size().sum()))\n",
+    "out": "3 1\n1\n2\n"
+  },
+  "code_d3_c09b_mean_median.py": {
+    "code": "import pandas as pd\ns = pd.Series([20, 30, 40, 910, None], dtype=\"Float64\")\nprint(int(s.count()), len(s))\nprint(float(s.mean()), float(s.median()))\nprint(float(s.min()), float(s.max()))\n",
+    "out": "4 5\n250.0 35.0\n20.0 910.0\n"
+  }
+}

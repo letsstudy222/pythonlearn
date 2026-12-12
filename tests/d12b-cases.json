@@ -1,0 +1,18 @@
+{
+  "code_ai6_d12b_call_demo.py": {
+    "code": "import json\ncall = {\"call_id\": \"c1\", \"name\": \"quote\",\n        \"arguments\": '{\"mon\":\"tra\",\"sl\":2}'}\nargs = json.loads(call[\"arguments\"])\nresult = {\"call_id\": call[\"call_id\"], \"total_vnd\": 20000 * args[\"sl\"]}\nprint(result[\"call_id\"], result[\"total_vnd\"])\n",
+    "expected": "c1 40000\n"
+  },
+  "code_ai6_d12b_validate_demo.py": {
+    "code": "def valid(args):\n    return (type(args) is dict and set(args) == {\"mon\", \"sl\"}\n            and type(args[\"mon\"]) is str and args[\"mon\"] in (\"tra\", \"cafe\", \"banh\")\n            and type(args[\"sl\"]) is int and 1 <= args[\"sl\"] <= 100)\nfor args in [{\"mon\":\"tra\",\"sl\":2}, {\"mon\":\"tra\",\"sl\":True},\n             {\"mon\":\"tra\",\"sl\":\"2\"}, {\"mon\":\"banh\",\"sl\":1}]:\n    print(valid(args))\n",
+    "expected": "True\nFalse\nFalse\nTrue\n"
+  },
+  "code_ai7_d12b_budget_demo.py": {
+    "code": "seen = set()\nfor cid in [\"c1\", \"c2\", \"c3\", \"c4\"]:\n    if cid in seen:\n        print(\"duplicate\")\n        break\n    if len(seen) >= 3:\n        print(\"call_limit\")\n        break\n    seen.add(cid)\n    print(\"run\", cid)\n",
+    "expected": "run c1\nrun c2\nrun c3\ncall_limit\n"
+  },
+  "code_ai7_d12b_permission_demo.py": {
+    "code": "def decision(allowed, approved):\n    if allowed is not True:\n        return \"permission_denied\"\n    if approved is not True:\n        return \"approval_denied\"\n    return \"save_draft_in_memory\"\nfor pair in [(False, True), (True, False), (True, \"yes\"), (True, True)]:\n    print(decision(*pair))\n",
+    "expected": "permission_denied\napproval_denied\napproval_denied\nsave_draft_in_memory\n"
+  }
+}

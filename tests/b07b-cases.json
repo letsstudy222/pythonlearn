@@ -1,0 +1,8 @@
+{
+  "call": "def thanh_tien(gia, sl):\n    tong = gia * sl\n    return tong\n\na = thanh_tien(20000, 2)\nb = thanh_tien(15000, 3)\nprint(a, b)",
+  "scope": "tong = 100\ndef tinh():\n    tong = 20\n    return tong\n\nprint(tinh())\nprint(tong)",
+  "alias": "def them(ds):\n    ds.append(30)\n\ndef thay(ds):\n    ds = [99]\n\na = [10, 20]\nthem(a)\nthay(a)\nprint(a)",
+  "copy": "def them_moi(ds, gia):\n    ket_qua = ds.copy()\n    ket_qua.append(gia)\n    return ket_qua\n\na = [10, 20]\nb = them_moi(a, 30)\nprint(a)\nprint(b)",
+  "default": "def them(gia, ds=None):\n    if ds is None:\n        ds = []\n    ds.append(gia)\n    return ds\n\nprint(them(10))\nprint(them(20))",
+  "independent": "# Viết hàm loc_gia(ds, nguong) trả về list mới\n# Không thay đổi ds. Chỉ giữ giá >= nguong.\n# Gọi hàm, in kết quả và danh sách gốc."
+}

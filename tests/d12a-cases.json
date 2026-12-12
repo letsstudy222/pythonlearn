@@ -1,0 +1,18 @@
+{
+  "code_ai4_d12a_normalize_fixture.py": {
+    "code": "openai_mock = {\"output\": [{\"type\": \"message\", \"content\": [\n    {\"type\": \"output_text\", \"text\": \"demo\"}]}]}\nollama_mock = {\"message\": {\"content\": \"demo\"}}\n# Minh họa đường dẫn đơn giản, chưa phải parser đầy đủ\nprint(openai_mock[\"output\"][0][\"content\"][0][\"text\"])\nprint(ollama_mock[\"message\"][\"content\"])",
+    "expected": "demo\ndemo\n"
+  },
+  "code_ai4_d12a_usage_cost.py": {
+    "code": "from decimal import Decimal\nusage = {\"input_tokens\": 100, \"output_tokens\": 30}\na, b = Decimal(\"1\"), Decimal(\"4\")\ncost = (usage[\"input_tokens\"]*a + usage[\"output_tokens\"]*b)/1000000\nprint(cost)\nprint(None if usage is None else \"Có số đo\")",
+    "expected": "0.00022\nCó số đo\n"
+  },
+  "code_ai5_d12a_three_layers.py": {
+    "code": "import json\nraw = '{\"status\":\"answered\",\"price_vnd\":0,\"evidence_id\":\"M1\"}'\na = json.loads(raw)\nshape = (set(a) == {\"status\", \"price_vnd\", \"evidence_id\"}\n         and a[\"status\"] == \"answered\" and type(a[\"price_vnd\"]) is int\n         and a[\"price_vnd\"] >= 0 and isinstance(a[\"evidence_id\"], str))\nprint(\"Parse OK\")\nprint(\"Schema:\", shape)\nprint(\"Nghiệp vụ:\", a[\"price_vnd\"] == 20000 and a[\"evidence_id\"] == \"M1\")",
+    "expected": "Parse OK\nSchema: True\nNghiệp vụ: False\n"
+  },
+  "code_ai5_d12a_completion_gate.py": {
+    "code": "# Envelope giả định, không gọi API\nresponses = [{\"status\":\"completed\"}, {\"status\":\"incomplete\"}]\nfor r in responses:\n    print(\"Tiếp tục kiểm tra\" if r[\"status\"] == \"completed\" else \"Dừng\")\nprint(type(True) is int)",
+    "expected": "Tiếp tục kiểm tra\nDừng\nFalse\n"
+  }
+}

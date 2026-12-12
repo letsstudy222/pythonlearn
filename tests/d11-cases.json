@@ -1,0 +1,22 @@
+{
+  "code_ai1_d11_next_token_demo.py": {
+    "code": "options = {\"trà\": 0.6, \"cà phê\": 0.3, \"bánh\": 0.1}\nprint(round(sum(options.values()), 2))\nprint(max(options, key=options.get))\nprint(\"Mô phỏng, không phải LLM\")",
+    "expected": "1.0\ntrà\nMô phỏng, không phải LLM\n"
+  },
+  "code_ai2_d11_build_prompt.py": {
+    "code": "menu = {\"M1\": \"Trà: 20000 VND\", \"M2\": \"Cà phê: 30000 VND\"}\nquestion = \"Giá trà?\"\ncontext = \"\\n\".join(f\"{k}: {v}\" for k, v in menu.items())\nprompt = f\"Chỉ dùng dữ liệu sau:\\n{context}\\nCâu hỏi: {question}\\nNếu thiếu dữ liệu, nói chưa biết.\"\nprint(prompt)",
+    "expected": "Chỉ dùng dữ liệu sau:\nM1: Trà: 20000 VND\nM2: Cà phê: 30000 VND\nCâu hỏi: Giá trà?\nNếu thiếu dữ liệu, nói chưa biết.\n"
+  },
+  "code_ai2_d11_context_budget.py": {
+    "code": "window = 8000\nfixed = 1200\noutput_reserve = 1000\nsafety = 300\nremaining = window - fixed - output_reserve - safety\nprint(remaining)\nprint(6000 <= remaining)",
+    "expected": "5500\nFalse\n"
+  },
+  "code_ai3_d11_validate_example.py": {
+    "code": "import json\nraw = '{\"status\":\"answered\",\"price_vnd\":0,\"evidence_id\":\"M1\"}'\nanswer = json.loads(raw)\nexpected = {\"status\": \"answered\", \"price_vnd\": 20000, \"evidence_id\": \"M1\"}\nprint(type(answer[\"price_vnd\"]) is int)\nprint(answer == expected)",
+    "expected": "True\nFalse\n"
+  },
+  "code_ai3_d11_cost_example.py": {
+    "code": "from decimal import Decimal\ninput_tokens, output_tokens = 2000, 500\nprice_in, price_out = Decimal(\"1\"), Decimal(\"4\")\ncost = (input_tokens * price_in + output_tokens * price_out) / 1000000\nprint(f\"{cost:.4f} USD\")\nprint(f\"{cost * 1000:.2f} USD\")",
+    "expected": "0.0040 USD\n4.00 USD\n"
+  }
+}

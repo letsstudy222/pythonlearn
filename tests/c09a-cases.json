@@ -1,0 +1,34 @@
+{
+  "code_l19_c09a_doc_csv.py": {
+    "code": "import csv\nfrom io import StringIO\ntext = 'ma_don,mon,sl,gia\\n001,\"Trà, ít đá\",2,20000\\n'\nrow = next(csv.DictReader(StringIO(text)))\nprint(row[\"ma_don\"], row[\"mon\"])\nprint(type(row[\"sl\"]).__name__)\nprint(int(row[\"sl\"]) * int(row[\"gia\"]))\n",
+    "out": "001 Trà, ít đá\nstr\n40000\n"
+  },
+  "code_l19_c09a_kiem_cot.py": {
+    "code": "import csv\nfrom io import StringIO\ntext = \"id,sl\\n001,\\n002\\n003,2,extra\\n\"\nfor row in csv.DictReader(StringIO(text), strict=True):\n    print(row[\"id\"], repr(row[\"sl\"]), None in row)\n",
+    "out": "001 '' False\n002 None False\n003 '2' True\n"
+  },
+  "code_l19_c09a_ghi_csv.py": {
+    "code": "import csv\nfrom io import StringIO\nf = StringIO(newline=\"\")\nw = csv.DictWriter(f, fieldnames=[\"ma_don\", \"mon\"], lineterminator=\"\\n\")\nw.writeheader()\nw.writerow({\"ma_don\": \"001\", \"mon\": \"Trà, ít đá\"})\nprint(f.getvalue(), end=\"\")\n",
+    "out": "ma_don,mon\n001,\"Trà, ít đá\"\n"
+  },
+  "code_l21_c09a_json_kieu.py": {
+    "code": "import json\ntext = '{\"ma_don\":\"001\",\"sl\":2,\"note\":null,\"paid\":true}'\nrow = json.loads(text)\nprint(type(text).__name__, type(row).__name__)\nprint(row[\"ma_don\"], row[\"note\"], row[\"paid\"])\nprint(json.dumps(row, ensure_ascii=False, allow_nan=False))\n",
+    "out": "str dict\n001 None True\n{\"ma_don\": \"001\", \"sl\": 2, \"note\": null, \"paid\": true}\n"
+  },
+  "code_l21_c09a_json_validation.py": {
+    "code": "import json\ndef valid(row):\n    return (isinstance(row, dict)\n            and isinstance(row.get(\"id\"), str)\n            and bool(row[\"id\"].strip())\n            and type(row.get(\"sl\")) is int\n            and row[\"sl\"] > 0)\nfor text in ['{\"id\":\"001\",\"sl\":2}', '{\"id\":\"001\",\"sl\":\"2\"}',\n             '{\"id\":\"001\",\"sl\":true}', '{}', '[]', '{bad}']:\n    try:\n        print(valid(json.loads(text)))\n    except json.JSONDecodeError:\n        print(\"JSON lỗi cú pháp\")\n",
+    "out": "True\nFalse\nFalse\nFalse\nFalse\nJSON lỗi cú pháp\n"
+  },
+  "code_l21_c09a_json_report.py": {
+    "code": "import json\nfrom io import StringIO\nreport = {\"tong\": 55000, \"mon\": [\"Trà\", \"Bánh\"]}\nf = StringIO()\njson.dump(report, f, ensure_ascii=False, indent=2, allow_nan=False)\nf.seek(0)\nrestored = json.load(f)\nprint(restored == report)\nprint(restored[\"mon\"][0])\n",
+    "out": "True\nTrà\n"
+  },
+  "code_d5_c09a_chuan_hoa.py": {
+    "code": "menu = {\"trà\": \"Trà\", \"cà phê\": \"Cà phê\"}\nfor raw in [\" TRÀ \", \"Cà phê\", \"tra\", \"\"]:\n    clean = menu.get(raw.strip().casefold())\n    print(repr(raw), \"=>\", clean)\n",
+    "out": "' TRÀ ' => Trà\n'Cà phê' => Cà phê\n'tra' => None\n'' => None\n"
+  },
+  "code_d5_c09a_doi_soat.py": {
+    "code": "kept = [{\"sl\": 2, \"gia\": 20000}, {\"sl\": 1, \"gia\": 0}]\nrejected = 3\nduplicates = 1\nraw_count = 6\nprint(len(kept) + rejected + duplicates == raw_count)\nprint(sum(r[\"sl\"] * r[\"gia\"] for r in kept))\n",
+    "out": "True\n40000\n"
+  }
+}
