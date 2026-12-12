@@ -3,14 +3,14 @@
 :root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.6}body{max-width:760px;margin:auto;padding:24px 16px 80px}h1{font-size:1.5rem}button{font:inherit;padding:.65rem 1rem;cursor:pointer;margin:4px 4px 4px 0}button:disabled{cursor:not-allowed}li{padding:8px;border-bottom:1px solid #8886;overflow-wrap:anywhere}small{display:block;opacity:.85}.state{font-weight:650}a{color:inherit}iframe{width:100%;height:430px;border:1px solid #888;border-radius:8px;box-sizing:border-box}details{margin:16px 0}summary{cursor:pointer}progress{width:100%;height:12px}
 </style></head><body>
 <a href="index.html">← Về trang học</a><h1>Kiểm tra môi trường Python thật — A04</h1>
-<p>Phiên bản 2.0-alpha.26. Trang kiểm tra tự mở bản học trong khung riêng, dùng chính controller, Worker, pk_data và ô thực hành của website. Khung kiểm tra chỉ lưu trong RAM, không đọc/ghi tiến độ thật. Không cần API key.</p>
-<p>Cần HTTPS hoặc localhost và mạng để tải Python. Có bài cố ý chạy vô hạn để kiểm tra timeout 30 giây. Giữ tab hoạt động, không đóng trang trong khi chạy. Có thể dừng toàn bộ kiểm tra bằng nút bên dưới.</p>
+<p>Phiên bản 2.0-alpha.27. Trang kiểm tra tự mở bản học trong khung riêng, dùng chính controller, Worker, pk_data và ô thực hành của website. Khung kiểm tra chỉ lưu trong RAM, không đọc/ghi tiến độ thật. Không cần API key.</p>
+<p>Cần HTTPS hoặc localhost và mạng để tải Python; ca Excel sẽ tải openpyxl 3.1.5 từ PyPI ở lần đầu. Có bài cố ý chạy vô hạn để kiểm tra timeout 30 giây. Giữ tab hoạt động, không đóng trang trong khi chạy. Có thể dừng toàn bộ kiểm tra bằng nút bên dưới.</p>
 <button id="start">Bắt đầu kiểm tra</button><button id="abort" disabled>Dừng kiểm tra</button><button id="download" disabled>Tải báo cáo JSON</button><progress id="meter" value="0" max="1"></progress><p id="summary" role="status" aria-live="polite">Chưa chạy. Không có kết quả nghiệm thu.</p><ol id="results"></ol>
 <details><summary>Khung trang học thử nghiệm (không lưu tiến độ)</summary><div id="frame-slot"></div></details>
 <p><small>Phạm vi A04: Python, thư viện, input/output, lỗi, biến/file, xuất ảnh/file, dừng/timeout/restart và tích hợp ô thực hành. Không kiểm SQL wasm, tiến độ qua reload, tự chấm hoặc API bên ngoài. Báo cáo ghi loại trình duyệt, kích thước cửa sổ và dữ liệu chẩn đoán mẫu khi lỗi; không chứa code người học, không tự gửi đi. Một báo cáo trên một thiết bị không chứng minh mọi trình duyệt đều tương thích.</small></p>
 <script>
 'use strict';
-const VERSION='2.0-alpha.26';
+const VERSION='2.0-alpha.27';
 const $=id=>document.getElementById(id),start=$('start'),abort=$('abort'),download=$('download'),summary=$('summary'),list=$('results'),meter=$('meter');
 let report=null,frame=null,bridge=null,aborted=false,loadingCancel=null;
 const marker='QA_LOOP_STARTED';
@@ -29,7 +29,7 @@ const cases=[
  {id:'sqlite',name:'SQLite trong Python',code:'import sqlite3\nc=sqlite3.connect(":memory:")\nprint(c.execute("SELECT 42").fetchone()[0])\nc.close()',stdout:'42\n'},
  {id:'pk-data',name:'pk_data thật — import, dữ liệu dự phòng và xuất file (không mạng ngoài CDN)',code:'import pk_data\nassert "NY.GDP.PCAP.CD" in pk_data.INDICATORS\nassert pk_data._FALLBACK_WB["NY.GDP.PCAP.CD"]["VNM"][0] == 1684\npk_data.tai_xuong("qa-state.txt")',stdout:'[pk_data] File đã tạo: qa-state.txt. Bấm liên kết tải file trong kết quả.\n',file:'qa-state.txt',fileText:'Tiếng Việt'},
  {id:'plot',name:'Matplotlib — ảnh PNG',code:'import matplotlib.pyplot as plt\nplt.plot([1,2],[3,4])\nplt.show()\nprint("plot")',stdout:'plot\n',png:true},
- {id:'xlsx',name:'openpyxl — ghi, đọc lại ô và xuất XLSX',code:'from openpyxl import Workbook, load_workbook\nfrom js import pkWorkerDownload\nw=Workbook()\nw.active["A1"]=42\nw.save("qa.xlsx")\nassert load_workbook("qa.xlsx").active["A1"].value == 42\npkWorkerDownload("qa.xlsx")\nprint("file")',stdout:'file\n',file:'qa.xlsx',zip:true},
+ {id:'xlsx',name:'openpyxl — tải từ PyPI, ghi, đọc lại ô và xuất XLSX',code:'from openpyxl import Workbook, load_workbook\nfrom js import pkWorkerDownload\nw=Workbook()\nw.active["A1"]=42\nw.save("qa.xlsx")\nassert load_workbook("qa.xlsx").active["A1"].value == 42\npkWorkerDownload("qa.xlsx")\nprint("file")',stdout:'file\n',file:'qa.xlsx',zip:true},
  {id:'output-cap',name:'Giới hạn output',code:'print("A" * 80000)',stdoutLength:65536,stderrIncludes:'65.536'},
  {id:'stop',name:'Dừng chủ động sau khi code thực sự chạy',code:loopCode,error:'stopped',loop:true},
  {id:'after-stop',name:'Khởi động lại và mất file tạm sau dừng',code:'from pathlib import Path\nassert not Path("qa-state.txt").exists()\nprint(42)',stdout:'42\n'},

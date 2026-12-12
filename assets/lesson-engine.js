@@ -290,7 +290,7 @@ function pkRuntimeNote(out,text,cls='sysmsg'){const e=document.createElement('di
 function pkExplainRunError(out,err){
   const msg=String(err.message||err);pkRuntimeNote(out,'Lỗi / thông báo:\n'+msg,'err');
   if(err.kind==='package'){
-    pkRuntimeNote(out,'Lỗi tải thư viện, chưa phải lỗi cú pháp Python. Kiểm tra Internet/CDN, tên gói và xem thư viện có bản tương thích Pyodide hay không.','sysmsg');
+    pkRuntimeNote(out,'Lỗi tải thư viện, chưa phải lỗi cú pháp Python. openpyxl được tải từ PyPI khi cần (lần đầu cần Internet); kiểm tra kết nối PyPI/CDN. Các gói khác cần có bản tương thích Pyodide.','sysmsg');
   }else if(err.kind==='file'){
     pkRuntimeNote(out,'Không đọc được file trong môi trường Python hiện tại. Kiểm tra tên, đường dẫn và xem file còn trong phiên chạy hay không.','sysmsg');
   }else if(err.kind==='python'){
@@ -1121,7 +1121,7 @@ const TG_LOI = [
 if(PK_A04_QA){
  const qaBanner=document.createElement('p');qaBanner.textContent='CHẾ ĐỘ KIỂM TRA — không đọc hoặc lưu tiến độ thật.';qaBanner.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(qaBanner);
  window.pkA04Test=Object.freeze({
-  version:'2.0-alpha.26',memoryOnly:!store.persistent,
+  version:'2.0-alpha.27',memoryOnly:!store.persistent,
   request:(op,payload,onEvent)=>PKRuntime.request(op,{...payload,data:PK_DATA_PY},onEvent),
   cancel:()=>PKRuntime.cancel(),
   async editor(code,stdin){

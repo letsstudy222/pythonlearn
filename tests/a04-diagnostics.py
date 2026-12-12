@@ -71,7 +71,7 @@ with sync_playwright() as p:
  # Real production iframe bridge (with mock runtime), no persistent storage touches.
  page.set_content('<iframe title="test"></iframe>');page.locator('iframe').evaluate('(f,h)=>f.srcdoc=h',html);frame=page.frame_locator('iframe');frame.locator('.pk-study-head').wait_for(state='attached',timeout=20000)
  result=page.evaluate('''async()=>{const w=document.querySelector('iframe').contentWindow;const a=w.pkA04Test;const r=await a.editor('MOCK_INPUT','Lan\\n3');const e=await a.editor('MOCK_ERROR','');return {version:a.version,memory:a.memoryOnly,touches:w.qaStorageTouches,r,e};}''')
- assert result['version']=='2.0-alpha.26' and result['memory'] and result['touches']==0,result
+ assert result['version']=='2.0-alpha.27' and result['memory'] and result['touches']==0,result
  assert result['r']['ready'] and 'Lan|3' in result['r']['text'] and result['e']['ready'] and result['e']['errorHelp'],result
  assert frame.locator('.runner').count()==431
  assert not errors,errors;browser.close();print('PASS production QA-only bridge: editor success/error, 431 runners, no localStorage access, no pageerror (mock Python)')

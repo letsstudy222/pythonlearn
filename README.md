@@ -1,9 +1,9 @@
-# PythonLearn 2.0-alpha.26 — A04 acceptance candidate
-Bản tích lũy đầy đủ. A01–A03 đã hoàn thành theo phạm vi ghi trong PROJECT_STATUS.md. A04/A05/B06/B07 chưa nghiệm thu do chưa kiểm chứng CDN, Python thật và lưu trữ theo origin. Không khuyến nghị thay site học chính ở giai đoạn này.
+# PythonLearn 2.0-alpha.27 — A04 acceptance candidate
+Bản tích lũy đầy đủ. A01–A03 đã hoàn thành theo phạm vi ghi trong PROJECT_STATUS.md. A04 vẫn chưa nghiệm thu: báo cáo Chrome thật đạt 21/22; lỗi duy nhất là thiếu openpyxl. Alpha.27 bổ sung tải openpyxl có allowlist từ PyPI; cần chạy lại báo cáo. A05/B06/B07 chưa nghiệm thu. Không khuyến nghị thay site học chính ở giai đoạn này.
 
 ## Triển khai thử
 1. Giải nén. Tải `index.html`, `qa-runtime.html` và **toàn bộ thư mục `assets/`, `content/` và `projects/`** vào gốc repository GitHub Pages, giữ đúng đường dẫn. Các file Markdown và `tests/` chỉ phục vụ duy trì dự án. Không cần build. Không mở trực tiếp HTML qua file://; nếu đã có Python, chạy `python -m http.server 8000` trong thư mục giải nén và mở http://localhost:8000.
-2. Cần Internet để tải Pyodide, SQL và thư viện từ CDN. Bấm Chạy; mỗi lượt Python có 30 giây thực thi, thời gian tải riêng. Dừng/làm mới xóa file và biến tạm, không xóa bài làm. Tải kết quả trước khi dừng. Chỉ chạy code đáng tin cậy. Terminal là mô phỏng, lệnh chạy .py dùng Worker.
+2. Cần Internet để tải Pyodide, SQL và thư viện từ CDN; openpyxl 3.1.5 được tải theo nhu cầu từ PyPI (kèm et-xmlfile), không tự cài mọi package người học import. Bấm Chạy; mỗi lượt Python có 30 giây thực thi, thời gian tải riêng. Dừng/làm mới xóa file và biến tạm, không xóa bài làm. Tải kết quả trước khi dừng. Chỉ chạy code đáng tin cậy. Terminal là mô phỏng, lệnh chạy .py dùng Worker.
 3. `input()`: mở Dữ liệu cho input(), điền từng câu trả lời một dòng. Ô trống = không có dữ liệu; chọn tùy chọn nếu cần một dòng rỗng. Khi EOFError hãy bổ sung dữ liệu. Không nhập mật khẩu.
 4. Điều hướng: nhóm 01–03 là lộ trình chính hiện có, các nhóm Tự chọn không bắt buộc. HTTP/API và tự động hóa đã có bài A1–A4; AI Lab có bài AI1–AI11 (không tự gọi LLM trên web). Bài 1–10 mở luồng học chính mới trước; bấm Mở nội dung bổ sung để truy cập ví dụ và bài làm cũ. Tab di chuyển focus, Ctrl/⌘+] thụt lề, Ctrl/⌘+Enter chạy.
 5. Sao lưu: nhấn Sao lưu → Tải bản sao lưu (JSON). Xuất code khác mẫu, dấu hoạt động, bài gần nhất, cỡ chữ, trạng thái 11 chủ đề và code/kết quả hai dự án B06b/B07b; không xuất input, output hay file tạm. Khi nhập, chọn JSON, xem số mục, xác nhận Khôi phục. Merge ghi đè khóa có trong file, không xóa khóa thiếu. Nên xuất bản hiện tại trước khi nhập. Giới hạn 5 MiB/file, 256 KiB/code; file chứa code riêng tư không nên chia sẻ. Nếu storage bị chặn, chỉ lưu phiên; xuất file trước khi đóng trang. Không xóa localStorage khi cập nhật.
@@ -16,7 +16,7 @@ Bản tích lũy đầy đủ. A01–A03 đã hoàn thành theo phạm vi ghi tr
 - tests/a04-smoke.py: Worker thật + mock Pyodide. tests/a05-progress.py: Chromium DOM + mock Storage. Cần Playwright và Chromium để chạy test; không được tải bởi website.
 - PROJECT_STATUS.md, CURRICULUM.md, AUDIT.md: hướng phát triển, giáo trình, QA và blocker.
 
-Giữ ZIP alpha.26 mới nhất. Tiếp A04; tạm dừng D14 và mọi khối mới cho tới khi gate trước đạt. Không phát sinh tài khoản/API trả phí.
+Giữ ZIP alpha.27 mới nhất. Tiếp A04; tạm dừng D14 và mọi khối mới cho tới khi gate trước đạt. Không phát sinh tài khoản/API trả phí.
 
 6. Trên đầu mỗi bài, mở “Cần biết gì trước bài này? · Hỏi AI” để ôn điều kiện trước hoặc tạo yêu cầu gia sư. Đây là mẫu văn bản có thể chỉnh, không gọi AI. Trợ giảng giải lỗi theo quy tắc, không chẩn đoán chắc chắn.
 
@@ -113,7 +113,7 @@ AI10–AI11. Giải nén `projects/nha-nang-d13b.zip` riêng. `python -m unittes
 
 ## Alpha.26 — Cổng A04 hiện hành (ưu tiên hơn hướng dẫn alpha.25)
 1. Giải nén ZIP đồng bộ. Tải `index.html`, `qa-runtime.html`, toàn bộ `assets/`, `content/`, `projects/` giữ đúng cấu trúc lên GitHub Pages thử nghiệm. Không cần tải `tests/` hoặc Markdown để chạy web. Dùng cửa sổ riêng tư, không mở site chính cùng phiên. Nếu đã có Python, có thể chạy `python -m http.server 8000` tại thư mục giải nén và mở `http://localhost:8000/qa-runtime.html` trong cửa sổ riêng tư.
-2. Mở địa chỉ Pages của bản thử + `/qa-runtime.html`. Nhấn Bắt đầu kiểm tra, giữ tab hoạt động. 22 ca có thư viện lớn và một timeout 30 giây. Có thể bấm Dừng kiểm tra. Tải `pythonlearn-a04-report.json` dù đạt hay lỗi, gửi lại để chẩn đoán. Báo cáo có phiên bản, user-agent, viewport, secure context, hỗ trợ Worker/WebAssembly/fetch, gợi ý trạng thái mạng và dữ liệu kiểm tra mẫu khi lỗi; `navigator.onLine` chỉ là gợi ý, không chứng minh CDN truy cập được. Không có code người học. Kiểm tra nội dung trước khi gửi.
+2. Mở địa chỉ Pages của bản thử + `/qa-runtime.html`. Nhấn Bắt đầu kiểm tra, giữ tab hoạt động. 22 ca có thư viện lớn, openpyxl cài qua micropip/PyPI và một timeout 30 giây. Có thể bấm Dừng kiểm tra. Tải `pythonlearn-a04-report.json` dù đạt hay lỗi, gửi lại để chẩn đoán. Báo cáo có phiên bản, user-agent, viewport, secure context, hỗ trợ Worker/WebAssembly/fetch, gợi ý trạng thái mạng và dữ liệu kiểm tra mẫu khi lỗi; `navigator.onLine` chỉ là gợi ý, không chứng minh CDN truy cập được. Không có code người học. Kiểm tra nội dung trước khi gửi.
 3. QA mở iframe dùng chính trang học, PK_DATA_PY, controller và Worker; store RAM riêng, không đọc/ghi tiến độ thật. Kiểm tra namespace, file persistence trong phiên, file mất sau stop, UTF-8, streams, EOF, NumPy/Pandas/SQLite Python, xuất PNG/XLSX và editor. Không kiểm SQL wasm, storage reload, tự chấm, API kinh tế, mọi OS hoặc LLM.
 4. `python tests/a04-diagnostics.py [ZIP alpha.25]` chạy fixture kiểm tra trang QA và bridge DOM dùng mock Pyodide; `python tests/a04-smoke.py`, `python tests/a05-progress.py` hồi quy mock. A04 smoke bổ sung kiểm thử phân biệt lỗi tải package, lỗi cú pháp và lỗi đọc file bằng mock; không thay runtime thật. `tests/runtime-real.py` vẫn bị chặn tại localhost, CDN không phân giải được. A04 chưa nghiệm thu; không mở chương mới. Không thay production.
 

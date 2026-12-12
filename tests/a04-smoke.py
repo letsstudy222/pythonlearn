@@ -7,10 +7,12 @@ for name in ['legacy','study-ui','python-runtime']:html=html.replace(f'<link rel
 # Blob-backed worker uses production worker protocol with a mock Pyodide implementation; no real Python.
 mock=r'''
 self.importScripts=()=>{};
-let stdout,stderr,stdin,files=new Map();
+let stdout,stderr,stdin,files=new Map(),openpyxlInstallAttempts=0,openpyxlInstalled=false;
 const emit=(s,fn=stdout)=>fn.write(new TextEncoder().encode(s));
 self.loadPyodide=async()=>({FS:{writeFile(p,d){files.set(p,typeof d==='string'?new TextEncoder().encode(d):d)},stat(p){if(!files.has(p))throw Error('FileNotFoundError');return {size:files.get(p).length}},readFile(p){return files.get(p)}},
-setStdout(v){stdout=v},setStderr(v){stderr=v},setStdin(v){stdin=v},async loadPackagesFromImports(code){if(code.includes('qa_package_failure'))throw Error('Package qa_package_failure could not be loaded');if(code.includes('MOCK_SCAN_SYNTAX'))throw Error('SyntaxError: invalid syntax');},async loadPackage(){},runPython(s){if(s.startsWith('dict('))return {destroy(){}};},async runPythonAsync(s){
+setStdout(v){stdout=v},setStderr(v){stderr=v},setStdin(v){stdin=v},async loadPackagesFromImports(code){if(code.includes('qa_package_failure'))throw Error('Package qa_package_failure could not be loaded');if(code.includes('MOCK_SCAN_SYNTAX'))throw Error('SyntaxError: invalid syntax');},async loadPackage(name){if(name==='micropip')return;},pyimport(name){if(name!=='micropip')throw Error('unexpected pyimport '+name);return {install:async spec=>{openpyxlInstallAttempts++;if(spec!=='openpyxl==3.1.5')throw Error('unexpected package '+spec);if(openpyxlInstallAttempts===1)throw Error('mock PyPI unavailable');if(openpyxlInstallAttempts>2)throw Error('unexpected reinstall');openpyxlInstalled=true;},destroy(){}};},runPython(s){if(s.startsWith('dict('))return {destroy(){}};},async runPythonAsync(s){
+ if(s==='import openpyxl\nimport et_xmlfile'){if(!openpyxlInstalled)throw Error('ModuleNotFoundError: openpyxl');return;}
+ if(s.includes('from openpyxl import Workbook')){if(!openpyxlInstalled)throw Error('ModuleNotFoundError: openpyxl');files.set('qa.xlsx',new Uint8Array([80,75,3,4,1]));self.pkWorkerDownload('qa.xlsx');emit('xlsx-ok\\n');return;}
  if(s==='MOCK_LOOP'){while(true){} }
  if(s.includes('MOCK_SCAN_SYNTAX'))throw Error('SyntaxError: invalid syntax');
  if(s==='MOCK_ERROR'){emit('before error\n');throw Error('Traceback\n  File "<exec>", line 3, in <module>\nTypeError: example')}
@@ -50,6 +52,17 @@ with sync_playwright() as p:
  assert not missing_file['ok'] and missing_file['kind']=='file',missing_file
  ta.fill('import qa_package_failure');run.click();page.wait_for_function('!PKRuntime.busy()');assert 'Lỗi tải thư viện' in out.inner_text() and out.locator('.errhelp').count()==0
  print('package failure classification',package_result['kind'],'syntax classification',syntax_result['kind'],'missing file classification',missing_file['kind'],flush=True)
+ # openpyxl is not bundled in Pyodide 0.26.4. The worker must install only this
+ # allowlisted pure-Python package via micropip, distinguish a network failure,
+ # retry successfully, then reuse the installed package without another download.
+ xlsx_code='from openpyxl import Workbook\nprint("MOCK_XLSX")'
+ xlsx_fail=page.evaluate('''async(code)=>{let events=[];try{await PKRuntime.request('run',{code,lines:[],data:''},m=>events.push(m));return {ok:true,events};}catch(e){return {ok:false,kind:e.kind,message:e.message,events};}}''',xlsx_code)
+ assert not xlsx_fail['ok'] and xlsx_fail['kind']=='package' and 'openpyxl==3.1.5' in xlsx_fail['message'] and not any(e.get('type')=='output' for e in xlsx_fail['events']),xlsx_fail
+ xlsx_ok=page.evaluate('''async(code)=>{let events=[];try{await PKRuntime.request('run',{code,lines:[],data:''},m=>events.push(m));return {ok:true,events};}catch(e){return {ok:false,kind:e.kind,message:e.message,events};}}''',xlsx_code)
+ assert xlsx_ok['ok'] and any(e.get('type')=='output' and 'xlsx-ok' in e.get('text','') for e in xlsx_ok['events']) and any(e.get('type')=='file' and e.get('name')=='qa.xlsx' and list(e.get('bytes',[]))[:4]==[80,75,3,4] for e in xlsx_ok['events']),xlsx_ok
+ xlsx_cached=page.evaluate('''async(code)=>{try{await PKRuntime.request('run',{code,lines:[],data:''},()=>{});return {ok:true};}catch(e){return {ok:false,kind:e.kind,message:e.message};}}''',xlsx_code)
+ assert xlsx_cached['ok'],xlsx_cached
+ print('openpyxl optional install: failure classified, retry success, cached reuse PASS',flush=True)
  check('MOCK_OK','mock-ok')
  check('MOCK_INPUT','EOFError');assert r.locator('.pk-input').evaluate('(e)=>e.open');r.locator('.pk-input textarea').fill('Lan\n3');check('MOCK_INPUT','Lan|3');r.locator('.pk-input textarea').fill('Lan\n');check('MOCK_INPUT','Lan|');assert 'EOFError' not in out.inner_text()
  check('MOCK_EMPTY','không in gì');check('MOCK_SPAM','65.536');assert len(out.inner_text())<66000
