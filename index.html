@@ -15,13 +15,14 @@
 <body>
 <a class="pk-skip" href="#study-heading">Đến nội dung bài học</a>
 <button class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Mở danh sách bài học">☰ Bài học</button>
-<div class="scrim" id="scrim"></div>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 
 <div class="wrap">
 <!-- ============ SIDEBAR ============ -->
 <nav class="sidebar" id="sidebar" aria-label="Danh sách bài học">
+  <button type="button" id="pk-menu-close" aria-label="Đóng danh sách bài học">× Đóng danh sách</button>
   <div class="logo"><span class="py">&gt;_</span> PyKhởiĐầu</div>
-  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.26</p>
+  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.49</p>
 
   <div class="pk-nav-tools">
     <label for="pk-search">Tìm bài học</label>
@@ -29,7 +30,7 @@
     <p id="pk-search-result" role="status" hidden></p>
     <div class="pk-nav-note">Các dấu ✓ cũ ghi nhận hoạt động, chưa chứng minh thành thạo.</div>
   </div>
-<div class="pk-route-note"><b>Lộ trình chính</b><br>Học nhóm 01–03 theo thứ tự. HTTP/API đã có bài thực hành; tự động hóa, AI và sản phẩm mới đang được biên soạn. Các nhánh tự chọn không bắt buộc.</div>
+<div class="pk-route-note"><b>Lộ trình chính</b><br>Học nhóm 01–03 theo thứ tự. Học từ Python cơ bản đến dữ liệu, tự động hóa, AI và dự án sản phẩm. Các lab AI mô phỏng có ghi rõ; chạy thật theo hướng dẫn local khi cần. Các nhánh tự chọn không bắt buộc.</div>
 <button class="navtrack" type="button">01 · Bắt đầu &amp; Python nền tảng</button>
 <div class="navgroup">Khởi động</div>
 <button class="lesson-link" data-goto="l0"><span class="lnum">0</span> Đọc trước khi học <span class="tick">✓</span></button>
@@ -106,6 +107,16 @@
 <button class="lesson-link" data-goto="ai9"><span class="lnum">AI9</span> Vector, Embedding và đánh giá Retrieval <span class="tick">✓</span></button>
 <button class="lesson-link" data-goto="ai10"><span class="lnum">AI10</span> RAG — trả lời dựa trên tài liệu và dẫn nguồn <span class="tick">✓</span></button>
 <button class="lesson-link" data-goto="ai11"><span class="lnum">AI11</span> RAG Evaluation — thiếu bằng chứng, mâu thuẫn và an toàn <span class="tick">✓</span></button>
+<div class="navgroup">AI Lab — Agent và Workflow</div>
+<button class="lesson-link" data-goto="ai12"><span class="lnum">AI12</span> Workflow và Agent — vòng lặp có giới hạn <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="ai13"><span class="lnum">AI13</span> Agent — trạng thái, xác nhận và khôi phục <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="ai14"><span class="lnum">AI14</span> MCP — kết nối công cụ và kiểm soát quyền <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="ai15"><span class="lnum">AI15</span> Agent Capstone — từ bằng chứng đến bản nháp <span class="tick">✓</span></button>
+<div class="navgroup">Product Lab — Phát triển sản phẩm</div>
+<button class="lesson-link" data-goto="prod1"><span class="lnum">PR1</span> Thiết kế MVP — nhu cầu, hợp đồng và tiêu chí đạt <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="prod2"><span class="lnum">PR2</span> Backend FastAPI — API, SQLite và chống ghi trùng <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="prod3"><span class="lnum">PR3</span> Frontend — giao diện, Fetch và phục hồi yêu cầu <span class="tick">✓</span></button>
+<button class="lesson-link" data-goto="prod4"><span class="lnum">PR4</span> Gia cố local — bảo mật, kiểm thử và vận hành <span class="tick">✓</span></button>
 <button class="navtrack" type="button">Tự chọn · Python nâng cao</button>
 <div class="navgroup">Mở rộng sau nền tảng</div>
 <button class="lesson-link" data-goto="l20"><span class="lnum">20</span> Hàm nâng cao <span class="tick">✓</span></button>
@@ -161,9 +172,9 @@
 <noscript><p>Website cần JavaScript để mở giáo trình và Code Lab. Hãy bật JavaScript rồi tải lại.</p></noscript>
 <p id="pk-content-error" role="alert" hidden>Không tải được đầy đủ giáo trình. Hãy tải lại trang và kiểm tra các file trong thư mục content/.</p>
 <header class="pk-study-head" id="study-heading" tabindex="-1">
-  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / PHÒNG HỌC</span><span class="pk-version">2.0 alpha.26</span></div>
-  <p class="pk-runtime-note">Code Lab thử nghiệm · Có nút Dừng Python. Dừng/làm mới xóa file tạm, không xóa code đã lưu.</p>
-  <div class="pk-head-row pk-head-main"><div><div id="pk-track-name" class="pk-kicker">Lộ trình học</div><h1 id="pk-current-title">Bài học</h1><p id="pk-activity">Chưa ghi nhận hoạt động.</p></div><div class="pk-head-actions"><button type="button" id="pk-font" aria-pressed="false">Chữ lớn</button><button type="button" id="pk-help">Tra lỗi &amp; cú pháp</button><button type="button" id="pk-backup-open" aria-expanded="false" aria-controls="pk-backup">Sao lưu</button></div></div>
+  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / PHÒNG HỌC</span><span class="pk-version">2.0 alpha.49</span></div>
+  <p class="pk-runtime-note">Code Lab: tải runtime khi cần. Dừng/làm mới xóa file tạm, không xóa code đã lưu. Hãy sao lưu trước khi đổi thiết bị.</p>
+  <div class="pk-head-row pk-head-main"><div><div id="pk-track-name" class="pk-kicker">Lộ trình học</div><h1 id="pk-current-title">Bài học</h1><p id="pk-activity">Chưa ghi nhận hoạt động.</p></div><div class="pk-head-actions"><button type="button" id="pk-font" aria-pressed="false">Chữ lớn</button><button type="button" id="pk-help" aria-controls="tgPanel" aria-expanded="false" aria-haspopup="dialog">Tra lỗi &amp; cú pháp</button><button type="button" id="pk-backup-open" aria-expanded="false" aria-controls="pk-backup">Sao lưu</button></div></div>
   <div class="pk-head-row pk-bottom-row"><span id="pk-lesson-position"></span><div class="pk-mini-nav"><button type="button" id="pk-prev">← Trước</button><button type="button" id="pk-next">Tiếp →</button></div></div>
   <section id="pk-backup" class="pk-backup" hidden aria-labelledby="pk-backup-title"><h2 id="pk-backup-title">Sao lưu bài học</h2><p>Xuất code đang soạn, dấu hoạt động, bài gần nhất, cỡ chữ và đánh giá chương 1–2 thành file JSON. Dữ liệu nằm trên thiết bị của bạn; không gửi lên máy chủ. Không lưu file Python tạm, kết quả chạy hoặc dữ liệu input(). Không chia sẻ bản sao lưu nếu code có thông tin riêng tư.</p><p id="pk-backup-mode"></p><div class="pk-backup-actions"><button type="button" id="pk-export">Tải bản sao lưu</button><label for="pk-import-file">Chọn bản sao lưu (.json)</label><input type="file" id="pk-import-file" accept=".json,application/json"><button type="button" id="pk-import" disabled>Khôi phục dữ liệu</button></div><p id="pk-backup-preview"></p><p id="pk-backup-status" role="status" aria-live="polite"></p></section>
   <details class="pk-outline" id="pk-outline"><summary>Mục lục bài này</summary><div id="pk-outline-items"></div></details>
@@ -281,6 +292,14 @@
 <template data-pk-mount="ai9"></template>
 <template data-pk-mount="ai10"></template>
 <template data-pk-mount="ai11"></template>
+<template data-pk-mount="ai12"></template>
+<template data-pk-mount="ai13"></template>
+<template data-pk-mount="ai14"></template>
+<template data-pk-mount="ai15"></template>
+<template data-pk-mount="prod1"></template>
+<template data-pk-mount="prod2"></template>
+<template data-pk-mount="prod3"></template>
+<template data-pk-mount="prod4"></template>
 
 
 
@@ -447,9 +466,9 @@
 <div id="pystatus"><span class="spinner"></span><span id="pystatusText">Đang tải Python…</span></div>
 
 
-<button id="tgBtn" aria-label="Mở trợ giảng"><span class="tg-ico">?_</span> Trợ giảng</button>
-<div id="tgScrim"></div>
-<aside id="tgPanel" aria-label="Trợ giảng">
+<button id="tgBtn" aria-label="Mở trợ giảng" aria-controls="tgPanel" aria-expanded="false" aria-haspopup="dialog"><span class="tg-ico">?_</span> Trợ giảng</button>
+<div id="tgScrim" aria-hidden="true"></div>
+<aside id="tgPanel" aria-label="Trợ giảng" role="dialog" aria-hidden="true" inert>
   <div class="tg-head">
     <div>
       <h3>Trợ giảng</h3>
@@ -485,6 +504,7 @@
 <script src="content/data.js"></script>
 <script src="content/api.js"></script>
 <script src="content/ai.js"></script>
+<script src="content/product.js"></script>
 <script src="content/python-extra.js"></script>
 <script src="content/sql-extra.js"></script>
 <script src="content/pandas-extra.js"></script>
@@ -494,6 +514,7 @@
 <script src="content/english.js"></script>
 <script src="assets/content-mount.js"></script>
 <script src="assets/python-runtime.js"></script>
+<script src="assets/sql-runtime.js"></script>
 <script src="assets/lesson-engine.js"></script>
 <script src="assets/lesson-activities.js"></script>
 <script src="assets/b07-visual.js"></script>
