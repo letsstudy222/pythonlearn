@@ -28,6 +28,7 @@ const PKContent=(()=>{
    for(const a of anchors){const section=document.createElement('section');section.className='lesson';section.id=a.dataset.pkMount;a.replaceWith(section);}
    document.body.classList.add('pk-content-broken');document.getElementById('pk-content-error').hidden=false;
    document.getElementById('sidebar').inert=true;document.getElementById('study-heading').inert=true;
+   window.pkBoot?.issues.push(...errors.slice(0,12));
    console.error('PythonLearn content:',errors.join('; '));return false;
   }
   fragments.forEach(([a,fragment])=>a.replaceWith(fragment));return true;

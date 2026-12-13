@@ -16,7 +16,7 @@ function snapshot(){
  for(const k of activity){if(store.get(k)==='1')data[k]='1';}
  Object.assign(data,window.PKB06?.snapshot()||{},window.PKB07?.snapshot()||{});
  data.pk_ui_last_lesson=current;data.pk_ui_large_text=document.body.classList.contains('pk-large-text')?'1':'0';
- return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.49',exportedAt:new Date().toISOString(),data};
+ return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.50',exportedAt:new Date().toISOString(),data};
 }
 function parse(raw){
  if(typeof raw!=='string'||new Blob([raw]).size>MAX)throw Error('Bản sao lưu vượt 5 MiB.');
@@ -69,7 +69,7 @@ $('pk-import').addEventListener('click',()=>{
 // Expose diagnostics only in a valid, explicitly isolated QA iframe.
 if(PK_A05_PREFIX && !PK_A04_QA){
  const note=document.createElement('p');note.textContent='KIỂM TRA LƯU TRỮ — chỉ dùng khóa thử nghiệm riêng.';note.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(note);
- window.pkA05Test=Object.freeze({version:'2.0-alpha.49',prefix:PK_A05_PREFIX,persistent:store.persistent,
+ window.pkA05Test=Object.freeze({version:'2.0-alpha.50',prefix:PK_A05_PREFIX,persistent:store.persistent,
   keyOf:(selector)=>document.querySelector(selector)?.dataset.savekey,
   snapshot,read:key=>store.get(key),current:()=>current,done:()=>markDone('l2')});
 }

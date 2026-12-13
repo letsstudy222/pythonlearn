@@ -15,7 +15,7 @@ const PK_A05_PREFIX = window.parent !== window && PK_A05_QA && /^[a-f0-9]{32}$/.
 const store = (() => {           // localStorage an toàn (fallback bộ nhớ tạm)
   const mem = Object.create(null);
   const temporary=()=>({persistent:false,writeProbeOK:false,get:k=>mem[k]??null,set:(k,v)=>{mem[k]=v;},remove:k=>{delete mem[k];}});
-  if(PK_A04_QA || (PK_A05_QA&&!PK_A05_PREFIX)) return temporary();
+  if(PK_A04_QA || (PK_A05_QA&&!PK_A05_PREFIX) || document.body.classList.contains('pk-content-broken') || window.pkBoot?.issues.length) return temporary();
   const prefix=PK_A05_PREFIX||"", probe=prefix+"pythonlearn_probe_"+Math.random().toString(36).slice(2);
   let storage;
   try{storage=localStorage;storage.getItem(probe);}catch(e){return temporary();}
@@ -1147,7 +1147,7 @@ const TG_LOI = [
 if(PK_A04_QA){
  const qaBanner=document.createElement('p');qaBanner.textContent='CHẾ ĐỘ KIỂM TRA — không đọc hoặc lưu tiến độ thật.';qaBanner.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(qaBanner);
  window.pkA04Test=Object.freeze({
-  version:'2.0-alpha.49',memoryOnly:!store.persistent,
+  version:'2.0-alpha.50',memoryOnly:!store.persistent,
   request:(op,payload,onEvent)=>PKRuntime.request(op,{...payload,data:PK_DATA_PY},onEvent),
   cancel:()=>PKRuntime.cancel(),
   async sql(code,options={}){
