@@ -603,6 +603,23 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 .pk-core-software{min-width:0;max-width:100%}.pk-core-software>.exercise{background:#fff;border:1px solid #c8ded5;border-left:4px solid #176b68;box-shadow:none;border-radius:9px;padding:clamp(12px,2vw,20px);margin:18px 0 26px}
 .pk-expected .pk-sample-label{display:block;margin-top:9px;color:#345e56;font-size:12px;font-weight:700}
 
+/* Alpha.75: compact reading navigation. Optional tools are discoverable, not removed. */
+.pk-lesson-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.pk-lesson-jumps button{min-width:0;padding:6px;line-height:1.35;min-height:44px}
+.pk-lesson-jumps #pk-jump-read{background:#176b68;color:#fff;border-color:#176b68}
+.pk-lesson-jumps #pk-jump-read:hover{background:#125a57}
+.pk-study-tools{border-top:1px solid var(--line);padding-top:7px;margin-top:6px;color:#175653}
+.pk-study-tools>summary{font-weight:650;font-size:13px;cursor:pointer;min-height:36px;line-height:1.6;display:flex;align-items:center;gap:6px}
+.pk-study-tools .pk-head-actions{margin:5px 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk-study-tools .pk-head-actions button{min-width:0;overflow-wrap:anywhere}
+#pk-practice-picker{margin:10px 0}#pk-practice-picker[hidden]{display:none!important}
+#pk-practice-picker label{display:block;font-size:12px;font-weight:650;margin:3px 0}
+#pk-practice-picker>div{display:flex;gap:6px;align-items:stretch;min-width:0}
+#pk-practice-select{flex:1;min-width:0;width:0;max-width:100%;padding:8px;border:1px solid #b7cdca;border-radius:8px;background:white;color:var(--ink);font:inherit;font-size:13px}
+.lesson .runner,.lesson .exercise,.lesson .qz-item,.lesson .b06-check,.lesson h2,.lesson h1,#pk-finish-title,#lessonNav{scroll-margin-top:24px}
+@media(max-width:900px){.lesson .runner,.lesson .exercise,.lesson .qz-item,.lesson .b06-check,.lesson h2,.lesson h1,#pk-finish-title,#lessonNav{scroll-margin-top:66px}}
+@media(max-width:480px){.pk-plan:not([open])>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:9px 11px}.pk-plan:not([open])>summary .pk-plan-summary-title{grid-column:1}.pk-plan:not([open])>summary #pk-plan-summary{grid-column:1;text-align:left}.pk-plan:not([open])>summary::after{grid-column:2;grid-row:1/3;align-self:center}.pk-study-head .pk-bottom-row{flex-wrap:nowrap;gap:5px}.pk-study-head #pk-lesson-position{min-width:0;font-size:12px}.pk-mini-nav{flex-shrink:0;gap:4px}.pk-mini-nav button{white-space:nowrap;padding:5px 8px}.pk-study-tools>summary{min-height:40px}.pk-study-head .pk-runtime-note{margin:4px 0 6px}}
+
 </style>
 <style data-pk-bundle="assets/python-runtime.css">
 .pk-runtime-bar{position:fixed;z-index:180;bottom:12px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));padding:10px 12px;border:1px solid #a2b7cf;border-radius:12px;box-shadow:0 4px 24px #142b4533;background:#f3f7fd;color:#182d46;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;line-height:1.45}
@@ -622,7 +639,7 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 <nav class="sidebar" id="sidebar" aria-label="Danh sách bài học">
   <button type="button" id="pk-menu-close" aria-label="Đóng danh sách bài học">× Đóng danh sách</button>
   <div class="logo"><span class="py">&gt;_</span> PyKhởiĐầu</div>
-  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.73</p>
+  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.76</p>
 
   <div class="pk-nav-tools">
     <label for="pk-search">Tìm bài học</label>
@@ -772,14 +789,14 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 <noscript><p>Website cần JavaScript để mở giáo trình và Code Lab. Hãy bật JavaScript rồi tải lại.</p></noscript>
 <p id="pk-content-error" role="alert" hidden>Chưa khởi động được giáo trình. Hãy tải lại bằng Ctrl+F5; không xóa dữ liệu trình duyệt.</p>
 <header class="pk-study-head" id="study-heading" tabindex="-1">
-  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / KHÔNG GIAN HỌC</span><span class="pk-version">2.0 alpha.58</span></div>
-  <p class="pk-runtime-note">Học hôm nay → học theo bài → tự làm → đánh dấu cuối bài.</p>
+  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / KHÔNG GIAN HỌC</span><span class="pk-version">2.0 alpha.76</span></div>
+  <p class="pk-runtime-note">Đọc → tự làm → đánh dấu cuối bài.</p>
   <details id="pk-plan-panel" class="pk-plan" open>
     <summary><span class="pk-plan-summary-title"><strong>Học hôm nay</strong><small>Lịch cá nhân · 9 giờ/tuần</small></span><span id="pk-plan-summary">Đang tính lịch học...</span></summary>
     <div class="pk-plan-body">
       <div class="pk-plan-grid">
         <section class="pk-plan-agenda" aria-labelledby="pk-agenda-heading"><div class="pk-plan-eyebrow">NHIỆM VỤ</div><h2 id="pk-agenda-heading">Học gì tiếp?</h2><p id="pk-plan-load" class="pk-plan-load"></p><ol id="pk-plan-tasks"></ol><p id="pk-plan-hint"></p><p id="pk-plan-weak"></p><button type="button" id="pk-plan-go-lesson">Đến bài đang mở ↓</button></section>
-        <section class="pk-plan-metrics" aria-label="Tiến độ hôm nay và trong tuần"><div class="pk-plan-eyebrow">THỜI GIAN</div><p class="pk-plan-title" id="pk-plan-today"></p><div class="pk-plan-week-label"><span>Tuần này</span><strong id="pk-plan-week-value">0 / 540 phút</strong></div><progress id="pk-plan-progress" max="540" value="0" aria-label="Phút học tuần này, mục tiêu 540 phút"></progress><div id="pk-plan-week" class="pk-plan-week" aria-label="Số phút thực học theo ngày trong tuần"></div><p id="pk-plan-week-note"></p><div class="pk-plan-row pk-plan-adjust"><label for="pk-plan-target">Phút hôm nay</label><input id="pk-plan-target" type="number" min="0" max="480" step="1" inputmode="numeric"><button id="pk-plan-target-save" data-plan-write type="button">Áp dụng</button><button id="pk-plan-target-reset" data-plan-write type="button">Tự động</button></div></section>
+        <section class="pk-plan-metrics" aria-label="Tiến độ hôm nay và trong tuần"><div class="pk-plan-eyebrow">THỜI GIAN</div><p class="pk-plan-title" id="pk-plan-today"></p><div class="pk-plan-week-label"><span>Tuần này</span><strong id="pk-plan-week-value">0 / 540 phút</strong></div><progress id="pk-plan-progress" max="540" value="0" aria-label="Phút học tuần này, mục tiêu 540 phút"></progress><div id="pk-plan-week" class="pk-plan-week" aria-label="Số phút thực học theo ngày trong tuần"></div><p id="pk-plan-week-note"></p><p id="pk-plan-pending" hidden></p><div class="pk-plan-row pk-plan-adjust"><label for="pk-plan-target">Phút hôm nay</label><input id="pk-plan-target" type="number" min="0" max="480" step="1" inputmode="numeric"><button id="pk-plan-target-save" data-plan-write type="button">Áp dụng</button><button id="pk-plan-target-reset" data-plan-write type="button">Tự động</button></div></section>
       </div>
       <details class="pk-plan-log" id="pk-plan-log"><summary>Ghi kết quả / nhập giờ thủ công</summary><h2 id="pk-plan-record-title">Ghi kết quả học</h2>
       <div class="pk-plan-row"><label for="pk-plan-lesson">Bài vừa học/ôn</label><select id="pk-plan-lesson"></select><button id="pk-plan-current" type="button">Dùng bài đang mở</button></div>
@@ -796,11 +813,16 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
       </details>
     </div>
   </details>
-  <div class="pk-head-row pk-head-main"><div><div id="pk-track-name" class="pk-kicker">Lộ trình học</div><h1 id="pk-current-title">Bài học</h1><p id="pk-activity">Chưa ghi nhận hoạt động.</p></div><div class="pk-head-actions"><button type="button" id="pk-plan-record-open">Ghi buổi học</button><button type="button" id="pk-font" aria-pressed="false">Chữ lớn</button><button type="button" id="pk-help" aria-controls="tgPanel" aria-expanded="false" aria-haspopup="dialog">Tra lỗi &amp; cú pháp</button><button type="button" id="pk-backup-open" aria-expanded="false" aria-controls="pk-backup">Sao lưu</button></div></div>
+  <div class="pk-head-row pk-head-main"><div><div id="pk-track-name" class="pk-kicker">Lộ trình học</div><h1 id="pk-current-title">Bài học</h1><p id="pk-activity">Chưa ghi nhận hoạt động.</p></div></div>
+  <nav class="pk-lesson-jumps" aria-label="Đi đến phần của bài học"><button type="button" id="pk-jump-read">Đọc bài</button><button type="button" id="pk-jump-practice" disabled>Thực hành</button><button type="button" id="pk-jump-finish">Cuối bài</button></nav>
   <div class="pk-head-row pk-bottom-row"><span id="pk-lesson-position"></span><div class="pk-mini-nav"><button type="button" id="pk-prev">← Trước</button><button type="button" id="pk-next">Tiếp →</button></div></div>
+  <details id="pk-study-tools" class="pk-study-tools"><summary>Công cụ học &amp; hỗ trợ</summary>
+  <div class="pk-head-actions"><button type="button" id="pk-plan-record-open">Ghi buổi học</button><button type="button" id="pk-font" aria-pressed="false">Chữ lớn</button><button type="button" id="pk-help" aria-controls="tgPanel" aria-expanded="false" aria-haspopup="dialog">Tra lỗi &amp; cú pháp</button><button type="button" id="pk-backup-open" aria-expanded="false" aria-controls="pk-backup">Sao lưu</button></div>
+  <div id="pk-practice-picker" hidden><label for="pk-practice-select">Chọn ô thực hành chính</label><div><select id="pk-practice-select"></select><button type="button" id="pk-practice-go">Đến ô</button></div></div>
   <section id="pk-backup" class="pk-backup" hidden aria-labelledby="pk-backup-title"><h2 id="pk-backup-title">Sao lưu bài học</h2><p>Xuất code đang soạn, dấu hoạt động, bài gần nhất, cỡ chữ đánh giá chương 1–2 và lịch học thành file JSON. Dữ liệu nằm trên thiết bị của bạn; không gửi lên máy chủ. Không lưu file Python tạm, kết quả chạy hoặc dữ liệu input(). Không chia sẻ bản sao lưu nếu code có thông tin riêng tư.</p><p id="pk-backup-mode"></p><div class="pk-backup-actions"><button type="button" id="pk-export">Tải bản sao lưu</button><label for="pk-import-file">Chọn bản sao lưu (.json)</label><input type="file" id="pk-import-file" accept=".json,application/json"><button type="button" id="pk-import" disabled>Khôi phục dữ liệu</button></div><p id="pk-backup-preview"></p><p id="pk-backup-status" role="status" aria-live="polite"></p></section>
   <details class="pk-chapter" id="pk-chapter-checks"><summary>Ôn tập và kiểm tra chương</summary><p>Kiểm tra kiến thức theo chương, khác với lịch ôn từng bài trong Study Planner.</p><div id="pk-chapter-actions"></div></details>
   <details class="pk-outline" id="pk-outline"><summary>Mục lục bài này</summary><div id="pk-outline-items"></div></details>
+  </details>
   
 </header>
 
@@ -1081,6 +1103,7 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
   <h3 id="pk-finish-title">Kết thúc bài học</h3>
   <p id="pk-finish-guide">Bạn đã tự giải thích được kiến thức chính và tự làm bài tập chưa?</p>
   <button type="button" id="pk-finish-tick" aria-pressed="false">✓ Đánh dấu đã học xong</button>
+  <button type="button" id="pk-finish-review" hidden>Ghi kết quả ôn tập</button>
   <p id="pk-finish-status" role="status" aria-live="polite"></p>
   <p class="pk-finish-note">Đánh dấu không cộng thêm phút học. Đồng hồ vẫn chạy đến khi bạn chốt phiên. Lịch ôn tự cập nhật.</p>
 </section>
@@ -1130,7 +1153,7 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 </aside>
 
 <script id="pk-boot-start">
-window.pkBoot={version:'2.0-alpha.73',ready:false,issues:[],modules:0,lessons:0,runners:0};
+window.pkBoot={version:'2.0-alpha.76',ready:false,issues:[],modules:0,lessons:0,runners:0};
 window.pkBootError=function(e){const t=e.target;if(t?.tagName==='SCRIPT'&&t.src){try{const u=new URL(t.src);if(u.origin===location.origin)pkBoot.issues.push('Không tải được '+u.pathname.split('/').slice(-2).join('/'));}catch(_){}}else if(e instanceof ErrorEvent){pkBoot.issues.push('Lỗi JavaScript khi khởi động: '+String(e.message).slice(0,180));}};
 window.addEventListener('error',window.pkBootError,true);
 </script>
@@ -1411,20 +1434,25 @@ self.onmessage=async ({data:m})=>{
  const lost='File/biến tạm trong Python đã bị xóa; code và tiến độ học đã lưu không bị xóa.';
  function notify(text){bar.hidden=false;status.textContent=text;stop.hidden=!job;reset.hidden=!!job;dismiss.hidden=!!job;}
  function dispose(){if(worker){worker.terminate();worker=null;}}
- function end(err){const j=job;if(!j)return;job=null;clearTimeout(j.timer);clearTimeout(j.total);if(err){notify(err.kind==='python'?'Python báo lỗi. Xem chi tiết ở kết quả của bài đang chạy.':err.message.slice(0,260));j.reject(err);}else{notify('Python sẵn sàng · file tạm còn trong phiên hiện tại.');j.resolve();}}
+ function end(err){const j=job;if(!j)return;job=null;clearTimeout(j.timer);clearTimeout(j.total);clearTimeout(j.retryTimer);if(err){notify(err.kind==='python'?'Python báo lỗi. Xem chi tiết ở kết quả của bài đang chạy.':err.message.slice(0,260));j.reject(err);}else{notify('Python sẵn sàng · file tạm còn trong phiên hiện tại.');j.resolve();}}
  function fail(reason,kind='runtime'){dispose();const err=new Error(reason+' '+lost);err.kind=kind;end(err);}
- function timer(ms){clearTimeout(job.timer);job.timer=setTimeout(()=>fail('Đã dừng do quá thời gian cho phép.','timeout'),ms);}
+ function timer(ms){const j=job;clearTimeout(j.timer);j.timer=setTimeout(()=>{if(job!==j)return;const hint=j.phase==='running'?'Đã dừng do quá thời gian cho phép.':'Đã dừng do quá thời gian tải hoặc chuẩn bị Python. Kiểm tra mạng/CDN rồi bấm Chạy lại.';fail(hint,'timeout');},ms);}
+ // Only retry a confirmed initialization failure, before any learner code runs.
+ function sendJob(j){try{if(!worker)worker=spawn();timer(180000);worker.postMessage({id:j.id,op:j.op,...j.payload});}catch(e){fail('Không mở được Web Worker. Hãy dùng GitHub Pages hoặc máy chủ localhost, không mở trực tiếp file HTML.');}}
+ function retryLoad(){const j=job;if(!j||j.retries||j.phase!=='loading'||!['run','preload'].includes(j.op))return false;
+  j.retries++;dispose();clearTimeout(j.timer);const text='Tải Python chưa thành công · đang thử lại một lần…';notify(text);j.onEvent({type:'phase',phase:'loading',text});
+  j.retryTimer=setTimeout(()=>{if(job===j)sendJob(j);},600);return true;
+ }
  function spawn(){const w=new Worker(workerURL());w.onmessage=e=>{
   if(w!==worker||!job||e.data?.id!==job.id)return;const m=e.data;
-  try{if(m.type==='phase'){notify(m.text);job.onEvent(m);timer(m.phase==='running'?30000:180000);}
-  else if(m.type==='done')end();else if(m.type==='error'){if(m.stage==='loading'){fail('Không tải được Python. Kiểm tra kết nối mạng hoặc CDN rồi thử lại.');}else{const e=new Error(m.message);e.kind=({packages:'package',execute:'python',file:'file',setup:'runtime',plot:'runtime'})[m.stage]||'runtime';end(e);}}else job.onEvent(m);}
+  try{if(m.type==='phase'){job.phase=m.phase;notify(m.text);job.onEvent(m);timer(m.phase==='running'?30000:180000);}
+  else if(m.type==='done')end();else if(m.type==='error'){if(m.stage==='loading'){if(!retryLoad())fail('Không tải được Python. Kiểm tra kết nối mạng hoặc CDN rồi bấm Chạy lại. Không cần tải lại trang.','load');}else{const e=new Error(m.message);e.kind=({packages:'package',execute:'python',file:'file',setup:'runtime',plot:'runtime'})[m.stage]||'runtime';end(e);}}else job.onEvent(m);}
   catch(e){fail('Không xử lý được kết quả Python.');}
  };w.onerror=e=>{if(w===worker){e.preventDefault();fail('Không tải hoặc không khởi động được Python. Kiểm tra Internet, mở website bằng HTTPS/localhost và thử lại.');}};
  w.onmessageerror=()=>{if(w===worker)fail('Không đọc được dữ liệu từ Python.');};return w;}
  function request(op,payload,onEvent=()=>{}){if(job){const e=new Error('Một tác vụ Python đang chạy. Hãy đợi hoàn tất hoặc nhấn Dừng Python.');e.kind='busy';return Promise.reject(e);}
-  return new Promise((resolve,reject)=>{job={id:++next,resolve,reject,onEvent,timer:null,total:null};notify('Đang chuẩn bị Python…');
-  try{if(!worker)worker=spawn();timer(180000);job.total=setTimeout(()=>fail('Đã dừng vì vượt tổng thời gian 5 phút.','timeout'),300000);worker.postMessage({id:job.id,op,...payload});}
-  catch(e){fail('Không mở được Web Worker. Hãy dùng GitHub Pages hoặc máy chủ localhost, không mở trực tiếp file HTML.');}});}
+  return new Promise((resolve,reject)=>{job={id:++next,resolve,reject,onEvent,op,payload,phase:'loading',retries:0,timer:null,total:null,retryTimer:null};notify('Đang chuẩn bị Python…');
+  job.total=setTimeout(()=>fail('Đã dừng vì vượt tổng thời gian 5 phút.','timeout'),300000);sendJob(job);});}
  function cancel(){if(job)fail('Bạn đã dừng Python.','stopped');}
  stop.addEventListener('click',cancel);reset.addEventListener('click',()=>{if(job)return;if(!confirm('Làm mới Python sẽ xóa file và biến tạm trong phiên. Code đã lưu không bị xóa. Tiếp tục?'))return;dispose();notify('Đã làm mới môi trường. Lần chạy tiếp theo sẽ tải Python.');});dismiss.addEventListener('click',()=>{bar.hidden=true;});
  window.PKRuntime={request,cancel,busy:()=>!!job};
@@ -1436,9 +1464,11 @@ self.onmessage=async ({data:m})=>{
 (()=>{'use strict';
  const scriptURL=document.currentScript?.src;let worker=null,job=null,next=0;
  const dispose=()=>{if(worker){worker.terminate();worker=null;}};
- function end(error,results,discard=false){const j=job;if(!j)return;job=null;clearTimeout(j.timer);clearTimeout(j.total);if(discard)dispose();error?j.reject(error):j.resolve(results);}
+ function end(error,results,discard=false){const j=job;if(!j)return;job=null;clearTimeout(j.timer);clearTimeout(j.total);clearTimeout(j.retryTimer);if(discard)dispose();error?j.reject(error):j.resolve(results);}
  function fail(kind,message){end(Object.assign(Error(message),{kind}),null,true);}
- function arm(ms){clearTimeout(job.timer);job.timer=setTimeout(()=>fail('timeout','Đã dừng SQL do quá thời gian cho phép. Dữ liệu mẫu sẽ được tạo lại khi chạy tiếp.'),ms);}
+ function arm(ms){const j=job;clearTimeout(j.timer);j.timer=setTimeout(()=>{if(job===j)fail('timeout',j.running?'Đã dừng SQL do quá thời gian cho phép. Dữ liệu mẫu sẽ được tạo lại khi chạy tiếp.':'Đã dừng do quá thời gian tải SQLite. Kiểm tra mạng/CDN rồi bấm Chạy lại.');},ms);}
+ function sendJob(j){try{if(!worker)worker=spawn();arm(60000);worker.postMessage({id:j.id,op:'run',code:j.code,seed:j.seed});}catch(e){fail('runtime','Không mở được SQL Worker. Dùng HTTPS/localhost, không mở file HTML trực tiếp.');}}
+ function retryLoad(){const j=job;if(!j||j.retries||j.running)return false;j.retries++;dispose();clearTimeout(j.timer);j.onPhase('retrying');j.retryTimer=setTimeout(()=>{if(job===j)sendJob(j);},600);return true;}
  function spawn(){const w=new Worker(window.pkWorkerURL('sql'));
   w.onmessage=({data:m})=>{if(w!==worker||!job||m?.id!==job.id)return;
    try{if(m.type==='phase'){
@@ -1446,7 +1476,7 @@ self.onmessage=async ({data:m})=>{
      else if(m.phase==='loading'&&!job.running)job.onPhase('loading');
     }else if(m.type==='done'&&Array.isArray(m.results)){end(null,m.results);}
     else if(m.type==='error'){const kind=m.kind||'runtime';// Discard the worker after any error: an interrupted statement iterator may retain WASM allocations.
-     end(Object.assign(Error(m.message),{kind}),null,true);}
+     if(kind!=='load'||!retryLoad())end(Object.assign(Error(m.message),{kind}),null,true);}
     else fail('runtime','Không đọc được phản hồi SQL.');
    }catch(e){fail('runtime','Không xử lý được phản hồi SQL.');}
   };
@@ -1455,8 +1485,8 @@ self.onmessage=async ({data:m})=>{
  }
  function request(code,seed,onPhase=()=>{}){
   if(job)return Promise.reject(Object.assign(Error('Một truy vấn SQL đang chạy. Dừng truy vấn đó hoặc thử lại sau.'),{kind:'busy'}));
-  return new Promise((resolve,reject)=>{job={id:++next,resolve,reject,onPhase,running:false,timer:null,total:null};
-   try{if(!worker)worker=spawn();arm(60000);job.total=setTimeout(()=>fail('timeout','Đã dừng SQL do vượt tổng thời gian 75 giây.'),75000);worker.postMessage({id:job.id,op:'run',code,seed});}catch(e){fail('runtime','Không mở được SQL Worker. Dùng HTTPS/localhost, không mở file HTML trực tiếp.');}
+  return new Promise((resolve,reject)=>{job={id:++next,resolve,reject,onPhase,code,seed,retries:0,running:false,timer:null,total:null,retryTimer:null};
+   job.total=setTimeout(()=>fail('timeout','Đã dừng SQL do vượt tổng thời gian 75 giây.'),75000);sendJob(job);
   });
  }
  function cancel(){if(job)fail('stopped','Bạn đã dừng SQL. Dữ liệu mẫu sẽ được tạo lại ở lần chạy tiếp theo.');}
@@ -1803,7 +1833,9 @@ let pkActiveRunner=null;
 function pkRuntimeNote(out,text,cls='sysmsg'){const e=document.createElement('div');e.className='pk-runtime-note '+cls;e.textContent=text;out.append(e);return e;}
 function pkExplainRunError(out,err){
   const msg=String(err.message||err);pkRuntimeNote(out,'Lỗi / thông báo:\n'+msg,'err');
-  if(err.kind==='package'){
+  if(err.kind==='load'){
+    pkRuntimeNote(out,'Code chưa được thực thi. Bấm Chạy lại sau khi kiểm tra Internet/CDN; không cần tải lại trang hoặc xóa tiến độ.');
+  }else if(err.kind==='package'){
     pkRuntimeNote(out,'Lỗi tải thư viện, chưa phải lỗi cú pháp Python. openpyxl được tải từ PyPI khi cần (lần đầu cần Internet); kiểm tra kết nối PyPI/CDN. Các gói khác cần có bản tương thích Pyodide.','sysmsg');
   }else if(err.kind==='file'){
     pkRuntimeNote(out,'Không đọc được file trong môi trường Python hiện tại. Kiểm tra tên, đường dẫn và xem file còn trong phiên chạy hay không.','sysmsg');
@@ -1900,19 +1932,25 @@ async function runSqlCode(runner, onPhase=()=>{}){
   statusEl.classList.remove('ready');statusEl.classList.add('show');statusText.textContent='Đang chuẩn bị SQLite…';
   out.textContent='Đang chuẩn bị SQLite…';
   try{
-    const results=await PKSQL.request(ta.value,SEED_SQL,phase=>{const text=phase==='loading'?'Đang tải SQLite…':'Đang chạy SQL…';statusText.textContent=text;out.textContent=text;onPhase(phase);});
+    const results=await PKSQL.request(ta.value,SEED_SQL,phase=>{const text=phase==='retrying'?'Tải SQLite chưa thành công · đang thử lại một lần…':phase==='loading'?'Đang tải SQLite…':'Đang chạy SQL…';statusText.textContent=text;out.textContent=text;onPhase(phase);});
     out.textContent='';
     if(!results.length)out.textContent='✅ Lệnh chạy thành công (không có bảng kết quả — thường gặp với INSERT/UPDATE/DELETE). Thêm một câu SELECT phía sau dấu ; để xem dữ liệu.';
     else results.forEach(r=>out.appendChild(renderSqlTable(r)));
     markDone(runner.dataset.lesson);
   }catch(err){
     out.textContent='';const el=document.createElement('span');el.className='err';runner.dataset.sqlError=err.kind||'runtime';
-    el.textContent=(err.kind==='sql'?'❌ Lỗi SQL: ':err.kind==='load'?'Không tải được SQLite — kiểm tra mạng rồi thử lại. ':err.kind==='limit'?'Giới hạn SQL: ':'')+(err.message||err);out.append(el);
+    el.textContent=(err.kind==='sql'?'❌ Lỗi SQL: ':err.kind==='load'?'Không tải được SQLite — kiểm tra mạng rồi thử lại. ':err.kind==='limit'?'Giới hạn SQL: ':'')+(err.message||err);out.append(el);if(err.kind==='load')pkRuntimeNote(out,'Chưa thực thi truy vấn. Bấm Chạy lại sau khi kiểm tra Internet/CDN; không cần tải lại trang.');
   }finally{btn.disabled=false;reset.disabled=false;stop.hidden=true;sqlStop.hidden=true;statusEl.classList.remove('show');pkSqlRunner=null;}
 }
 
 /* ===== Tự lưu code người học (localStorage) ===== */
 const pkSaveTimers = new Map();
+const pkSavePending = new Map();
+function pkCancelSave(key){clearTimeout(pkSaveTimers.get(key));pkSaveTimers.delete(key);pkSavePending.delete(key);}
+function pkFlushCode(){for(const save of [...pkSavePending.values()])save();}
+// One shared lifecycle handler instead of one pagehide listener per runner.
+window.addEventListener('pagehide',pkFlushCode);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pkFlushCode();});
 function pkRunnerKey(runner, idx){
   if(runner.dataset.codeKey) return runner.dataset.codeKey;
   const title = (runner.querySelector(".runner-title")?.textContent || "").trim().replace(/\s+/g,"_");
@@ -1931,7 +1969,7 @@ function pkStorageWarning(text){
 function pkResetRunner(r){
   const ta=r.querySelector('textarea.code'),key=ta.dataset.savekey;
   try{store.remove(key);}catch(e){pkMarkSaved(r,'error');pkStorageWarning('Không đặt lại được: bản lưu không xóa được. Code đang soạn được giữ nguyên.');return false;}
-  clearTimeout(pkSaveTimers.get(key));pkSaveTimers.delete(key);
+  pkCancelSave(key);
   ta.value=ta.dataset.initial;pkMarkSaved(r,'');pkClearOutput(r.querySelector('.out'));ta.dispatchEvent(new Event('pk-editor-update'));return true;
 }
 function pkClearAllSaved(){
@@ -1954,18 +1992,18 @@ document.querySelectorAll(".runner").forEach(runner => {
   if(saved !== null && saved !== ta.dataset.initial){ ta.value = saved; pkMarkSaved(runner, "restored"); }
   ta.rows = Math.max(ta.rows, ta.value.split("\n").length);
   function saveCode(){
-    clearTimeout(pkSaveTimers.get(key)); pkSaveTimers.delete(key);
+    pkCancelSave(key);
     try{
       if(ta.value === ta.dataset.initial){ store.remove(key); pkMarkSaved(runner,""); }
       else { store.set(key, ta.value); pkMarkSaved(runner, "saved"); }
-    }catch(e){pkMarkSaved(runner,"error");}
+    }catch(e){pkMarkSaved(runner,"error");pkSavePending.set(key,saveCode);pkStorageWarning("Có ô code chưa lưu được. Giữ trang mở, sao lưu hoặc sao chép code trước khi đóng.");}
   }
   ta.addEventListener("input", () => {
     clearTimeout(pkSaveTimers.get(key));
+    pkSavePending.set(key,saveCode);
     pkSaveTimers.set(key, setTimeout(saveCode, 350));
   });
-  ta.addEventListener("blur",()=>{if(pkSaveTimers.has(key))saveCode();});
-  window.addEventListener("pagehide",()=>{if(pkSaveTimers.has(key))saveCode();});
+  ta.addEventListener("blur",()=>{if(pkSavePending.has(key))saveCode();});
   const isSQL=runner.classList.contains('sqlrun');
   if(!isSQL){
     const actions=runner.querySelector('.runner-actions');
@@ -2614,7 +2652,7 @@ const TG_LOI = [
 if(PK_A04_QA){
  const qaBanner=document.createElement('p');qaBanner.textContent='CHẾ ĐỘ KIỂM TRA — không đọc hoặc lưu tiến độ thật.';qaBanner.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(qaBanner);
  window.pkA04Test=Object.freeze({
-  version:'2.0-alpha.73',memoryOnly:!store.persistent,
+  version:'2.0-alpha.76',memoryOnly:!store.persistent,
   request:(op,payload,onEvent)=>PKRuntime.request(op,{...payload,data:PK_DATA_PY},onEvent),
   cancel:()=>PKRuntime.cancel(),
   async sql(code,options={}){
@@ -2745,6 +2783,27 @@ function filter(){
 }
 $('pk-search').addEventListener('input',filter);$('pk-clear-search').addEventListener('click',()=>{$('pk-search').value='';filter();$('pk-search').focus();});
 function refreshActivity(){const n=links.filter(l=>l.classList.contains('done')).length;const done=store.get('done_'+current)==='1';$('pk-activity').textContent=`${done?'Đã ghi nhận hoạt động ở mục này':'Chưa ghi nhận hoạt động ở mục này'} · ${n}/${links.length} mục có dấu ✓ (không phải điểm thành thạo)`;links.forEach(l=>{l.setAttribute('aria-label',l.textContent.replace('✓','').trim()+(l.classList.contains('done')?' — đã có hoạt động':''));});window.pkLessonFinish?.refresh();}
+// A direct jump never executes code, opens solutions, records time or changes mastery.
+let practiceTargets=[];
+const mainPart=el=>!el.closest('details,.xpane,[hidden],.pk-deeper,.pk-read-more');
+function jumpTo(el){
+ if(!el||!el.getClientRects().length)return;
+ const panel=$('pk-plan-panel');if(panel)panel.open=false;
+ el.tabIndex=-1;el.scrollIntoView({block:'start',behavior:'auto'});el.focus({preventScroll:true});
+}
+function refreshJumps(section){
+ const read=$('pk-jump-read'),practice=$('pk-jump-practice'),finish=$('pk-jump-finish'),picker=$('pk-practice-picker'),select=$('pk-practice-select');
+ practiceTargets=[...section.querySelectorAll('.runner')].filter(mainPart);
+ const exercise=[...section.querySelectorAll('.qz-item,.exercise,.b06-check')].find(mainPart);
+ const first=practiceTargets[0]||exercise;
+ read.onclick=()=>jumpTo(section.querySelector('h2,h1')||section);
+ practice.disabled=!first;practice.textContent=practiceTargets.length?'Thực hành':exercise?'Bài tập':'Thực hành';
+ practice.onclick=()=>jumpTo(first);
+ finish.onclick=()=>jumpTo(!$('pk-lesson-finish').hidden?$('pk-finish-title'):$('lessonNav'));
+ picker.hidden=practiceTargets.length<2;select.replaceChildren();
+ practiceTargets.forEach((r,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${i+1}. ${r.querySelector('.runner-title')?.textContent.trim()||'Ô thực hành'}`;select.append(o);});
+ $('pk-practice-go').onclick=()=>jumpTo(practiceTargets[Number(select.value)]);
+}
 function refresh(){
  if($('pk-search').value){$('pk-search').value='';filter();}
  const l=links.find(x=>x.dataset.goto===current);const m=groupOf.get(l);const path=pkPathFor(current), i=path.indexOf(current);const section=$(current);
@@ -2754,7 +2813,7 @@ function refresh(){
  const items=$('pk-outline-items');items.replaceChildren();$('pk-outline').open=false;
  const hs=[...section.querySelectorAll('h3,.a02-part h4')].filter(h=>!h.closest('details,.xpane,[hidden]'));
  for(const h of hs){let b=document.createElement('button');b.type='button';b.textContent=h.textContent.trim();b.addEventListener('click',()=>{h.tabIndex=-1;h.scrollIntoView({block:'start'});h.focus({preventScroll:true});});items.append(b);}
- $('pk-outline').hidden=!hs.length;refreshActivity();try{store.set('pk_ui_last_lesson',current);}catch(e){}
+ $('pk-outline').hidden=!hs.length;refreshJumps(section);refreshActivity();try{store.set('pk_ui_last_lesson',current);}catch(e){}
 }
 window.pkStudyUI={refresh,refreshActivity};
 $('pk-prev').addEventListener('click',()=>{$('btnPrev').click();$('study-heading').focus();});$('pk-next').addEventListener('click',()=>{$('btnNext').click();$('study-heading').focus();});
@@ -2781,7 +2840,7 @@ for(const r of document.querySelectorAll('.runner')){
 }
 for(const t of document.querySelectorAll('.lesson table')){if(t.closest('.a02-table,.pk-table-scroll'))continue;const d=document.createElement('div');d.className='pk-table-scroll';d.tabIndex=0;d.setAttribute('role','region');d.setAttribute('aria-label','Bảng dữ liệu, có thể cuộn ngang');t.before(d);d.append(t);}
 // Existing lesson navigation retains all 80 entries. Restore only on bare URL, not explicit hashes.
-const last=store.get('pk_ui_last_lesson');if(!location.hash&&LESSONS.includes(last))showLesson(last,false);else refresh();
+const last=store.get('pk_ui_last_lesson');if(!location.hash&&LESSONS.includes(last))showLesson(last,false);else {refresh();if(LESSONS.includes(location.hash.slice(1)))$('pk-plan-panel').open=false;}
 })();
 
 </script>
@@ -3228,12 +3287,12 @@ const validSession=s=>typeof s==='string'&&/^[a-z0-9-]{12,80}$/.test(s);
 function validClock(c){return exact(c,['id','parts'])&&validSession(c.id)&&Array.isArray(c.parts)&&c.parts.length<=500&&c.parts.every(p=>exact(p,['day','id','ms'])&&validDay(p.day)&&index.has(p.id)&&integer(p.ms,1,28800000))&&c.parts.reduce((n,p)=>n+p.ms,0)<=28800000&&new Set(c.parts.map(p=>p.day+':'+p.id)).size===c.parts.length;}
 const eventMs=e=>e.kind==='timed'?e.ms:e.minutes*60000;
 const isReview=e=>e.kind==='review'||(e.kind==='check'&&e.result!=='ready');
-function totals(state,day){const start=monday(day),end=add(start,6),ms=Array(7).fill(0);for(const e of state.events)if(e.day>=start&&e.day<=end)ms[weekday(e.day)]+=eventMs(e);const days=ms.map(n=>Math.floor(n/60000));return {days,week:Math.floor(ms.reduce((a,b)=>a+b,0)/60000),today:days[weekday(day)],count:ms.filter(n=>n>0).length};}
+function totals(state,day){const start=monday(day),end=add(start,6),ms=Array(7).fill(0);for(const e of state.events)if(e.day>=start&&e.day<=end)ms[weekday(e.day)]+=eventMs(e);const days=ms.map(n=>Math.floor(n/60000));return {days,week:Math.floor(ms.reduce((a,b)=>a+b,0)/60000),today:days[weekday(day)],other:Math.floor(ms.reduce((n,v,i)=>n+(i===weekday(day)?0:v),0)/60000),count:ms.filter(n=>n>0).length};}
 function plan(state,day){
  const rs=records(state),t=totals(state,day),w=weekday(day);
  // Recompute from minutes actually recorded on other days, not from missed assignments.
- const other=t.week-t.today, remaining=Math.max(0,GOAL-other),future=Math.max(1,6-w);
- const suggested=w===6?0:Math.min(state.events.length?120:90,Math.ceil(remaining/future/5)*5);
+ const other=t.other, remaining=Math.max(0,GOAL-other),future=Math.max(1,6-w);
+ const suggested=w===6?0:Math.min(state.events.some(e=>e.day<day&&eventMs(e)>0)?120:90,Math.ceil(remaining/future/5)*5);
  const target=Object.hasOwn(state.overrides,day)?state.overrides[day]:suggested;
  const budget=Math.max(0,target-t.today);
  const due=[...rs].filter(([id,r])=>r.done&&r.due<=day&&r.last<day).sort((a,b)=>Number(b[1].weak)-Number(a[1].weak)||a[1].due.localeCompare(b[1].due)||index.get(a[0])-index.get(b[0]));
@@ -3266,8 +3325,8 @@ function button(text,fn){const b=document.createElement('button');b.type='button
 const title=id=>PKContent.get(id)?.title||id;
 const recall={l0:'Mở một ô Python, tự chạy một lệnh print rồi nói rõ code và output khác nhau thế nào.',dx0:'Tự mô tả mục tiêu dự án Nhà Nắng, dữ liệu vào, kết quả ra và một điều kiện đạt.',l1:'Không nhìn mẫu, viết 2 lệnh print với chữ và số; dự đoán từng dòng.',l2:'Tạo tên món, số lượng, giá và cờ miễn phí; dùng type() giải thích kiểu.',l3:'Tự tính tiền cho 3 món giá 20.000đ, rồi đổi số lượng và kiểm lại.',l4:'Tạo chuỗi tên món, dùng strip và f-string để in một thông báo.',l5:'Nhập số lượng từ input(), đổi sang int và giải thích vì sao input trả chuỗi.',l6:'Viết if/elif/else cho ba mức số lượng, tự thử giá trị biên.',l7:'Tính tổng từ một danh sách bằng for; giải thích khi nào while có thể không dừng.',l8:'Thêm, sửa và đọc một phần tử list; dự đoán chỉ số và độ dài.',l9:'Viết hàm nhận giá, số lượng rồi return tổng; thử với 0.',l10:'Tạo dict đơn hàng; giải thích khi nào chọn list, tuple, set.',l11:'Viết try/except khi đổi chữ sang int; thử input sai.',l12:'Ghi và đọc một file nhỏ bằng with open; giải thích khi nào file có thể mất.',m3:'Tái hiện một lỗi, đọc traceback, nêu giả thuyết, sửa một điểm và chạy test lại.',d5:'Nêu cách phân biệt thiếu, trùng, xung đột và giá trị 0; kiểm tổng trước/sau làm sạch.',s4:'Tự viết GROUP BY theo món, giải thích COUNT(*) và COUNT(cột).',s5:'Vẽ hai bảng nhỏ, dự đoán LEFT JOIN có NULL và số dòng đầu ra.',api4:'Giải thích vì sao chạy lại không được ghi trùng; nêu cách khôi phục nếu xuất báo cáo lỗi.',ai3:'Nêu hai lỗi AI có thể mắc và thiết kế một ca kiểm tra độc lập có tiêu chí rõ.',ai5:'Nêu một JSON đúng cú pháp nhưng sai schema; giải thích cách từ chối.',ai7:'Giải thích vì sao tool hợp lệ vẫn có thể sai quyền/phạm vi.',ai11:'Cho một nguồn hết hạn và một nguồn mâu thuẫn; giải thích khi nào trả unknown.',ai12:'So sánh workflow với agent; nêu điều kiện dừng khi hết bước.',ai14:'Nêu vai trò host, client, server MCP và lý do phải kiểm quyền ở host.',prod4:'Nêu một rủi ro khi mở server local ra mạng, một phép kiểm tra và cách sao lưu.'};
 function setSelection(id){if(selected!==id){if($('pk-plan-minutes').value.trim()!==''&&!confirm('Đổi bài sẽ bỏ số phút nhập tay chưa ghi. Bạn muốn tiếp tục?')){$('pk-plan-lesson').value=selected;return false;}$('pk-plan-minutes').value='';}selected=id;$('pk-plan-lesson').value=id;updateForm();return true;}
-function updateForm(){const r=records(state).get($('pk-plan-lesson').value),sel=$('pk-plan-result');const review=!!r?.done;const previous=sel.value;const options=review?[['practice','Luyện thêm, không đổi lịch ôn'],['again','Chưa nhớ / làm sai'],['hard','Cần gợi ý mới làm được'],['good','Tự nhớ và tự làm đúng']]:[['continue','Đang học, chưa tự làm được'],['ready','Đã tự giải thích và làm được']];sel.replaceChildren(...options.map(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;}));if(options.some(([v])=>v===previous))sel.value=previous;else if(review&&r.due<=day&&r.last<day)sel.value='again';$('pk-plan-record-title').textContent=review?'Ghi kết quả ôn tập':'Ghi kết quả học mới';$('pk-plan-prior').disabled=review||invalid||!!state.clock;$('pk-plan-minutes').disabled=!!state.clock;$('pk-plan-time-note').textContent=state.clock?'Phiên đồng hồ đang mở: chỉ ghi kết quả, không cộng phút lần nữa.':hasTimedToday($('pk-plan-lesson').value)?'Bài này đã có thời gian từ đồng hồ. Để trống phút nếu chỉ ghi kết quả; chỉ nhập phút học thêm ngoài đồng hồ.':'Nhập phút học ngoài đồng hồ hoặc bắt đầu phiên ở góc màn hình.';$('pk-plan-recall').textContent=review?('Không nhìn ví dụ/đáp án trước. '+(recall[$('pk-plan-lesson').value]||'Tự giải thích hai ý chính của bài và làm lại một bài vận dụng không nhìn lời giải.')+' Sau đó mở bài, chạy code/kiểm tra đáp án. Chỉ chọn “tự làm đúng” nếu không cần gợi ý.'):'Đọc phần chính, dự đoán code, chạy và tự sửa. Chỉ xác nhận hoàn thành khi tự giải thích được và làm bài vận dụng/kiểm tra của bài; việc đã chạy code trước đây không tự chuyển thành hoàn thành.';}
-function render(){if(qa||!panel)return;updateDay();const p=plan(state,day);$('pk-plan-summary').textContent=`Tuần ${p.week}/540 phút · ${p.count}/6 ngày có học · ${p.mainDone}/70 bài chính đã xong`;$('pk-plan-today').textContent=p.target===0?`Hôm nay: không có mục tiêu bắt buộc · ${p.today} phút đã học`:`Hôm nay ${p.today}/${p.target} phút · còn ${p.budget} phút theo kế hoạch`;$('pk-plan-progress').value=Math.min(GOAL,p.week);$('pk-plan-week-value').textContent=`${p.week} / 540 phút`;$('pk-plan-week-note').textContent=`Còn ${Math.max(0,GOAL-p.week)} phút trong tuần (thứ Hai–Chủ nhật). ${p.week>=GOAL?'Đã đạt mục tiêu tuần; có thể nghỉ hoặc học thêm.':'Không chuyển phút thiếu thành nợ tuần sau.'} ${p.due} bài đến hạn ôn, ${p.reviewDeferred} bài được lùi nếu thiếu thời gian.`;$('pk-plan-target').value=Object.hasOwn(state.overrides,day)?state.overrides[day]:p.suggested;
+function updateForm(){const r=records(state).get($('pk-plan-lesson').value),sel=$('pk-plan-result');const review=!!r?.done;const previous=sel.value;const due=review&&r.due<=day&&r.last<day;const options=review?[['practice','Luyện thêm, không đổi lịch ôn'],['again','Chưa nhớ / làm sai'],['hard','Cần gợi ý mới làm được'],['good','Tự nhớ và tự làm đúng']]:[['continue','Đang học, chưa tự làm được'],['ready','Đã tự giải thích và làm được']];sel.replaceChildren(...options.map(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;}));if(due){const prompt=document.createElement('option');prompt.value='';prompt.textContent='Chọn kết quả sau khi tự ôn';prompt.disabled=true;sel.prepend(prompt);}if(options.some(([v])=>v===previous))sel.value=previous;else if(due)sel.value='';$('pk-plan-record-title').textContent=review?'Ghi kết quả ôn tập':'Ghi kết quả học mới';$('pk-plan-prior').disabled=review||invalid||!!state.clock;$('pk-plan-minutes').disabled=!!state.clock;$('pk-plan-time-note').textContent=state.clock?'Phiên đồng hồ đang mở: chỉ ghi kết quả, không cộng phút lần nữa.':hasTimedToday($('pk-plan-lesson').value)?'Bài này đã có thời gian từ đồng hồ. Để trống phút nếu chỉ ghi kết quả; chỉ nhập phút học thêm ngoài đồng hồ.':'Nhập phút học ngoài đồng hồ hoặc bắt đầu phiên ở góc màn hình.';$('pk-plan-recall').textContent=review?('Không nhìn ví dụ/đáp án trước. '+(recall[$('pk-plan-lesson').value]||'Tự giải thích hai ý chính của bài và làm lại một bài vận dụng không nhìn lời giải.')+' Sau đó mở bài, chạy code/kiểm tra đáp án. Chỉ chọn “tự làm đúng” nếu không cần gợi ý.'):'Đọc phần chính, dự đoán code, chạy và tự sửa. Chỉ xác nhận hoàn thành khi tự giải thích được và làm bài vận dụng/kiểm tra của bài; việc đã chạy code trước đây không tự chuyển thành hoàn thành.';}
+function render(){if(qa||!panel)return;updateDay();const p=plan(state,day);$('pk-plan-summary').textContent=`Tuần ${p.week}/540 phút · ${p.count}/6 ngày có học · ${p.mainDone}/70 bài chính đã xong`;$('pk-plan-today').textContent=p.target===0?`Hôm nay: không có mục tiêu bắt buộc · ${p.today} phút đã học`:`Hôm nay ${p.today}/${p.target} phút · còn ${p.budget} phút theo kế hoạch`;$('pk-plan-progress').value=Math.min(GOAL,p.week);$('pk-plan-week-value').textContent=`${p.week} / 540 phút`;$('pk-plan-week-note').textContent=`Còn ${Math.max(0,GOAL-p.week)} phút trong tuần (thứ Hai–Chủ nhật). ${p.week>=GOAL?'Đã đạt mục tiêu tuần; có thể nghỉ hoặc học thêm.':'Không chuyển phút thiếu thành nợ tuần sau.'} ${p.due} bài đến hạn ôn, ${p.reviewDeferred} bài được lùi nếu thiếu thời gian.`;if(document.activeElement!==$('pk-plan-target'))$('pk-plan-target').value=Object.hasOwn(state.overrides,day)?state.overrides[day]:p.suggested;
  const rs=records(state),remain=idOrder.filter(id=>!rs.get(id)?.done).reduce((n,id)=>n+Math.max(15,estimate(id)-(rs.get(id)?.minutes||0)),0);const mainRemain=PK_PATHS[0].filter(id=>!rs.get(id)?.done).reduce((n,id)=>n+Math.max(15,estimate(id)-(rs.get(id)?.minutes||0)),0);$('pk-plan-forecast').textContent=`Ước lượng còn lại: ${Math.ceil(mainRemain/60)} giờ bài chính; ${Math.ceil(remain/60)} giờ cả khóa (chưa tính ôn tập, tốc độ thực tế có thể khác). Nếu dành 70–80% của 9 giờ/tuần cho bài mới, khoảng ${Math.ceil(mainRemain/(540*.8))}–${Math.ceil(mainRemain/(540*.7))} tuần cho bài chính. Đây không phải hạn bắt buộc.`;
  const past=$('pk-plan-past-weeks');past.replaceChildren();for(let i=1;i<=8;i++){const start=add(monday(day),-7*i),end=add(start,6),t=totals(state,start),li=document.createElement('li');li.textContent=`${start} – ${end}: ${t.week}/540 phút, ${t.count} ngày học`;past.append(li);}
  const graph=$('pk-plan-week');graph.replaceChildren();p.days.forEach((n,i)=>{const d=document.createElement('div');d.className='pk-plan-day';d.setAttribute('aria-label',`${['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'][i]}: ${n} phút`);const name=document.createElement('span'),bar=document.createElement('span'),num=document.createElement('strong');name.textContent=['T2','T3','T4','T5','T6','T7','CN'][i];bar.className='pk-plan-day-bar';bar.style.setProperty('--fill',Math.min(100,n/Math.max(90,...p.days)*100)+'%');num.textContent=n+'p';d.append(name,bar,num);if(i===weekday(day))d.setAttribute('aria-current','date');graph.append(d);});
@@ -3280,9 +3339,9 @@ function render(){if(qa||!panel)return;updateDay();const p=plan(state,day);$('pk
  $('pk-plan-storage').dataset.warning=String(invalid||!store.persistent);$('pk-plan-storage').textContent=invalid?'Dữ liệu lịch đã lưu không đọc được. Không tự ghi đè. Hãy dùng bản sao lưu hợp lệ để khôi phục.':!store.persistent?'Chỉ lưu tạm trong phiên. Hãy xuất sao lưu trước khi đóng.':'Lịch lưu trên thiết bị này và đi cùng bản sao lưu PythonLearn. Không tự đồng bộ qua thiết bị.';paintClock();refreshFinish();
 }
 function mutate(fn){updateDay();if(!load()){render();msg('Không thể đọc lịch hiện tại; không ghi đè.');return;}if(state.clock&&!owned){msg('Hãy chốt phiên đồng hồ ở tab đang học trước khi sửa lịch.');return false;}const next=JSON.parse(JSON.stringify(state));if(fn(next)!==false&&persist(next)){render();msg('Đã lưu.');return true;}return false;}
-function setTarget(reset){const n=Number($('pk-plan-target').value);if(!reset&&($('pk-plan-target').value.trim()===''||!integer(n,0,480))){msg('Nhập số phút nguyên từ 0 đến 480.');return;}mutate(s=>{if(reset)delete s.overrides[day];else s.overrides[day]=n;});}
+function setTarget(reset){const n=Number($('pk-plan-target').value);if(!reset&&($('pk-plan-target').value.trim()===''||!integer(n,0,480))){msg('Nhập số phút nguyên từ 0 đến 480.');return;}if(mutate(s=>{if(reset)delete s.overrides[day];else s.overrides[day]=n;}))$('pk-plan-target').value=plan(state,day).target;}
 function hasTimedToday(id){return state.events.some(e=>e.day===day&&e.id===id&&e.kind==='timed');}
-function record(prior,directId=null,directResult=null){const id=directId||$('pk-plan-lesson').value,raw=directId?'':$('pk-plan-minutes').value.trim(),n=Number(raw),result=directResult||$('pk-plan-result').value;if(!index.has(id))return;if(prior&&!confirm('Bạn đã tự làm được bài này trước đây? Xác nhận 0 phút, không cộng vào giờ học tuần.'))return;
+function record(prior,directId=null,directResult=null){const id=directId||$('pk-plan-lesson').value,raw=directId?'':$('pk-plan-minutes').value.trim(),n=Number(raw),result=directResult||$('pk-plan-result').value;if(!index.has(id))return;if(!prior&&!result){msg('Chọn kết quả học hoặc ôn tập trước khi lưu.');return false;}if(prior&&!confirm('Bạn đã tự làm được bài này trước đây? Xác nhận 0 phút, không cộng vào giờ học tuần.'))return;
  if(active&&!checkpoint())return;const statusOnly=!prior&&(!!state.clock||(raw===''&&hasTimedToday(id)));
  if(!prior&&!statusOnly&&!integer(n,1,480)){msg('Nhập số phút thực học từ 1 đến 480.');return;}
  if(statusOnly&&['continue','practice'].includes(result)){msg(state.clock?'Thời gian được lưu khi chốt phiên. Chưa thay đổi mức thành thạo hoặc lịch ôn.':'Thời gian đã được lưu; không thay đổi mức thành thạo hoặc lịch ôn.');return true;}
@@ -3291,17 +3350,18 @@ function record(prior,directId=null,directResult=null){const id=directId||$('pk-
 }
 // Alpha.55: explicit end-of-lesson completion. Existing check/ready event, no new time.
 const finish=$('pk-lesson-finish'),finishButton=$('pk-finish-tick'),finishStatus=$('pk-finish-status');
-let finishMessage='',finishId=null;
+let finishMessage='',finishId=null,finishDay=null;
 function refreshFinish(){
  if(qa||!finish)return;
- if(finishId!==current){finishMessage='';finishId=current;}
- const rs=records(state),done=!!rs.get(current)?.done;
+ if(finishId!==current||finishDay!==day){finishMessage='';finishId=current;finishDay=day;}
+ const rs=records(state),r=rs.get(current),done=!!r?.done,due=done&&r.due<=day&&r.last<day;
+ const reviewButton=$('pk-finish-review');reviewButton.hidden=!due;reviewButton.disabled=invalid||(!!state.clock&&!owned);
  finish.hidden=false;finishButton.setAttribute('aria-pressed',String(done));
  finishButton.textContent=done?'✓ Đã học xong':'✓ Đánh dấu đã học xong';
  finishButton.disabled=done||invalid||(!!state.clock&&!owned);
  $('pk-finish-guide').textContent=done?'Đã ghi nhận bạn tự làm được bài này. Có thể học tiếp hoặc luyện thêm.':current==='dx0'?'Đã hiểu mục tiêu dự án? Bạn chưa cần làm hết dự án ở bài này.':current==='l0'?'Bạn đã tự chạy và sửa một câu lệnh print() thành công?':'Bạn đã đọc phần chính, tự làm bài tập hoặc kiểm tra của bài và hiểu kết quả?';
  if(!done&&finishMessage.startsWith('Đã lưu'))finishMessage='';
- finishStatus.textContent=finishMessage||(done?'Lịch ôn tiếp theo: '+rs.get(current).due+'. Nếu ghi nhầm, dùng “Bỏ lần ghi gần nhất” trong lịch sử học (khi đây là lần ghi mới nhất).':invalid?'Không đọc được lịch học. Hãy khôi phục bản sao lưu hợp lệ.':state.clock&&!owned?'Phiên học đang mở ở tab khác. Hãy ghi kết quả ở tab đó.':'Chỉ đánh dấu khi tự làm được, không cần làm hết phần luyện thêm.');
+ finishStatus.textContent=finishMessage||(done?(due?'Đến hạn ôn. Tự làm lại trước khi ghi kết quả.':r.last===day?'Đã ghi kết quả hôm nay. Lịch ôn tiếp theo: '+r.due.split('-').reverse().join('/')+'.':'Lịch ôn tiếp theo: '+r.due.split('-').reverse().join('/')+'.')+' Nếu ghi nhầm, dùng “Bỏ lần ghi gần nhất” trong lịch sử học (khi đây là lần ghi mới nhất).':invalid?'Không đọc được lịch học. Hãy khôi phục bản sao lưu hợp lệ.':state.clock&&!owned?'Phiên học đang mở ở tab khác. Hãy ghi kết quả ở tab đó.':'Chỉ đánh dấu khi tự làm được, không cần làm hết phần luyện thêm.');
  document.querySelectorAll('.lesson-link').forEach(l=>{const complete=!!rs.get(l.dataset.goto)?.done;l.classList.toggle('pk-complete',complete);l.setAttribute('aria-label',l.textContent.replace('✓','').trim()+(complete?' — đã học xong':l.classList.contains('done')?' — đã có hoạt động, chưa xác nhận':' — chưa xác nhận'));});
  $('pk-activity').textContent=`${done?'Đã học xong':'Chưa xác nhận hoàn thành'} · ${PK_PATHS[0].filter(id=>rs.get(id)?.done).length}/70 bài chính`;
 }
@@ -3315,10 +3375,10 @@ function finishCurrent(){
  finishMessage=ok?(store.persistent?'Đã lưu hoàn thành. Bạn có thể chuyển bài tiếp theo.':'Đã ghi hoàn thành trong phiên tạm. Hãy sao lưu trước khi đóng trang.'):$('pk-plan-message').textContent||'Chưa lưu được. Hãy thử lại.';refreshFinish();
 }
 window.pkLessonFinish=Object.freeze({refresh:refreshFinish});
-if(!qa&&finishButton)finishButton.addEventListener('click',finishCurrent);
+if(!qa&&finishButton){finishButton.addEventListener('click',finishCurrent);$('pk-finish-review').addEventListener('click',()=>{if(openRecord())$('pk-plan-result').value='';});}
 if(qa){$('pk-float-clock').hidden=true;panel.hidden=true;$('pk-plan-record-open').hidden=true;$('pk-plan-record-bottom').hidden=true;return;}
 for(const id of idOrder){const o=document.createElement('option');o.value=id;o.textContent=title(id);$('pk-plan-lesson').append(o);}
-function openRecord(){panel.open=true;$('pk-plan-log').open=true;if(!setSelection(current))return;$('pk-plan-record-title').scrollIntoView({block:'center'});($( 'pk-plan-minutes').disabled?$('pk-plan-result'):$('pk-plan-minutes')).focus({preventScroll:true});}
+function openRecord(){panel.open=true;$('pk-plan-log').open=true;if(!setSelection(current))return;$('pk-plan-record-title').scrollIntoView({block:'center'});($( 'pk-plan-minutes').disabled?$('pk-plan-result'):$('pk-plan-minutes')).focus({preventScroll:true});return true;}
 $('pk-plan-record-open').addEventListener('click',openRecord);$('pk-plan-record-bottom').addEventListener('click',openRecord);
 $('pk-plan-go-lesson').addEventListener('click',()=>{panel.open=false;const section=document.getElementById(current);if(section){section.scrollIntoView({block:'start'});const h=section.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}});
 $('pk-plan-undo').addEventListener('click',()=>{if(!confirm('Bỏ lần ghi gần nhất? Phút học và lịch ôn sẽ được tính lại; code và bài làm không thay đổi.'))return;mutate(s=>{if(!s.events.length){msg('Chưa có bản ghi để bỏ.');return false;}const last=s.events.at(-1);if(last.kind==='timed')s.events=s.events.filter(e=>e.session!==last.session);else s.events.pop();return true;});});
@@ -3328,7 +3388,8 @@ $('pk-plan-target-save').addEventListener('click',()=>setTarget(false));$('pk-pl
 const clockBox=$('pk-float-clock'),clockTime=$('pk-float-time'),clockStatus=$('pk-float-status');
 const sumClock=c=>c?.parts.reduce((n,p)=>n+p.ms,0)||0;
 function formatMs(ms){const sec=Math.floor(ms/1000);return `${pad(Math.floor(sec/3600))}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}`;}
-function paintClock(){if(!clockBox)return;const c=state.clock,ms=sumClock(c)+(active?Math.max(0,Math.min(15000,performance.now()-active.mono)):0);const shown=formatMs(ms);if(clockTime.textContent!==shown)clockTime.textContent=shown;$('pk-float-lesson').textContent=title(current);$('pk-float-toggle').textContent=active?'Tạm dừng':c?'Tiếp tục':'Bắt đầu';$('pk-float-save').disabled=!c||acquiring;$('pk-float-discard').disabled=!c||acquiring;$('pk-float-toggle').disabled=invalid||acquiring;$('pk-float-mark').disabled=invalid;clockBox.dataset.running=String(!!active);const statusText=notice||(active?'Đang tính · chưa cộng vào ngày':c?'Phiên chưa chốt · đã giữ bản nháp':'Sẵn sàng · mục tiêu 90 phút/ngày');if(clockStatus.textContent!==statusText)clockStatus.textContent=statusText;const todayMs=state.events.filter(e=>e.day===localDay()).reduce((n,e)=>n+eventMs(e),0);$('pk-float-summary').textContent=`Đã lưu hôm nay ${formatMs(todayMs)}${c?' · '+c.parts.length+' mục trong phiên':''}`;
+function paintClock(){if(!clockBox)return;const c=state.clock,ms=sumClock(c)+(active?Math.max(0,Math.min(15000,performance.now()-active.mono)):0);const shown=formatMs(ms);if(clockTime.textContent!==shown)clockTime.textContent=shown;$('pk-float-lesson').textContent=title(current);$('pk-float-toggle').textContent=active?'Tạm dừng':c?'Tiếp tục':'Bắt đầu';$('pk-float-save').disabled=!c||acquiring;$('pk-float-discard').disabled=!c||acquiring;$('pk-float-toggle').disabled=invalid||acquiring;$('pk-float-mark').disabled=invalid;clockBox.dataset.running=String(!!active);const statusText=notice||(active?'Đang tính · chưa cộng vào ngày':c?'Phiên chưa chốt · đã giữ bản nháp':'Sẵn sàng · bấm Bắt đầu khi học');if(clockStatus.textContent!==statusText)clockStatus.textContent=statusText;const todayMs=state.events.filter(e=>e.day===localDay()).reduce((n,e)=>n+eventMs(e),0);$('pk-float-summary').textContent=`Đã lưu hôm nay ${formatMs(todayMs)}${c?' · '+c.parts.length+' mục trong phiên':''}`;
+ const pending=$('pk-plan-pending');pending.hidden=!c;if(c){const draftToday=c.parts.filter(p=>p.day===localDay()).reduce((n,p)=>n+p.ms,0);pending.textContent=`Phiên chưa chốt hôm nay: ${formatMs(draftToday)} (mốc đã lưu tạm). Chốt & lưu để cộng vào kế hoạch.`;}
  const list=$('pk-float-parts');if(!list.hidden){list.replaceChildren();for(const p of c?.parts||[]){const li=document.createElement('li');li.textContent=`${p.day} · ${title(p.id)} · ${formatMs(p.ms)}`;list.append(li);}}}
 function release(){owned=false;if(releaseLock){const fn=releaseLock;releaseLock=null;fn();}}
 async function acquire(){if(owned)return true;if(acquiring)return false;acquiring=true;paintClock();try{
@@ -3393,7 +3454,7 @@ function snapshot(){
  Object.assign(data,window.PKB06?.snapshot()||{},window.PKB07?.snapshot()||{});
  const plannerRaw=store.get(window.PKPlanner?.key||'pk_study_plan_v1');if(!PK_A04_QA&&!PK_A05_QA&&plannerRaw!==null){if(window.PKPlanner?.validate(plannerRaw))data[window.PKPlanner.key]=plannerRaw;}
  data.pk_ui_last_lesson=current;data.pk_ui_large_text=document.body.classList.contains('pk-large-text')?'1':'0';
- return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.73',exportedAt:new Date().toISOString(),data};
+ return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.76',exportedAt:new Date().toISOString(),data};
 }
 function parse(raw){
  if(typeof raw!=='string'||new Blob([raw]).size>MAX)throw Error('Bản sao lưu vượt 5 MiB.');
@@ -3431,7 +3492,7 @@ function apply(parsed){
   for(const [k,v] of parsed.values){store.set(k,v);written.push(k);}
  }catch(e){let rollback=true;for(const k of written.reverse()){try{const v=previous.get(k);if(v===null)store.remove(k);else store.set(k,v);}catch(_){rollback=false;}}
   throw Error(rollback?'Không đủ quyền hoặc dung lượng lưu trữ. Đã hoàn tác các thay đổi đã ghi.':'Lỗi lưu trữ và không thể hoàn tác đầy đủ. Hãy giữ bản sao lưu và tải code đang soạn trước khi thử lại.');}
- for(const [k,v] of parsed.values){const t=editors.get(k);if(!t)continue;clearTimeout(pkSaveTimers.get(k));pkSaveTimers.delete(k);t.value=v;pkMarkSaved(t.closest('.runner'),store.persistent?'restored':'saved');t.dispatchEvent(new Event('pk-editor-update'));pkClearOutput(t.closest('.runner').querySelector('.out'));}
+ for(const [k,v] of parsed.values){const t=editors.get(k);if(!t)continue;pkCancelSave(k);t.value=v;pkMarkSaved(t.closest('.runner'),store.persistent?'restored':'saved');t.dispatchEvent(new Event('pk-editor-update'));pkClearOutput(t.closest('.runner').querySelector('.out'));}
  window.PKB06?.restore(parsed.values);
  window.PKB07?.restore(parsed.values);
  window.PKPlanner?.refresh();
@@ -3448,7 +3509,7 @@ $('pk-import').addEventListener('click',()=>{
 // Expose diagnostics only in a valid, explicitly isolated QA iframe.
 if(PK_A05_PREFIX && !PK_A04_QA){
  const note=document.createElement('p');note.textContent='KIỂM TRA LƯU TRỮ — chỉ dùng khóa thử nghiệm riêng.';note.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(note);
- window.pkA05Test=Object.freeze({version:'2.0-alpha.73',prefix:PK_A05_PREFIX,persistent:store.persistent,
+ window.pkA05Test=Object.freeze({version:'2.0-alpha.76',prefix:PK_A05_PREFIX,persistent:store.persistent,
   keyOf:(selector)=>document.querySelector(selector)?.dataset.savekey,
   snapshot,read:key=>store.get(key),current:()=>current,done:()=>markDone('l2')});
 }
@@ -3471,7 +3532,7 @@ for(const b of document.querySelectorAll('.pk-extra-toggle'))b.addEventListener(
  choice.addEventListener('change',()=>{if(text.value!==lastGenerated&&!confirm('Thay yêu cầu hiện tại bằng mẫu mới? Nội dung bạn tự nhập sẽ bị thay thế.')){choice.value=lastChoice;return;}generate();lastGenerated=text.value;lastChoice=choice.value;});
  let lastGenerated='',lastChoice='explain',lastId=null;
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text.value);status.textContent='Đã sao chép. Bạn tự chọn nơi gửi.';}catch(e){text.focus();text.select();status.textContent='Không sao chép tự động được. Hãy dùng Ctrl+C hoặc menu Sao chép.';}});
- ai.append(s,help,label,text,copy,status);panel.append(summary,desc,links,ai);document.getElementById('study-heading').append(panel);
+ ai.append(s,help,label,text,copy,status);panel.append(summary,desc,links,ai);document.getElementById('pk-study-tools').append(panel);
  function update(){const row=PKContent.get(current);if(!row)return;desc.textContent=row.prerequisites.length?'Gợi ý ôn các bài sau nếu bạn chưa hiểu. Dấu hoạt động không xác nhận đã thành thạo; không khóa bài.':'Có thể bắt đầu bài này mà không cần học bài lập trình trước.';links.replaceChildren();for(const id of row.prerequisites){const b=document.createElement('button');b.type='button';b.textContent=PKContent.get(id).title;b.addEventListener('click',()=>showLesson(id));links.append(b);}if(lastId!==current){if(text.value!==lastGenerated&&text.value&&lastId!==null){status.textContent='Bạn còn nội dung tự nhập từ bài trước. Hãy sao chép hoặc chọn Tạo mẫu cho bài hiện tại.';}else{generate();lastGenerated=text.value;lastChoice=choice.value;}lastId=current;}}
  const regen=document.createElement('button');regen.type='button';regen.textContent='Tạo mẫu cho bài hiện tại';regen.addEventListener('click',()=>{if(text.value!==lastGenerated&&!confirm('Thay nội dung đang nhập bằng mẫu mới?'))return;generate();lastGenerated=text.value;lastChoice=choice.value;});ai.insertBefore(regen,copy);
  const prev=window.pkStudyUI.refresh;window.pkStudyUI.refresh=function(){prev();update();};update();
