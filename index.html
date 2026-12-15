@@ -620,6 +620,14 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 @media(max-width:900px){.lesson .runner,.lesson .exercise,.lesson .qz-item,.lesson .b06-check,.lesson h2,.lesson h1,#pk-finish-title,#lessonNav{scroll-margin-top:66px}}
 @media(max-width:480px){.pk-plan:not([open])>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;padding:9px 11px}.pk-plan:not([open])>summary .pk-plan-summary-title{grid-column:1}.pk-plan:not([open])>summary #pk-plan-summary{grid-column:1;text-align:left}.pk-plan:not([open])>summary::after{grid-column:2;grid-row:1/3;align-self:center}.pk-study-head .pk-bottom-row{flex-wrap:nowrap;gap:5px}.pk-study-head #pk-lesson-position{min-width:0;font-size:12px}.pk-mini-nav{flex-shrink:0;gap:4px}.pk-mini-nav button{white-space:nowrap;padding:5px 8px}.pk-study-tools>summary{min-height:40px}.pk-study-head .pk-runtime-note{margin:4px 0 6px}}
 
+/* Daily preview: future tasks are visibly conditional, never disabled-looking active links. */
+#pk-plan-tasks li[data-conditional="true"]{border-style:dashed;background:#f5f8fa}
+#pk-plan-tasks li[data-conditional="true"] .pk-task-label small{color:#435b70}
+#pk-plan-tasks li>p{grid-column:1/-1}
+#pk-plan-recorded{margin:8px 0;border:1px solid #c5d7e2;border-radius:8px;padding:8px;background:#fff;font-size:.9rem}
+#pk-plan-recorded>summary{cursor:pointer;font-weight:600}
+#pk-plan-recorded-list{padding-left:20px;margin:8px 0 0}
+
 </style>
 <style data-pk-bundle="assets/python-runtime.css">
 .pk-runtime-bar{position:fixed;z-index:180;bottom:12px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));padding:10px 12px;border:1px solid #a2b7cf;border-radius:12px;box-shadow:0 4px 24px #142b4533;background:#f3f7fd;color:#182d46;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;line-height:1.45}
@@ -639,7 +647,7 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 <nav class="sidebar" id="sidebar" aria-label="Danh sách bài học">
   <button type="button" id="pk-menu-close" aria-label="Đóng danh sách bài học">× Đóng danh sách</button>
   <div class="logo"><span class="py">&gt;_</span> PyKhởiĐầu</div>
-  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.76</p>
+  <p class="logo-sub">Học Python ngay trên trình duyệt · 2.0-alpha.77</p>
 
   <div class="pk-nav-tools">
     <label for="pk-search">Tìm bài học</label>
@@ -789,13 +797,13 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 <noscript><p>Website cần JavaScript để mở giáo trình và Code Lab. Hãy bật JavaScript rồi tải lại.</p></noscript>
 <p id="pk-content-error" role="alert" hidden>Chưa khởi động được giáo trình. Hãy tải lại bằng Ctrl+F5; không xóa dữ liệu trình duyệt.</p>
 <header class="pk-study-head" id="study-heading" tabindex="-1">
-  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / KHÔNG GIAN HỌC</span><span class="pk-version">2.0 alpha.76</span></div>
+  <div class="pk-head-row"><span class="pk-brand">PYKHỞIĐẦU / KHÔNG GIAN HỌC</span><span class="pk-version">2.0 alpha.77</span></div>
   <p class="pk-runtime-note">Đọc → tự làm → đánh dấu cuối bài.</p>
   <details id="pk-plan-panel" class="pk-plan" open>
     <summary><span class="pk-plan-summary-title"><strong>Học hôm nay</strong><small>Lịch cá nhân · 9 giờ/tuần</small></span><span id="pk-plan-summary">Đang tính lịch học...</span></summary>
     <div class="pk-plan-body">
       <div class="pk-plan-grid">
-        <section class="pk-plan-agenda" aria-labelledby="pk-agenda-heading"><div class="pk-plan-eyebrow">NHIỆM VỤ</div><h2 id="pk-agenda-heading">Học gì tiếp?</h2><p id="pk-plan-load" class="pk-plan-load"></p><ol id="pk-plan-tasks"></ol><p id="pk-plan-hint"></p><p id="pk-plan-weak"></p><button type="button" id="pk-plan-go-lesson">Đến bài đang mở ↓</button></section>
+        <section class="pk-plan-agenda" aria-labelledby="pk-agenda-heading"><div class="pk-plan-eyebrow">NHIỆM VỤ</div><h2 id="pk-agenda-heading">Kế hoạch còn lại hôm nay</h2><p id="pk-plan-load" class="pk-plan-load"></p><ol id="pk-plan-tasks"></ol><details id="pk-plan-recorded" hidden><summary id="pk-plan-recorded-title">Đã ghi hôm nay</summary><ul id="pk-plan-recorded-list"></ul></details><p id="pk-plan-hint"></p><p id="pk-plan-weak"></p><button type="button" id="pk-plan-go-lesson">Đến bài đang mở ↓</button></section>
         <section class="pk-plan-metrics" aria-label="Tiến độ hôm nay và trong tuần"><div class="pk-plan-eyebrow">THỜI GIAN</div><p class="pk-plan-title" id="pk-plan-today"></p><div class="pk-plan-week-label"><span>Tuần này</span><strong id="pk-plan-week-value">0 / 540 phút</strong></div><progress id="pk-plan-progress" max="540" value="0" aria-label="Phút học tuần này, mục tiêu 540 phút"></progress><div id="pk-plan-week" class="pk-plan-week" aria-label="Số phút thực học theo ngày trong tuần"></div><p id="pk-plan-week-note"></p><p id="pk-plan-pending" hidden></p><div class="pk-plan-row pk-plan-adjust"><label for="pk-plan-target">Phút hôm nay</label><input id="pk-plan-target" type="number" min="0" max="480" step="1" inputmode="numeric"><button id="pk-plan-target-save" data-plan-write type="button">Áp dụng</button><button id="pk-plan-target-reset" data-plan-write type="button">Tự động</button></div></section>
       </div>
       <details class="pk-plan-log" id="pk-plan-log"><summary>Ghi kết quả / nhập giờ thủ công</summary><h2 id="pk-plan-record-title">Ghi kết quả học</h2>
@@ -1153,7 +1161,7 @@ body:has(#tgPanel.open) .pk-float-clock{visibility:hidden}
 </aside>
 
 <script id="pk-boot-start">
-window.pkBoot={version:'2.0-alpha.76',ready:false,issues:[],modules:0,lessons:0,runners:0};
+window.pkBoot={version:'2.0-alpha.77',ready:false,issues:[],modules:0,lessons:0,runners:0};
 window.pkBootError=function(e){const t=e.target;if(t?.tagName==='SCRIPT'&&t.src){try{const u=new URL(t.src);if(u.origin===location.origin)pkBoot.issues.push('Không tải được '+u.pathname.split('/').slice(-2).join('/'));}catch(_){}}else if(e instanceof ErrorEvent){pkBoot.issues.push('Lỗi JavaScript khi khởi động: '+String(e.message).slice(0,180));}};
 window.addEventListener('error',window.pkBootError,true);
 </script>
@@ -2652,7 +2660,7 @@ const TG_LOI = [
 if(PK_A04_QA){
  const qaBanner=document.createElement('p');qaBanner.textContent='CHẾ ĐỘ KIỂM TRA — không đọc hoặc lưu tiến độ thật.';qaBanner.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(qaBanner);
  window.pkA04Test=Object.freeze({
-  version:'2.0-alpha.76',memoryOnly:!store.persistent,
+  version:'2.0-alpha.77',memoryOnly:!store.persistent,
   request:(op,payload,onEvent)=>PKRuntime.request(op,{...payload,data:PK_DATA_PY},onEvent),
   cancel:()=>PKRuntime.cancel(),
   async sql(code,options={}){
@@ -3305,10 +3313,26 @@ function plan(state,day){
  // Do not force a strict progression through optional branches while prerequisites are missing.
  const first=pool.find(id=>!done(id));
  const next=first&&PKContent.get(first).prerequisites.every(p=>done(p)&&!rs.get(p)?.weak)?first:undefined;
- const nextMinutes=budget-used;
- if(next&&nextMinutes>=5){const r=rs.get(next);tasks.push({id:next,kind:'learn',minutes:Math.min(nextMinutes,Math.max(15,Math.ceil(estimate(next)-(r?.minutes||0))))});}
- // When a weak prerequisite blocks progress, a small remaining budget is for review, not new content.
- return {target,suggested,budget,days:t.days,week:t.week,today:t.today,count:t.count,due:due.length,tasks,next,mainDone:PK_PATHS[0].filter(done).length,allDone:idOrder.filter(done).length,weak:[...rs].filter(([,r])=>r.weak).map(([id])=>id),reviewDeferred:Math.max(0,due.length-tasks.filter(x=>x.kind==='review').length)};
+ // Preview the entire remaining day without committing hypothetical completions.
+ // The first new task is actionable; subsequent tasks are conditional on real confirmation.
+ const agenda=tasks.map(t=>({...t,conditional:false}));
+ const projected=new Set();let left=budget-used,blocked=null;
+ for(const id of pool){
+  if(done(id))continue;
+  if(left<5)break;
+  const prerequisites=PKContent.get(id).prerequisites;
+  if(!prerequisites.every(p=>(done(p)||projected.has(p))&&!rs.get(p)?.weak)){blocked=id;break;}
+  const r=rs.get(id),need=Math.max(15,Math.ceil(estimate(id)-(r?.minutes||0))),minutes=Math.min(left,need);
+  const conditional=projected.size>0;
+  agenda.push({id,kind:'learn',minutes,need,continued:(r?.minutes||0)>0,conditional,partial:minutes<need});
+  if(!conditional)tasks.push({id,kind:'learn',minutes});
+  left-=minutes;
+  if(minutes<need)break; // no later lesson until this one is actually ready
+  projected.add(id);
+ }
+ const recorded=state.events.filter(e=>e.day===day&&(isReview(e)||(['learn','check','prior'].includes(e.kind)&&e.result==='ready'))).map(e=>({id:e.id,kind:isReview(e)?'review':'learn',result:e.result}));
+ // The forecast never writes events, infers mastery, or expands the actual ready task list.
+ return {target,suggested,budget,days:t.days,week:t.week,today:t.today,count:t.count,due:due.length,tasks,agenda,recorded,unallocated:left,blocked,next,mainDone:PK_PATHS[0].filter(done).length,allDone:idOrder.filter(done).length,weak:[...rs].filter(([,r])=>r.weak).map(([id])=>id),reviewDeferred:Math.max(0,due.length-tasks.filter(x=>x.kind==='review').length)};
 }
 // Expose pure calculations only. No learner state or mutation API.
 window.PKPlanner=Object.freeze({key:KEY,validate,plan,blank,estimate,records,localDay,monday,add,refresh:()=>{if(!qa){load();render();}}});
@@ -3330,8 +3354,24 @@ function render(){if(qa||!panel)return;updateDay();const p=plan(state,day);$('pk
  const rs=records(state),remain=idOrder.filter(id=>!rs.get(id)?.done).reduce((n,id)=>n+Math.max(15,estimate(id)-(rs.get(id)?.minutes||0)),0);const mainRemain=PK_PATHS[0].filter(id=>!rs.get(id)?.done).reduce((n,id)=>n+Math.max(15,estimate(id)-(rs.get(id)?.minutes||0)),0);$('pk-plan-forecast').textContent=`Ước lượng còn lại: ${Math.ceil(mainRemain/60)} giờ bài chính; ${Math.ceil(remain/60)} giờ cả khóa (chưa tính ôn tập, tốc độ thực tế có thể khác). Nếu dành 70–80% của 9 giờ/tuần cho bài mới, khoảng ${Math.ceil(mainRemain/(540*.8))}–${Math.ceil(mainRemain/(540*.7))} tuần cho bài chính. Đây không phải hạn bắt buộc.`;
  const past=$('pk-plan-past-weeks');past.replaceChildren();for(let i=1;i<=8;i++){const start=add(monday(day),-7*i),end=add(start,6),t=totals(state,start),li=document.createElement('li');li.textContent=`${start} – ${end}: ${t.week}/540 phút, ${t.count} ngày học`;past.append(li);}
  const graph=$('pk-plan-week');graph.replaceChildren();p.days.forEach((n,i)=>{const d=document.createElement('div');d.className='pk-plan-day';d.setAttribute('aria-label',`${['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'][i]}: ${n} phút`);const name=document.createElement('span'),bar=document.createElement('span'),num=document.createElement('strong');name.textContent=['T2','T3','T4','T5','T6','T7','CN'][i];bar.className='pk-plan-day-bar';bar.style.setProperty('--fill',Math.min(100,n/Math.max(90,...p.days)*100)+'%');num.textContent=n+'p';d.append(name,bar,num);if(i===weekday(day))d.setAttribute('aria-current','date');graph.append(d);});
- $('pk-plan-load').textContent=p.tasks.length?`${p.tasks.length} việc · ${p.tasks.reduce((n,t)=>n+t.minutes,0)} phút được gợi ý. Ghi xong, lịch tự tính lại.`:'';const list=$('pk-plan-tasks');list.replaceChildren();for(const t of p.tasks){const li=document.createElement('li');li.dataset.kind=t.kind;const label=document.createElement('div'),tag=document.createElement('small'),heading=document.createElement('strong');label.className='pk-task-label';tag.textContent=`${t.kind==='review'?'ÔN TẬP':'HỌC MỚI'} · ${t.minutes} phút`;heading.textContent=title(t.id);label.append(tag,heading);li.append(label,button('Mở bài',()=>{if(!setSelection(t.id))return;showLesson(t.id);$('pk-plan-panel').open=false;const h=document.getElementById(t.id)?.querySelector('h2');if(h){h.tabIndex=-1;h.scrollIntoView({block:'start'});h.focus({preventScroll:true});}}));if(t.kind==='review'){const q=document.createElement('p');q.textContent=recall[t.id]||'Tự giải thích hai ý chính và làm lại một bài vận dụng không nhìn lời giải trước khi mở bài.';li.append(q);}list.append(li);}
- $('pk-plan-hint').textContent=p.target===0?'Ngày nghỉ hoặc đã đạt mục tiêu tuần. Bạn có thể đặt thêm phút nếu muốn học.':p.budget===0?'Đã đạt mục tiêu hôm nay. Không cần học bù bắt buộc.':!p.tasks.length?'Không có nhiệm vụ vừa ngân sách. Nếu vướng bài yếu, ôn lại trước khi học tiếp.':`Mỗi lần chỉ mở một bài mới đủ điều kiện tiên quyết. Sau khi ghi kết quả, lịch tự tính lại. ${p.next?'Ước lượng toàn bài tiếp theo: '+estimate(p.next)+' phút (có thể chia nhiều buổi).':''}`;
+ const assigned=p.agenda.reduce((n,t)=>n+t.minutes,0);
+ $('pk-plan-load').textContent=p.agenda.length?`${p.agenda.length} việc dự kiến · ${assigned}/${p.budget} phút còn lại. Tự tính lại theo kết quả và phút đã chốt.`:p.recorded.length?'Đã ghi kết quả hôm nay; xem bên dưới.':'';
+ const list=$('pk-plan-tasks');list.replaceChildren();
+ for(const t of p.agenda){
+  const li=document.createElement('li');li.dataset.kind=t.kind;li.dataset.conditional=String(t.conditional);li.dataset.lesson=t.id;
+  const label=document.createElement('div'),tag=document.createElement('small'),heading=document.createElement('strong');label.className='pk-task-label';
+  tag.textContent=`${t.kind==='review'?'ÔN TẬP':t.conditional?'DỰ KIẾN TIẾP THEO':t.continued?'HỌC TIẾP BÀI DỞ':'HỌC MỚI'} · ${t.minutes} phút`;
+  heading.textContent=title(t.id);label.append(tag,heading);li.append(label);
+  if(!t.conditional)li.append(button('Mở bài',()=>{if(!setSelection(t.id))return;showLesson(t.id);$('pk-plan-panel').open=false;const h=document.getElementById(t.id)?.querySelector('h2');if(h){h.tabIndex=-1;h.scrollIntoView({block:'start'});h.focus({preventScroll:true});}}));
+  const note=document.createElement('p');
+  if(t.kind==='review')note.textContent=recall[t.id]||'Tự giải thích hai ý chính và làm lại một bài vận dụng không nhìn lời giải trước khi mở bài.';
+  else note.textContent=(t.conditional?'Sau khi tự xác nhận xong bài trước. ':'')+(t.partial?`Chỉ học một phần hôm nay (ước còn ${t.need} phút); chưa cần đánh dấu xong.`:'Thời lượng ước tính; chỉ đánh dấu xong khi tự làm được.');
+  li.append(note);list.append(li);
+ }
+ const rec=$('pk-plan-recorded'),recList=$('pk-plan-recorded-list');rec.hidden=!p.recorded.length;recList.replaceChildren();
+ $('pk-plan-recorded-title').textContent=`Đã ghi hôm nay: ${p.recorded.filter(x=>x.kind==='learn').length} bài xác nhận xong · ${p.recorded.filter(x=>x.kind==='review').length} lượt ôn`;
+ for(const t of p.recorded){const li=document.createElement('li');li.textContent=`${title(t.id)} — ${t.kind==='learn'?'Đã xác nhận xong':({again:'Chưa nhớ',hard:'Cần gợi ý',good:'Tự làm đúng'}[t.result])}`;recList.append(li);}
+ $('pk-plan-hint').textContent=p.target===0?'Ngày nghỉ hoặc đã đạt mục tiêu tuần. Bạn có thể đặt thêm phút nếu muốn học.':p.budget===0?'Đã đạt mục tiêu hôm nay. Bài chưa xong vẫn được ưu tiên lần học sau.':(p.blocked?`Chưa đủ điều kiện học ${title(p.blocked)}. Củng cố bài tiên quyết trước, rồi lịch tự tính lại. `:'')+(p.unallocated?`Còn ${p.unallocated} phút chưa phân bổ; có thể dùng để củng cố, luyện thêm hoặc nghỉ. `:'')+'Bài dự kiến chỉ là ước tính, không tự xác nhận hoàn thành. Bài chưa xong sẽ giữ thứ tự sang ngày sau. Chốt phiên đồng hồ để cập nhật ngân sách.';
  const weak=$('pk-plan-weak');weak.textContent=p.weak.length?'Cần củng cố: '+p.weak.map(title).join(' · '):'Chưa có bài được đánh giá là yếu.';
  const history=$('pk-plan-history');history.replaceChildren();for(const e of state.events.slice(-8).reverse()){const li=document.createElement('li');li.textContent=`${e.day} · ${e.kind==='timed'?formatMs(e.ms):e.minutes+'p'} · ${title(e.id)} · ${e.kind==='timed'?'Phiên đồng hồ':e.kind==='check'?(e.result==='ready'?'Tự xác nhận hoàn thành':({again:'Chưa nhớ',hard:'Cần gợi ý',good:'Tự làm đúng'}[e.result])):e.kind==='prior'?'Xác nhận đã học trước đây':e.kind==='practice'?'Luyện thêm':e.kind==='review'?({again:'Chưa nhớ',hard:'Cần gợi ý',good:'Tự làm đúng'}[e.result]):e.result==='ready'?'Tự xác nhận hoàn thành':'Đang học'}`;history.append(li);}
  const target=$('pk-plan-lesson');if(!selected||!index.has(selected))selected=index.has(current)?current:idOrder[0];target.value=selected;updateForm();
@@ -3454,7 +3494,7 @@ function snapshot(){
  Object.assign(data,window.PKB06?.snapshot()||{},window.PKB07?.snapshot()||{});
  const plannerRaw=store.get(window.PKPlanner?.key||'pk_study_plan_v1');if(!PK_A04_QA&&!PK_A05_QA&&plannerRaw!==null){if(window.PKPlanner?.validate(plannerRaw))data[window.PKPlanner.key]=plannerRaw;}
  data.pk_ui_last_lesson=current;data.pk_ui_large_text=document.body.classList.contains('pk-large-text')?'1':'0';
- return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.76',exportedAt:new Date().toISOString(),data};
+ return {format:'pythonlearn-progress',schema:1,websiteVersion:'2.0-alpha.77',exportedAt:new Date().toISOString(),data};
 }
 function parse(raw){
  if(typeof raw!=='string'||new Blob([raw]).size>MAX)throw Error('Bản sao lưu vượt 5 MiB.');
@@ -3509,7 +3549,7 @@ $('pk-import').addEventListener('click',()=>{
 // Expose diagnostics only in a valid, explicitly isolated QA iframe.
 if(PK_A05_PREFIX && !PK_A04_QA){
  const note=document.createElement('p');note.textContent='KIỂM TRA LƯU TRỮ — chỉ dùng khóa thử nghiệm riêng.';note.setAttribute('role','status');document.querySelector('.pk-head-row')?.after(note);
- window.pkA05Test=Object.freeze({version:'2.0-alpha.76',prefix:PK_A05_PREFIX,persistent:store.persistent,
+ window.pkA05Test=Object.freeze({version:'2.0-alpha.77',prefix:PK_A05_PREFIX,persistent:store.persistent,
   keyOf:(selector)=>document.querySelector(selector)?.dataset.savekey,
   snapshot,read:key=>store.get(key),current:()=>current,done:()=>markDone('l2')});
 }
